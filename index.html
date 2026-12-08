@@ -962,18 +962,6 @@
       </div>
     </div>
 
-    <div class="tgt-pct-box">
-      <h3>Expected Percentile Calibration (UP TGT Mathematics 2026 Ultra-Hard Benchmark)</h3>
-      <div class="tgt-pct-bar-wrap">
-        <div class="tgt-pct-bar-fill" id="tgt-pct-bar" style="width: 0%;"></div>
-      </div>
-      <div class="tgt-pct-benchmarks">
-        <span>≤ 0 Marks → 0.00 %ile</span>
-        <span>108 Marks → 50.00 %ile (Median Cutoff)</span>
-        <span>≥ 267 Marks → 100.00 %ile (Topper)</span>
-      </div>
-    </div>
-
     <div class="tgt-review-header">
       <h3 style="margin:0; color:#0f172a;">Detailed Bilingual Solutions & Answer Key (विस्तृत हल एवं उत्तर कुंजी)</h3>
       <div class="tgt-filter-btns tgt-no-print">
@@ -1305,8 +1293,9 @@ function submitTest() {
   document.getElementById("tgt-res-neg-marks").textContent = `−${negMarks} Marks`;
   document.getElementById("tgt-res-unattempted").textContent = unattempted;
   document.getElementById("tgt-res-accuracy").textContent = `Accuracy: ${accuracy}%`;
-  document.getElementById("tgt-pct-bar").style.width = `${Math.min(100, Math.max(0, percentileVal))}%`;
-
+if (el('jaPercText')) el('jaPercText').textContent = percentile;
+if (el('jaPercBar')) el('jaPercBar').style.width = percentile + '%';
+  
   renderSolutions("all");
 }
 
