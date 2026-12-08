@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP TGT Mathematics 2026 - Very Hard Mock Test (JobAlerT)</title>
+<style>
+  /* Blogger-Safe Scoped Styles */
+  #tgt-mock-app {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    max-width: 1200px;
+    margin: 15px auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    position: relative;
+  }
+  #tgt-mock-app * {
+    box-sizing: border-box;
+  }
+
+  /* Header Banner */
+  .tgt-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 3px solid #f59e0b;
+  }
+  .tgt-brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .tgt-brand-badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 4px;
+  }
+  .tgt-brand h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .tgt-brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .tgt-timer-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .tgt-candidate-chip {
+    background: rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .tgt-timer {
+    background: #dc2626;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+    font-variant-numeric: tabular-nums;
+  }
+  .tgt-timer.safe {
+    background: #059669;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+  }
+
+  /* Start Screen */
+  .tgt-start-screen {
+    padding: 36px 24px;
+    background: #ffffff;
+    max-width: 760px;
+    margin: 28px auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .tgt-start-title {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .tgt-start-title h2 {
+    margin: 0 0 8px;
+    color: #1e3a8a;
+    font-size: 24px;
+  }
+  .tgt-start-title p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+  }
+  .tgt-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .tgt-rule-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .tgt-rule-card strong {
+    display: block;
+    font-size: 18px;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+  .tgt-rule-card span {
+    font-size: 12px;
+    color: #64748b;
+  }
+  .tgt-instructions {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  .tgt-instructions ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+  }
+  .tgt-form-group {
+    margin-bottom: 18px;
+  }
+  .tgt-form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .tgt-form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .tgt-form-group input:focus {
+    border-color: #2563eb;
+  }
+  .tgt-start-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  }
+  .tgt-start-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.4);
+  }
+
+  /* Main Test Layout */
+  .tgt-test-container {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 18px;
+    padding: 18px;
+  }
+  @media (max-width: 900px) {
+    .tgt-test-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Question Area */
+  .tgt-question-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 480px;
+  }
+  .tgt-q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 8px;
+  }
+  .tgt-q-num {
+    font-size: 16px;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .tgt-q-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tgt-topic-badge {
+    background: #e0e7ff;
+    color: #1e40af;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tgt-type-badge {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tgt-marks-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tgt-q-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+
+  /* Statements Box */
+  .tgt-statements-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .tgt-stmt-item {
+    padding: 6px 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #1e293b;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .tgt-stmt-item:last-child {
+    border-bottom: none;
+  }
+
+  /* Match Table Side-by-Side */
+  .tgt-match-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: 14px;
+    background: #ffffff;
+  }
+  .tgt-match-table th {
+    background: #1e3a8a;
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid #1e3a8a;
+    width: 50%;
+  }
+  .tgt-match-table td {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    vertical-align: top;
+    line-height: 1.45;
+  }
+  .tgt-match-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+
+  /* Options List */
+  .tgt-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .tgt-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #ffffff;
+  }
+  .tgt-option:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .tgt-option.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  .tgt-opt-letter {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tgt-option.selected .tgt-opt-letter {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .tgt-opt-text {
+    font-size: 15px;
+    line-height: 1.5;
+    padding-top: 2px;
+    color: #0f172a;
+  }
+
+  /* Control Buttons */
+  .tgt-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .tgt-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tgt-btn {
+    padding: 9px 15px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.15s;
+  }
+  .tgt-btn:hover {
+    opacity: 0.9;
+  }
+  .tgt-btn-prev {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .tgt-btn-clear {
+    background: #fff;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+  .tgt-btn-review {
+    background: #7c3aed;
+    color: #fff;
+  }
+  .tgt-btn-next {
+    background: #2563eb;
+    color: #fff;
+  }
+  .tgt-btn-submit {
+    background: #059669;
+    color: #fff;
+  }
+
+  /* Sidebar Palette */
+  .tgt-sidebar {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: fit-content;
+  }
+  .tgt-palette-header {
+    font-weight: 800;
+    font-size: 15px;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tgt-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11.5px;
+    color: #475569;
+  }
+  .tgt-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tgt-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+  }
+  .tgt-palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .tgt-pal-btn {
+    padding: 7px 0;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tgt-pal-btn.visited {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+  .tgt-pal-btn.answered {
+    background: #16a34a;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+  .tgt-pal-btn.review {
+    background: #7c3aed;
+    border-color: #6d28d9;
+    color: #ffffff;
+  }
+  .tgt-pal-btn.answered-review {
+    background: #7c3aed;
+    border-color: #16a34a;
+    border-width: 2px;
+    color: #ffffff;
+    position: relative;
+  }
+  .tgt-pal-btn.current {
+    outline: 2.5px solid #0f172a;
+    outline-offset: 1px;
+  }
+
+  /* Result Screen */
+  .tgt-result-screen {
+    padding: 24px;
+    background: #ffffff;
+  }
+  .tgt-result-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .tgt-result-banner h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: #fff;
+  }
+  .tgt-result-banner p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 14px;
+  }
+  .tgt-print-btn {
+    background: #f59e0b;
+    color: #0f172a;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+  .tgt-print-btn:hover {
+    background: #fbbf24;
+  }
+
+  /* Score & Percentile Cards */
+  .tgt-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .tgt-stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .tgt-stat-card.highlight-score {
+    background: #eff6ff;
+    border: 2px solid #2563eb;
+  }
+  .tgt-stat-card.highlight-pct {
+    background: #fefce8;
+    border: 2px solid #eab308;
+  }
+  .tgt-stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+  .tgt-stat-val {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .tgt-stat-sub {
+    font-size: 11.5px;
+    color: #475569;
+    margin-top: 4px;
+  }
+
+  /* Percentile Scale Bar */
+  .tgt-pct-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .tgt-pct-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #1e3a8a;
+  }
+  .tgt-pct-bar-wrap {
+    background: #e2e8f0;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .tgt-pct-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #16a34a 100%);
+    transition: width 0.6s ease;
+  }
+  .tgt-pct-benchmarks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  /* Review Solutions */
+  .tgt-review-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+  .tgt-filter-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tgt-filter-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tgt-filter-btn.active {
+    background: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
+  }
+  .tgt-sol-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .tgt-sol-card.correct {
+    border-left: 5px solid #16a34a;
+  }
+  .tgt-sol-card.wrong {
+    border-left: 5px solid #dc2626;
+  }
+  .tgt-sol-card.unattempted {
+    border-left: 5px solid #94a3b8;
+  }
+  .tgt-sol-opt {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 6px 0;
+    font-size: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .tgt-sol-opt.is-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    font-weight: 700;
+    color: #14532d;
+  }
+  .tgt-sol-opt.is-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    font-weight: 700;
+    color: #7f1d1d;
+  }
+  .tgt-exp-box {
+    margin-top: 12px;
+    background: #f1f5f9;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #1e293b;
+  }
+
+  .tgt-hidden {
+    display: none !important;
+  }
+
+  /* Watermark Container for Print / PDF */
+  .tgt-print-watermark {
+    display: none;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #tgt-mock-app, #tgt-mock-app * {
+      visibility: visible;
+    }
+    #tgt-mock-app {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      box-shadow: none;
+      border: none;
+      margin: 0;
+    }
+    .tgt-no-print {
+      display: none !important;
+    }
+    .tgt-print-watermark {
+      display: flex !important;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .tgt-print-watermark-text {
+      font-size: 110px;
+      font-weight: 900;
+      color: #0f172a;
+      opacity: 0.25;
+      transform: rotate(-45deg);
+      letter-spacing: 8px;
+      user-select: none;
+      white-space: nowrap;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="tgt-mock-app">
+  <!-- Print Watermark (45 deg, 25% opacity) -->
+  <div class="tgt-print-watermark">
+    <div class="tgt-print-watermark-text">JobAlerT</div>
+  </div>
+
+  <!-- Top Header -->
+  <div class="tgt-header">
+    <div class="tgt-brand">
+      <span class="tgt-brand-badge">JobAlerT • UP TGT 2026 New Pattern</span>
+      <h1>UP TGT Mathematics — Ultra-Hard Full Mock Test</h1>
+      <p>90 Mixed Questions • Complete 2026 Syllabus • +3 / −1 Negative Marking</p>
+    </div>
+    <div class="tgt-timer-box" id="tgt-active-hud" style="display:none;">
+      <div class="tgt-candidate-chip" id="tgt-hud-name">Candidate: Guest</div>
+      <div class="tgt-timer safe" id="tgt-timer">90:00</div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: Candidate Entry & Instructions -->
+  <div id="tgt-screen-start" class="tgt-start-screen">
+    <div class="tgt-start-title">
+      <h2>Candidate Registration & Exam Instructions</h2>
+      <p>Enter your name below to unlock the 90-minute UP TGT Mathematics 2026 Mock Test</p>
+    </div>
+
+    <div class="tgt-rules-grid">
+      <div class="tgt-rule-card">
+        <strong>90 Questions</strong>
+        <span>Completely Mixed Order</span>
+      </div>
+      <div class="tgt-rule-card">
+        <strong>90 Minutes</strong>
+        <span>Live Countdown Timer</span>
+      </div>
+      <div class="tgt-rule-card">
+        <strong>270 Marks</strong>
+        <span>+3 Correct / −1 Wrong</span>
+      </div>
+      <div class="tgt-rule-card">
+        <strong>Percentile</strong>
+        <span>Normalized Score Report</span>
+      </div>
+    </div>
+
+    <div class="tgt-instructions">
+      <strong>Question Composition & Pattern Blueprint:</strong>
+      <ul>
+        <li><strong>Mixed Question Sequence:</strong> 38 One-Liner, 11 Four-Statement, 12 Five-Statement, and 29 Match-the-Following questions are randomly interleaved across Q.1 to Q.90.</li>
+        <li><strong>Anti-Guessing Design:</strong> Statement-based items contain varied combinations of true/false assertions; Match-the-Following items feature side-by-side List-I / List-II tables with shuffled options.</li>
+        <li><strong>Syllabus Coverage:</strong> Covers Commercial Maths, Statistics, Probability, Modern & Linear Algebra, Calculus, Differential Equations, 2D & 3D Geometry, Vector Analysis, Statics, and Dynamics.</li>
+      </ul>
+    </div>
+
+    <div class="tgt-form-group">
+      <label for="tgt-input-name">Candidate Full Name <span style="color:#dc2626;">*</span></label>
+      <input type="text" id="tgt-input-name" placeholder="Enter your full name (e.g., Ankit Verma)" required>
+    </div>
+    <div class="tgt-form-group">
+      <label for="tgt-input-roll">Roll Number / Target Batch (Optional)</label>
+      <input type="text" id="tgt-input-roll" placeholder="e.g., UPTGT-2026-0412">
+    </div>
+
+    <button type="button" class="tgt-start-btn" onclick="startTgtTest()">Start 90-Minute Mock Test →</button>
+  </div>
+
+  <!-- SCREEN 2: Active Test Interface -->
+  <div id="tgt-screen-test" class="tgt-test-container tgt-hidden">
+    <div class="tgt-question-card">
+      <div>
+        <div class="tgt-q-meta">
+          <span class="tgt-q-num" id="tgt-q-number">Question 1 of 90</span>
+          <div class="tgt-q-badges">
+            <span class="tgt-topic-badge" id="tgt-q-topic">Topic</span>
+            <span class="tgt-type-badge" id="tgt-q-type">Type</span>
+            <span class="tgt-marks-badge">+3 / −1</span>
+          </div>
+        </div>
+
+        <div class="tgt-q-text" id="tgt-q-text"></div>
+        <div id="tgt-q-extra"></div>
+        <div class="tgt-options" id="tgt-q-options"></div>
+      </div>
+
+      <div class="tgt-controls">
+        <div class="tgt-btn-group">
+          <button type="button" class="tgt-btn tgt-btn-prev" onclick="navQuestion(-1)">← Previous</button>
+          <button type="button" class="tgt-btn tgt-btn-clear" onclick="clearResponse()">Clear Response</button>
+          <button type="button" class="tgt-btn tgt-btn-review" onclick="toggleReview()">Mark for Review</button>
+        </div>
+        <div class="tgt-btn-group">
+          <button type="button" class="tgt-btn tgt-btn-next" onclick="navQuestion(1)">Save & Next →</button>
+          <button type="button" class="tgt-btn tgt-btn-submit" onclick="confirmSubmitTest()">Submit Test</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sequential Question Palette -->
+    <div class="tgt-sidebar">
+      <div class="tgt-palette-header">
+        <span>Question Palette (1–90)</span>
+        <span id="tgt-answered-count" style="font-size:12px; color:#16a34a;">0/90 Solved</span>
+      </div>
+      <div class="tgt-legend">
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#16a34a;"></span> Answered</div>
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#fee2e2; border:1px solid #ef4444;"></span> Not Answered</div>
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#7c3aed;"></span> Marked Review</div>
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> Not Visited</div>
+      </div>
+      <div class="tgt-palette-grid" id="tgt-palette"></div>
+      <button type="button" class="tgt-btn tgt-btn-submit" style="width:100%; margin-top:6px;" onclick="confirmSubmitTest()">Final Submit & View Result</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Result & Detailed Solutions -->
+  <div id="tgt-screen-result" class="tgt-result-screen tgt-hidden">
+    <div class="tgt-result-banner">
+      <div>
+        <h2 id="tgt-res-title">Performance Scorecard — JobAlerT</h2>
+        <p id="tgt-res-meta">Candidate: — | Time Taken: —</p>
+      </div>
+      <button type="button" class="tgt-print-btn tgt-no-print" onclick="window.print()">🖨️ Print / Save PDF (JobAlerT)</button>
+    </div>
+
+    <div class="tgt-stats-grid">
+      <div class="tgt-stat-card highlight-score">
+        <div class="tgt-stat-label">Total Score</div>
+        <div class="tgt-stat-val" id="tgt-res-score">0 / 270</div>
+        <div class="tgt-stat-sub">+3 Correct | −1 Incorrect</div>
+      </div>
+      <div class="tgt-stat-card highlight-pct">
+        <div class="tgt-stat-label">Expected Percentile</div>
+        <div class="tgt-stat-val" id="tgt-res-percentile">0.00%ile</div>
+        <div class="tgt-stat-sub">Normalized UP TGT 2026 Scale</div>
+      </div>
+      <div class="tgt-stat-card">
+        <div class="tgt-stat-label">Correct Answers</div>
+        <div class="tgt-stat-val" style="color:#16a34a;" id="tgt-res-correct">0</div>
+        <div class="tgt-stat-sub" id="tgt-res-pos-marks">+0 Marks</div>
+      </div>
+      <div class="tgt-stat-card">
+        <div class="tgt-stat-label">Wrong Answers</div>
+        <div class="tgt-stat-val" style="color:#dc2626;" id="tgt-res-wrong">0</div>
+        <div class="tgt-stat-sub" id="tgt-res-neg-marks">−0 Marks</div>
+      </div>
+      <div class="tgt-stat-card">
+        <div class="tgt-stat-label">Unattempted & Accuracy</div>
+        <div class="tgt-stat-val" id="tgt-res-unattempted">90</div>
+        <div class="tgt-stat-sub" id="tgt-res-accuracy">Accuracy: 0.00%</div>
+      </div>
+    </div>
+
+    <div class="tgt-pct-box">
+      <h3>Expected Percentile Calibration (UP TGT Mathematics 2026 Ultra-Hard Benchmark)</h3>
+      <div class="tgt-pct-bar-wrap">
+        <div class="tgt-pct-bar-fill" id="tgt-pct-bar" style="width: 0%;"></div>
+      </div>
+      <div class="tgt-pct-benchmarks">
+        <span>≤ 0 Marks → 0.00 %ile</span>
+        <span>108 Marks → 50.00 %ile (Median Cutoff)</span>
+        <span>≥ 267 Marks → 100.00 %ile (Topper)</span>
+      </div>
+    </div>
+
+    <div class="tgt-review-header">
+      <h3 style="margin:0; color:#0f172a;">Detailed Solutions & Answer Key (All 90 Questions)</h3>
+      <div class="tgt-filter-btns tgt-no-print">
+        <button type="button" class="tgt-filter-btn active" onclick="filterSolutions('all', this)">All (90)</button>
+        <button type="button" class="tgt-filter-btn" onclick="filterSolutions('correct', this)">Correct</button>
+        <button type="button" class="tgt-filter-btn" onclick="filterSolutions('wrong', this)">Incorrect</button>
+        <button type="button" class="tgt-filter-btn" onclick="filterSolutions('unattempted', this)">Unattempted</button>
+      </div>
+    </div>
+
+    <div id="tgt-solutions-list"></div>
+  </div>
+</div>
+
+<script>
+const TGT_QUESTIONS = [{"type": "oneliner", "topic": "Algebra - Series", "q": "Find the sum to infinity of the series: 1 + (1 + 1/2)·(1/3) + (1 + 1/2 + 1/4)·(1/9) + (1 + 1/2 + 1/4 + 1/8)·(1/27) + ...", "options": ["12/5", "18/5", "9/5", "3/2"], "ans": 2, "exp": "General term Tₙ = [1 − (1/2)ⁿ]/(1 − 1/2) · (1/3)ⁿ⁻¹ = 2 [1 − (1/2)ⁿ] (1/3)ⁿ⁻¹ for n ≥ 1. Summing from n = 1 to ∞: S = 2 Σ (1/3)ⁿ⁻¹ − Σ (1/6)ⁿ⁻¹ = 2/(1 − 1/3) − 1/(1 − 1/6) = 3 − 6/5 = 9/5.", "id": 1}, {"type": "stmt4", "topic": "Differential Equations", "q": "Consider the first-order ordinary differential equation dy/dx = f(x, y):", "statements": ["1. If M dx + N dy = 0 is homogeneous and Mx + Ny ≠ 0, then 1/(Mx + Ny) is an integrating factor.", "2. Clairaut's equation y = px + f(p) (where p = dy/dx) has general solution y = cx + f(c), and its singular solution is obtained by eliminating p between y = px + f(p) and x + f'(p) = 0.", "3. The Wronskian of two linearly independent solutions of y'' + P(x)y' + Q(x)y = 0 can vanish at an interior point where P, Q are continuous.", "4. Every exact differential equation has a unique integrating factor."], "options": ["1, 2 and 3 are correct", "1 and 2 are correct", "2 and 4 are correct", "Only 2 is correct"], "ans": 1, "exp": "Statement 1 is TRUE (Euler's theorem directly proves d[(Mx+Ny)⁻¹(Mdx+Ndy)] = 0). Statement 2 is TRUE (standard property of Clairaut's form; singular solution is the p-discriminant envelope). Statement 3 is FALSE (Abel's theorem: Wronskian of two linearly independent solutions is either identically zero or NEVER zero on the interval of continuity). Statement 4 is FALSE (if μ is an integrating factor, μ·φ(u) is also an integrating factor, so infinitely many exist).", "id": 2}, {"type": "oneliner", "topic": "Vector Calculus", "q": "If r = xî + yĵ + zk̂ and r = |r|, what is the value of div(rⁿ r)?", "options": ["(n + 3)rⁿ", "3 rⁿ", "(n + 2)rⁿ", "n rⁿ⁻¹"], "ans": 0, "exp": "Using the identity ∇·(φ A) = (∇φ)·A + φ(∇·A): here φ = rⁿ and A = r. ∇(rⁿ) = n rⁿ⁻¹ (r/r) = n rⁿ⁻² r. Thus ∇·(rⁿ r) = n rⁿ⁻² (r·r) + rⁿ (3) = (n + 3)rⁿ.", "id": 3}, {"type": "match", "topic": "Taylor & Maclaurin Series", "q": "Match List-I (Function) with List-II (Maclaurin Expansion):", "list1": ["A. ln(1 + x) for −1 < x ≤ 1", "B. tan⁻¹ x for |x| ≤ 1", "C. sinh x for all x ∈ R", "D. (1 − x)⁻² for |x| < 1"], "list2": ["1. 1 + 2x + 3x² + 4x³ + ...", "2. x − x³/3 + x⁵/5 − x⁷/7 + ...", "3. x − x²/2 + x³/3 − x⁴/4 + ...", "4. x + x³/3! + x⁵/5! + x⁷/7! + ..."], "options": ["A-3, B-2, C-4, D-1", "A-2, B-3, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-2, C-4, D-3"], "ans": 0, "exp": "A-3 (logarithmic series), B-2 (Gregory's series), C-4 (odd powers with + signs), D-1 (binomial series for negative index).", "id": 4}, {"type": "oneliner", "topic": "3D Geometry - Lines & Planes", "q": "Find the shortest distance between the skew lines (x − 3)/1 = (y − 5)/(−2) = (z − 7)/1 and (x + 1)/7 = (y + 1)/(−6) = (z + 1)/1.", "options": ["2√29", "√29", "3√29", "4√29"], "ans": 0, "exp": "a₂ − a₁ = (−4, −6, −8). Cross product b₁ × b₂ = |i j k; 1 −2 1; 7 −6 1| = (4, 6, 8). Notice a₂ − a₁ = −(4, 6, 8) is parallel to b₁ × b₂! Thus SD = |(a₂ − a₁)·(b₁ × b₂)| / |b₁ × b₂| = |−16 − 36 − 64| / √(16 + 36 + 64) = 116 / √116 = √116 = 2√29.", "id": 5}, {"type": "match", "topic": "Asymptotes & Curve Tracing", "q": "Match List-I (Famous Curve) with List-II (Cartesian / Polar Equation):", "list1": ["A. Cardioid", "B. Cissoid of Diocles", "C. Folium of Descartes", "D. Lemniscate of Bernoulli"], "list2": ["1. x³ + y³ = 3axy", "2. r² = a² cos 2θ", "3. r = a(1 + cos θ)", "4. y²(2a − x) = x³"], "options": ["A-4, B-3, C-1, D-2", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-2, B-4, C-1, D-3"], "ans": 1, "exp": "A: Cardioid r = a(1 + cos θ) (3). B: Cissoid y²(2a − x) = x³ (4). C: Folium x³ + y³ = 3axy (1). D: Lemniscate r² = a² cos 2θ (2).", "id": 6}, {"type": "match", "topic": "Complex Numbers - Loci", "q": "Match List-I (Complex Equation) with List-II (Geometric Locus in Argand Plane):", "list1": ["A. |z − 2| + |z + 2| = 6", "B. |z − 2| − |z + 2| = 3", "C. arg[(z − 1)/(z + 1)] = π/2", "D. |z − 3i| = |z + 3|"], "list2": ["1. Straight line (perpendicular bisector)", "2. Semicircle", "3. Ellipse", "4. One branch of a hyperbola"], "options": ["A-4, B-3, C-2, D-1", "A-1, B-4, C-2, D-3", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 2, "exp": "A: Sum of distances to foci (±2,0) is 6 > 4 ⇒ Ellipse (3). B: Difference of distances = 3 < 4 (without modulus) ⇒ single branch of hyperbola (4). C: Angle subtended by segment [−1, 1] is +π/2 ⇒ upper semicircle (2). D: Equidistant from (0,3) and (−3,0) ⇒ perpendicular bisector line (1).", "id": 7}, {"type": "match", "topic": "Conic Sections - Eccentricity", "q": "Match List-I (Conic Equation) with List-II (Eccentricity e):", "list1": ["A. 9x² + 25y² = 225", "B. 9x² − 16y² = 144", "C. x² − y² = 36", "D. y² − 12x + 4y + 40 = 0"], "list2": ["1. 1", "2. √2", "3. 4/5", "4. 5/4"], "options": ["A-4, B-3, C-1, D-2", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1", "A-2, B-4, C-3, D-1"], "ans": 1, "exp": "A: x²/25 + y²/9 = 1 ⇒ e = √(1 − 9/25) = 4/5 (3). B: x²/16 − y²/9 = 1 ⇒ e = √(1 + 9/16) = 5/4 (4). C: Rectangular hyperbola ⇒ e = √2 (2). D: Parabola ⇒ e = 1 (1).", "id": 8}, {"type": "oneliner", "topic": "Matrices & Determinants", "q": "Let A be a 3 × 3 non-singular matrix such that A² − 5A + 7I = O and det(A) = 7. What is the value of det(adj(A) − 2A⁻¹)?", "options": ["64/7", "216/7", "125/7", "343/7"], "ans": 2, "exp": "Since det(A) = 7, adj(A) = det(A)·A⁻¹ = 7 A⁻¹. Therefore, adj(A) − 2A⁻¹ = 7A⁻¹ − 2A⁻¹ = 5A⁻¹. Taking determinant: det(5A⁻¹) = 5³ · det(A⁻¹) = 125 / 7.", "id": 9}, {"type": "oneliner", "topic": "Differential Calculus - Limits", "q": "Evaluate: lim (x → 0) [ (eˣ − e⁻ˣ − 2x) / (x − sin x) ].", "options": ["1", "2", "3", "4"], "ans": 1, "exp": "Using Taylor expansions around x = 0: eˣ − e⁻ˣ − 2x = 2(x + x³/3! + x⁵/5! + ...) − 2x = x³/3 + x⁵/60 + ... Denominator: x − sin x = x − (x − x³/3! + x⁵/5! − ...) = x³/6 − x⁵/120 + ... Dividing numerator by denominator as x → 0 gives (1/3)/(1/6) = 2.", "id": 10}, {"type": "stmt4", "topic": "Conic Sections", "q": "Consider a general second-degree equation S ≡ ax² + 2hxy + by² + 2gx + 2fy + c = 0 with Δ = abc + 2fgh − af² − bg² − ch². Which statements are valid?", "statements": ["1. If Δ ≠ 0 and h² = ab, the equation always represents a parabola.", "2. If Δ = 0 and h² < ab, the equation represents a pair of coincident real straight lines.", "3. If Δ ≠ 0, a + b = 0, and h² > ab, the equation represents a rectangular hyperbola.", "4. The eccentricity of any rectangular hyperbola is always √2."], "options": ["2, 3 and 4 are correct", "3 and 4 are correct", "1, 3 and 4 are correct", "1 and 4 are correct"], "ans": 2, "exp": "Statement 1 is TRUE (Δ ≠ 0 ensures non-degenerate conic, h² = ab ensures eccentricity e = 1 ⇒ parabola). Statement 2 is FALSE (for Δ = 0 and h² < ab, it represents a single point / pair of imaginary lines intersecting at a real point, NOT coincident real lines which require h² = ab). Statement 3 is TRUE (a + b = 0 means asymptotes are perpendicular). Statement 4 is TRUE (e = √(1 + b²/a²) = √(1 + 1) = √2).", "id": 11}, {"type": "oneliner", "topic": "Dynamics - Simple Harmonic Motion", "q": "A particle executing SHM has velocities v₁ and v₂ at distances x₁ and x₂ respectively from the mean position. What is its time period T?", "options": ["2π √[(x₂² − x₁²) / (v₁² − v₂²)]", "π √[(x₂² − x₁²) / (v₁² − v₂²)]", "2π √[(x₁² + x₂²) / (v₁² + v₂²)]", "2π √[(v₁² − v₂²) / (x₂² − x₁²)]"], "ans": 0, "exp": "In SHM, v₁² = ω²(a² − x₁²) and v₂² = ω²(a² − x₂²). Subtracting gives v₁² − v₂² = ω²(x₂² − x₁²) ⇒ ω = √[(v₁² − v₂²)/(x₂² − x₁²)]. Hence T = 2π/ω = 2π √[(x₂² − x₁²)/(v₁² − v₂²)].", "id": 12}, {"type": "match", "topic": "Calculus - Maxima, Minima & Extrema", "q": "Match List-I (Function) with List-II (Global Minimum / Maximum Value):", "list1": ["A. Maximum value of (ln x) / x for x > 0", "B. Minimum value of xˣ for x > 0", "C. Maximum value of 3 sin x + 4 cos x", "D. Minimum value of 4 tan² θ + 9 cot² θ"], "list2": ["1. 12", "2. 5", "3. 1 / e", "4. (1 / e)^(1/e)"], "options": ["A-3, B-2, C-4, D-1", "A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A: Occurs at x = e ⇒ 1/e (3). B: Occurs at x = 1/e ⇒ (1/e)^(1/e) (4). C: √(3²+4²) = 5 (2). D: By AM-GM, ≥ 2√(4×9) = 12 (1).", "id": 13}, {"type": "match", "topic": "Definite Integrals", "q": "Match List-I (Definite Integral) with List-II (Value):", "list1": ["A. ∫ (from 0 to π/2) ln(sin x) dx", "B. ∫ (from 0 to π) x sin x / (1 + cos² x) dx", "C. ∫ (from 0 to ∞) e^(−x²) dx", "D. ∫ (from 0 to 1) ln(x) / (1 − x) dx"], "list2": ["1. √π / 2", "2. −π² / 6", "3. −(π/2) ln 2", "4. π² / 4"], "options": ["A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-2, B-4, C-1, D-3", "A-4, B-3, C-1, D-2"], "ans": 0, "exp": "A: Euler's classic integral = −(π/2) ln 2 (3). B: Using King's rule, (π/2) ∫₀^π sin x/(1+cos²x) dx = (π/2)(π/2) = π²/4 (4). C: Gaussian integral = √π/2 (1). D: −Σ 1/n² = −π²/6 (2).", "id": 14}, {"type": "oneliner", "topic": "Complex Numbers", "q": "If z is a complex number satisfying |z − 2 − 3i| ≤ 2, what is the maximum value of |z + 1 + i|²?", "options": ["64", "49", "36", "29"], "ans": 1, "exp": "The disk has centre C(2, 3) and radius R = 2. Distance from P(−1, −1) to C(2, 3) is √[(2+1)² + (3+1)²] = √(9 + 16) = 5. By triangle inequality, max |z + 1 + i| = PC + R = 5 + 2 = 7. Hence max |z + 1 + i|² = 49.", "id": 15}, {"type": "oneliner", "topic": "Higher Order Differential Equations", "q": "What is the particular integral (P.I.) of the differential equation (D² − 4D + 4)y = x² e^(2x)?", "options": ["(x⁴ / 24) e^(2x)", "(x⁴ / 12) e^(2x)", "(x³ / 6) e^(2x)", "(x² / 2) e^(2x)"], "ans": 1, "exp": "P.I. = [1 / (D − 2)²] (x² e^(2x)) = e^(2x) [1 / D²] (x²). Integrating x² twice gives ∫ (x³/3) dx = x⁴ / 12. Hence P.I. = (x⁴ / 12) e^(2x).", "id": 16}, {"type": "oneliner", "topic": "Commercial Maths", "q": "A sum of ₹ 1,26,100 is borrowed at 5% per annum compound interest and is repaid in three equal annual instalments. What is the difference between one annual instalment and the total compound interest paid?", "options": ["₹ 35,210", "₹ 32,815", "₹ 33,490", "₹ 31,490"], "ans": 2, "exp": "Here r = 5% = 1/20. Principal P = x[(20/21) + (20/21)² + (20/21)³] = x(8820 + 8400 + 8000)/9261 = 25220x/9261. Given P = ₹ 1,26,100 ⇒ x = 5 × 9261 = ₹ 46,305. Total paid = 3 × 46,305 = ₹ 1,38,915. Total Interest = 1,38,915 - 1,26,100 = ₹ 12,815. Required difference = 46,305 - 12,815 = ₹ 33,490.", "id": 17}, {"type": "oneliner", "topic": "Differential Calculus - Continuity", "q": "Let f(x) = [x] + √(x − [x]), where [·] denotes the greatest integer function. At how many points in the open interval (0, 5) is f(x) non-differentiable?", "options": ["5", "9", "8", "4"], "ans": 3, "exp": "At every integer x = k ∈ {1, 2, 3, 4}: LHL = (k − 1) + 1 = k, RHL = k + 0 = k, so f(x) is continuous everywhere! However, LHD at x = k is lim (h→0⁺) [k − 1 + √(1 − h) − k]/(−h) = lim [1 − √(1 − h)]/h = 1/2, while RHD at x = k is lim (h→0⁺) [k + √h − k]/h = +∞. Hence f(x) is non-differentiable at all 4 integers {1, 2, 3, 4} in (0, 5).", "id": 18}, {"type": "oneliner", "topic": "Theory of Equations", "q": "If α, β, γ are the roots of the cubic equation x³ − 3x² + 4x − 1 = 0, what is the value of (α² + β²)(β² + γ²)(γ² + α²)?", "options": ["15", "11", "9", "17"], "ans": 2, "exp": "Given α+β+γ = 3, αβ+βγ+γα = 4, αβγ = 1. Here s = α²+β²+γ² = 3² − 2(4) = 1. Thus α²+β² = 1 − γ², β²+γ² = 1 − α², γ²+α² = 1 − β². Product = (1 − α²)(1 − β²)(1 − γ²) = P(1)·(−P(−1)), where P(x) = x³ − 3x² + 4x − 1. Since P(1) = 1 and −P(−1) = −(−1 − 3 − 4 − 1) = 9, product = 1 × 9 = 9.", "id": 19}, {"type": "oneliner", "topic": "3D Geometry - Sphere & Cone", "q": "What is the semi-vertical angle of the right circular cone which passes through the three coordinate axes?", "options": ["cos⁻¹(1/√3)", "sin⁻¹(1/√3)", "cos⁻¹(1/3)", "tan⁻¹(√2)"], "ans": 0, "exp": "The equation of a cone passing through the coordinate axes has the form fyz + gzx + hxy = 0. For a right circular cone, f = g = h = 1 ⇒ yz + zx + xy = 0. Its axis is equally inclined to the three axes, having direction cosines (1/√3, 1/√3, 1/√3). Since the x-axis (1, 0, 0) is a generator, cos α = 1/√3 ⇒ α = cos⁻¹(1/√3).", "id": 20}, {"type": "oneliner", "topic": "Differential Equations", "q": "Find the orthogonal trajectories of the family of confocal conics x² / (a² + λ) + y² / (b² + λ) = 1, where λ is a parameter.", "options": ["It is self-orthogonal", "xy = c", "x² + y² = cλ", "x² − y² = c"], "ans": 0, "exp": "Differentiating w.r.t. x: x/(a²+λ) + y y'/(b²+λ) = 0 ⇒ (b²+λ)/(a²+λ) = −y y'/x. Solving for λ gives a² + λ = (a² − b²)x / (x + y y') and b² + λ = −(a² − b²)y y' / (x + y y'). Substituting into the original equation gives (x + y y')(x − y/y') = a² − b². Replacing y' by −1/y' leaves the differential equation completely invariant! Hence the family is self-orthogonal.", "id": 21}, {"type": "match", "topic": "Matrices - Special Types", "q": "Match List-I (Matrix Condition) with List-II (Eigenvalue Property):", "list1": ["A. Hermitian Matrix (A* = A)", "B. Skew-Hermitian Matrix (A* = −A)", "C. Unitary Matrix (A*A = I)", "D. Nilpotent Matrix (Aᵏ = O)"], "list2": ["1. All eigenvalues have modulus 1", "2. All eigenvalues are purely imaginary or zero", "3. All eigenvalues are strictly zero", "4. All eigenvalues are purely real"], "options": ["A-4, B-2, C-1, D-3", "A-4, B-1, C-2, D-3", "A-2, B-4, C-1, D-3", "A-1, B-2, C-4, D-3"], "ans": 0, "exp": "A: Hermitian ⇒ real eigenvalues (4). B: Skew-Hermitian ⇒ purely imaginary or zero (2). C: Unitary ⇒ |λ| = 1 (1). D: Nilpotent ⇒ λᵏ = 0 ⇒ λ = 0 (3).", "id": 22}, {"type": "stmt5", "topic": "Algebra - Sequence & Series", "q": "Examine the convergence of the following five infinite series:", "statements": ["1. Σ (1 / nᵖ) converges if and only if p > 1.", "2. Σ [1 / (n ln n)] (from n = 2 to ∞) is convergent by the Integral Test.", "3. The alternating series Σ (−1)ⁿ⁻¹ / √n is conditionally convergent.", "4. If lim (n → ∞) aₙ = 0, then the series Σ aₙ must converge.", "5. By D'Alembert's Ratio Test, if lim (aₙ₊₁ / aₙ) = 1, the series necessarily diverges."], "options": ["Only 1 is correct", "1, 3 and 4 are correct", "1, 2 and 3 are correct", "1 and 3 are correct"], "ans": 3, "exp": "Statement 1 is TRUE (p-series test). Statement 2 is FALSE (∫ dx/(x ln x) = ln(ln x) → ∞, so it diverges). Statement 3 is TRUE (converges by Leibniz test, but Σ 1/√n diverges, so conditionally convergent). Statement 4 is FALSE (harmonic series Σ 1/n has aₙ → 0 yet diverges). Statement 5 is FALSE (Ratio test is inconclusive when limit = 1).", "id": 23}, {"type": "stmt4", "topic": "Trigonometry & Hyperbolic Functions", "q": "Check the correctness of the following identities involving circular and hyperbolic functions:", "statements": ["1. cosh² x + sinh² x = cosh 2x.", "2. sin(ix) = −i sinh x and cos(ix) = −cosh x.", "3. tanh⁻¹ x = (1/2) ln[(1 − x)/(1 + x)] for |x| < 1.", "4. The fundamental period of f(x) = |sin x| + |cos x| is π/2."], "options": ["2 and 3 are correct", "1 and 4 are correct", "Only 1 is correct", "1, 2 and 4 are correct"], "ans": 1, "exp": "Statement 1 is TRUE. Statement 2 is FALSE (sin(ix) = +i sinh x and cos(ix) = +cosh x). Statement 3 is FALSE (should be ln[(1+x)/(1−x)]). Statement 4 is TRUE. Hence ONLY 1 and 4 are correct.", "id": 24}, {"type": "oneliner", "topic": "2D Geometry - Pair of Lines", "q": "If the pair of straight lines ax² + 2hxy + by² = 0 is rotated about the origin through an angle of 90°, what is the equation of the new pair of lines?", "options": ["hx² − (a + b)xy + hy² = 0", "bx² − 2hxy + ay² = 0", "bx² + 2hxy + ay² = 0", "ax² − 2hxy + by² = 0"], "ans": 1, "exp": "Rotation by +90° transforms (x, y) → (−y, x). Substituting x → −y and y → x into ax² + 2hxy + by² = 0 yields a(−y)² + 2h(−y)(x) + bx² = 0 ⇒ bx² − 2hxy + ay² = 0.", "id": 25}, {"type": "match", "topic": "Algebra - Determinants", "q": "Match List-I (Special Determinant) with List-II (Factorized Value):", "list1": ["A. |1  1  1; a  b  c; a²  b²  c²|", "B. |1  1  1; a  b  c; a³  b³  c³|", "C. |a  b  c; b  c  a; c  a  b|", "D. |1+a  1  1; 1  1+b  1; 1  1  1+c|"], "list2": ["1. abc (1 + 1/a + 1/b + 1/c)", "2. −(a + b + c)(a² + b² + c² − ab − bc − ca)", "3. (a − b)(b − c)(c − a)", "4. (a − b)(b − c)(c − a)(a + b + c)"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A-3 (Vandermonde 3×3), B-4 (symmetric polynomial factor), C-2 (circulant determinant), D-1 (border determinant).", "id": 26}, {"type": "match", "topic": "Statics - Virtual Work & Equilibrium", "q": "Match List-I (Statics Concept) with List-II (Governing Equation / Result):", "list1": ["A. Lami's Theorem for three concurrent forces P, Q, R", "B. Intrinsic equation of a common catenary", "C. Angle of friction λ and coefficient of limiting friction μ", "D. Resultant R of two forces P and Q inclined at angle α"], "list2": ["1. R = √(P² + Q² + 2PQ cos α)", "2. μ = tan λ", "3. P / sin α = Q / sin β = R / sin γ", "4. s = c tan ψ"], "options": ["A-1, B-4, C-2, D-3", "A-3, B-2, C-4, D-1", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A-3, B-4, C-2, D-1 are the fundamental equations of Statics.", "id": 27}, {"type": "oneliner", "topic": "Linear Algebra", "q": "Let T : R³ → R³ be a linear transformation defined by T(x, y, z) = (x + 2y − z, 2x + 4y − 2z, −x − 2y + z). What is the dimension of the kernel (nullity) of T?", "options": ["3", "1", "0", "2"], "ans": 3, "exp": "Notice that Row 2 = 2 × Row 1 and Row 3 = −1 × Row 1 in the matrix of T. Thus rank(T) = 1. By Rank-Nullity Theorem, nullity(T) = dim(R³) − rank(T) = 3 − 1 = 2.", "id": 28}, {"type": "match", "topic": "Trigonometric Equations - General Solutions", "q": "Match List-I (Trigonometric Equation) with List-II (General Solution, n ∈ Z):", "list1": ["A. sin θ = sin α", "B. cos θ = cos α", "C. tan² θ = tan² α", "D. cos θ = 0"], "list2": ["1. (2n + 1) π/2", "2. nπ ± α", "3. 2nπ ± α", "4. nπ + (−1)ⁿ α"], "options": ["A-1, B-3, C-2, D-4", "A-3, B-4, C-2, D-1", "A-4, B-2, C-3, D-1", "A-4, B-3, C-2, D-1"], "ans": 3, "exp": "A-4, B-3, C-2, D-1 are the exact standard general solution formulas.", "id": 29}, {"type": "stmt5", "topic": "Dynamics - Work, Energy & Impulse", "q": "Assess the truth of the following five principles in Dynamics:", "statements": ["1. The work done by a non-conservative frictional force around a closed loop is always zero.", "2. When two smooth elastic spheres collide obliquely, the component of velocity of each sphere along the common tangent remains unchanged.", "3. In SHM of amplitude a, kinetic energy equals potential energy at displacement x = ±a/2.", "4. For a projectile on a horizontal plane, maximum height is u² sin² α / g.", "5. Impulse of a variable force equals the rate of change of linear momentum."], "options": ["1 and 2 are correct", "Only 2 is correct", "2, 4 and 5 are correct", "2 and 3 are correct"], "ans": 1, "exp": "Statement 1 is FALSE (work by non-conservative force over a closed path is non-zero). Statement 2 is TRUE (smooth spheres exert no tangential impulse). Statement 3 is FALSE (occurs at x = ±a/√2). Statement 4 is FALSE (missing factor of 2 in denominator: u² sin²α / 2g). Statement 5 is FALSE (impulse equals total change in momentum, whereas force equals rate of change). Hence ONLY 2 is correct.", "id": 30}, {"type": "oneliner", "topic": "Inverse Trigonometry", "q": "What is the exact value of the infinite series Σ (from r = 1 to ∞) tan⁻¹ (2 / r²)?", "options": ["tan⁻¹(2)", "π", "3π/4", "π/2"], "ans": 2, "exp": "For r ≥ 2, tan⁻¹(2/r²) = tan⁻¹[( (r+1) − (r−1) ) / (1 + (r+1)(r−1))] = tan⁻¹(r+1) − tan⁻¹(r−1). Summing from r = 2 to N gives tan⁻¹(N+1) + tan⁻¹(N) − tan⁻¹(2) − tan⁻¹(1). Adding the r = 1 term tan⁻¹(2) and taking N → ∞ yields π/2 + π/2 − π/4 = 3π/4.", "id": 31}, {"type": "match", "topic": "Statics - Centre of Gravity", "q": "Match List-I (Uniform Lamina / Solid) with List-II (Distance of CG from Base / Centre):", "list1": ["A. Solid Hemisphere of radius r (from base)", "B. Hollow Hemispherical Shell of radius r (from base)", "C. Solid Right Circular Cone of height h (from base)", "D. Semicircular Lamina of radius r (from bounding diameter)"], "list2": ["1. 4r / (3π)", "2. h / 4", "3. 3r / 8", "4. r / 2"], "options": ["A-3, B-2, C-4, D-1", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A: Solid hemisphere = 3r/8 (3). B: Hollow hemisphere = r/2 (4). C: Solid cone = h/4 (2). D: Semicircular plate = 4r/(3π) (1).", "id": 32}, {"type": "stmt5", "topic": "Matrices & System of Equations", "q": "Consider a non-homogeneous system of linear equations AX = B in n unknowns, where A is an m × n matrix:", "statements": ["1. A non-homogeneous system AX = B is consistent if and only if rank(A) = rank([A | B]).", "2. If A is an n × n matrix with det(A) = 0, then AX = B always has infinitely many solutions.", "3. If rank(A) = rank([A | B]) = r < n, the general solution contains r arbitrary parameters.", "4. Every homogeneous system AX = O has only the trivial solution X = O.", "5. The eigenvalues of a real symmetric matrix are always real, and eigenvectors for distinct eigenvalues are orthogonal."], "options": ["1 and 5 are correct", "1, 3 and 5 are correct", "Only 1 is correct", "1, 2, 4 and 5 are correct"], "ans": 0, "exp": "Statement 1 is TRUE (Rouché-Capelli theorem). Statement 2 is FALSE (could be inconsistent). Statement 3 is FALSE (contains n − r arbitrary parameters, not r). Statement 4 is FALSE (non-trivial solutions exist whenever rank(A) < n). Statement 5 is TRUE. Hence ONLY 1 and 5 are correct.", "id": 33}, {"type": "oneliner", "topic": "Area Under Curves", "q": "Find the area bounded by the curve y = |x − 1| + |x − 3| and the line y = 4.", "options": ["4 sq. units", "6 sq. units", "10 sq. units", "8 sq. units"], "ans": 1, "exp": "For 1 ≤ x ≤ 3, y = (x − 1) + (3 − x) = 2 (flat base of length 2). For x < 1, y = 4 − 2x, intersecting y = 4 at x = 0. For x > 3, y = 2x − 4, intersecting y = 4 at x = 4. The region is a trapezium with parallel sides of lengths 4 (at y = 4, from x = 0 to 4) and 2 (at y = 2, from x = 1 to 3), and height 4 − 2 = 2. Area = (1/2)(4 + 2) × 2 = 6 sq. units.", "id": 34}, {"type": "oneliner", "topic": "Statics - Friction", "q": "A uniform rod rests in limiting equilibrium inside a rough hollow sphere of radius r, subtending an angle 2α at the centre. If λ is the angle of friction, what is the inclination θ of the rod to the horizontal?", "options": ["tan θ = tan α tan λ", "tan θ = (sin 2α) / (cos 2α + cos 2λ)", "tan θ = (sin 2λ) / (cos 2α + cos 2λ)", "tan θ = cot α tan λ"], "ans": 2, "exp": "Let G be the midpoint of rod AB. Since ∠AOB = 2α, ∠OAB = ∠OBA = 90° − α. Total reactions at A and B make angle λ with normals OA and OB, meeting at C on the vertical through G. By standard cotangent theorem in ΔABC: 2 cot(90° + θ) = cot(90° − α − λ) − cot(90° − α + λ) ⇒ −2 tan θ = tan(α + λ) − tan(α − λ) = 2 sin 2λ / (cos 2α + cos 2λ), so tan θ = (sin 2λ) / (cos 2α + cos 2λ).", "id": 35}, {"type": "oneliner", "topic": "Binomial Theorem", "q": "What is the remainder when 7¹⁰³ + 11¹⁰³ is divided by 18?", "options": ["7", "0", "11", "16"], "ans": 1, "exp": "For any odd positive integer n, aⁿ + bⁿ is always divisible by (a + b). Here n = 103 is odd, and a + b = 7 + 11 = 18. Hence 7¹⁰³ + 11¹⁰³ is completely divisible by 18, leaving remainder 0.", "id": 36}, {"type": "match", "topic": "Permutations & Combinations", "q": "Match List-I (Counting Problem) with List-II (Exact Count):", "list1": ["A. Number of diagonals in a regular decagon (10 sides)", "B. Number of rectangles on a standard 8 × 8 chessboard", "C. Number of permutations of the letters of 'MISSISSIPPI'", "D. Number of non-negative integer solutions to x + y + z = 10"], "list2": ["1. 66", "2. 34,650", "3. 35", "4. 1,296"], "options": ["A-1, B-4, C-2, D-3", "A-3, B-4, C-2, D-1", "A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 1, "exp": "A: 10(10−3)/2 = 35 (3). B: C(9,2) × C(9,2) = 36 × 36 = 1296 (4). C: 11! / (4! 4! 2!) = 34,650 (2). D: C(10+3−1, 2) = C(12, 2) = 66 (1).", "id": 37}, {"type": "stmt4", "topic": "Real Analysis & Functions", "q": "Consider the following four statements regarding real-valued functions on R:", "statements": ["1. Every continuous function on a bounded open interval (a, b) is uniformly continuous.", "2. The Dirichlet function f(x) = 1 (x ∈ Q), 0 (x ∉ Q) is nowhere continuous, yet f²(x) is continuous everywhere.", "3. A monotone function on [a, b] can have at most countably many discontinuities.", "4. If f'(x) exists on [a, b], then f'(x) must be continuous on [a, b]."], "options": ["2 and 3 are correct", "1 and 4 are correct", "1, 2 and 3 are correct", "Only 3 is correct"], "ans": 3, "exp": "Statement 1 is FALSE (e.g., f(x) = 1/x on (0, 1) is continuous but not uniformly continuous). Statement 2 is FALSE (for Dirichlet function, f²(x) = f(x), which is still nowhere continuous!). Statement 3 is TRUE (Froda's theorem: monotone functions only have jump discontinuities, at most countable). Statement 4 is FALSE (e.g., f(x) = x² sin(1/x) for x ≠ 0, f(0)=0 is differentiable everywhere on R, but f'(x) is discontinuous at 0). Thus ONLY 3 is correct.", "id": 38}, {"type": "stmt4", "topic": "Complex Numbers & Geometry", "q": "For complex numbers z₁, z₂, z₃ representing vertices of a triangle in the Argand plane, consider:", "statements": ["1. The triangle is equilateral if and only if z₁² + z₂² + z₃² = z₁z₂ + z₂z₃ + z₃z₁.", "2. |z₁ + z₂| = |z₁ − z₂| implies arg(z₁/z₂) = ±π/2 (for non-zero z₁, z₂).", "3. Principal argument Arg(z₁z₂) is always equal to Arg(z₁) + Arg(z₂).", "4. For any complex number z, |e^(iz)| = e^(−Im(z))."], "options": ["1, 2 and 4 are correct", "1 and 2 are correct", "All 1, 2, 3 and 4 are correct", "2, 3 and 4 are correct"], "ans": 0, "exp": "Statement 1 is TRUE (classical condition for equilateral triangle). Statement 2 is TRUE (diagonals of parallelogram are equal iff it is a rectangle). Statement 3 is FALSE (principal argument wraps into (−π, π], so Arg(z₁z₂) = Arg(z₁) + Arg(z₂) + 2kπ). Statement 4 is TRUE: |e^(i(x+iy))| = |e^(−y + ix)| = e^(−y) = e^(−Im(z)).", "id": 39}, {"type": "match", "topic": "3D Geometry - Sphere & Plane Sections", "q": "For sphere x² + y² + z² − 2x − 4y − 6z − 11 = 0, match List-I with List-II:", "list1": ["A. Coordinates of the centre", "B. Radius of the sphere", "C. Perpendicular distance from centre to plane 2x + 2y + z + 3 = 0", "D. Radius of the circle of intersection with plane 2x + 2y + z + 3 = 0"], "list2": ["1. 3", "2. 4", "3. (1, 2, 3)", "4. 5"], "options": ["A-1, B-4, C-2, D-3", "A-3, B-4, C-2, D-1", "A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 1, "exp": "A: Centre = (1, 2, 3) (3). B: R = √(1 + 4 + 9 + 11) = 5 (4). C: p = |2(1) + 2(2) + 1(3) + 3| / √(4 + 4 + 1) = 12 / 3 = 4 (2). D: Circle radius = √(R² − p²) = √(25 − 16) = 3 (1).", "id": 40}, {"type": "oneliner", "topic": "Group Theory", "q": "How many elements of order 6 are there in the external direct product group Z₁₂ × Z₁₈?", "options": ["32", "16", "20", "24"], "ans": 2, "exp": "An element (a, b) ∈ Z₁₂ × Z₁₈ has order lcm(|a|, |b|) = 6. Valid pairs of orders (|a|, |b|) are (6,1), (6,2), (6,3), (6,6), (1,6), (2,6), (3,6). Using φ(1)=1, φ(2)=1, φ(3)=2, φ(6)=2: count = 2×1 + 2×1 + 2×2 + 2×2 + 1×2 + 1×2 + 2×2 = 20.", "id": 41}, {"type": "stmt5", "topic": "2D Geometry - Parabola & Ellipse", "q": "Consider the standard parabola y² = 4ax and standard ellipse x²/a² + y²/b² = 1 (a > b):", "statements": ["1. The foot of the perpendicular from the focus of y² = 4ax onto any tangent lies on the tangent at the vertex (x = 0).", "2. The product of perpendiculars from the two foci of an ellipse onto any tangent equals b².", "3. The locus of the midpoint of focal chords of y² = 4ax is y² = 2a(x − a).", "4. Three normals can be drawn from any point in the plane to a parabola, and the algebraic sum of their slopes is always zero.", "5. The auxiliary circle of the ellipse x²/a² + y²/b² = 1 is x² + y² = b²."], "options": ["2, 3, 4 and 5 are correct", "1, 2, 3 and 4 are correct", "1, 2 and 3 are correct", "1, 3 and 4 are correct"], "ans": 1, "exp": "Statements 1, 2, 3, and 4 are classic, exact properties of the parabola and ellipse and are TRUE. Statement 5 is FALSE (the auxiliary circle has radius equal to the semi-major axis a, so its equation is x² + y² = a², not b²).", "id": 42}, {"type": "oneliner", "topic": "Probability", "q": "An unbiased coin is tossed n times. If the probability of getting at least one head is greater than 0.999 and the probability of getting at most one tail is less than 0.011, what is the unique value of n?", "options": ["12", "11", "9", "10"], "ans": 3, "exp": "P(at least one head) = 1 − (1/2)ⁿ > 0.999 ⇒ 2ⁿ > 1000 ⇒ n ≥ 10. Also, P(at most one tail) = (n + 1)/2ⁿ < 0.011. For n = 10: 11/1024 ≈ 0.01074 < 0.011 (holds). For n = 9: 10/512 ≈ 0.0195 > 0.011 (fails). Hence n = 10.", "id": 43}, {"type": "oneliner", "topic": "Dynamics - Collision", "q": "A smooth sphere of mass m impinges directly with velocity u on another smooth sphere of mass 2m at rest. If the coefficient of restitution is e = 1/2, what fraction of the initial kinetic energy is lost in the impact?", "options": ["1/4", "1/2", "3/4", "2/3"], "ans": 1, "exp": "Loss of kinetic energy ΔK = [1/2 · (m₁ m₂)/(m₁ + m₂)] (1 − e²) u² = [1/2 · (2m²)/(3m)] (1 − 1/4) u² = (1/3 m)(3/4) u² = (1/4) m u². Initial KE = (1/2) m u². Fraction lost = [(1/4) m u²] / [(1/2) m u²] = 1/2.", "id": 44}, {"type": "match", "topic": "Vector Algebra - Products", "q": "Match List-I (Vector Expression) with List-II (Equivalent Identity):", "list1": ["A. (a × b) · (c × d)", "B. (a × b) × (c × d)", "C. |a × b|² + (a · b)²", "D. a × (b × c) + b × (c × a) + c × (a × b)"], "list2": ["1. 0 (Jacobi's Identity)", "2. |a|² |b|² (Lagrange's Identity)", "3. (a·c)(b·d) − (a·d)(b·c)", "4. [a b d] c − [a b c] d"], "options": ["A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A-3 (Scalar quadruple product), B-4 (Vector quadruple product), C-2 (Lagrange's identity), D-1 (Jacobi's identity).", "id": 45}, {"type": "match", "topic": "Number Theory & Congruences", "q": "Match List-I (Arithmetic Function / Congruence) with List-II (Exact Value):", "list1": ["A. Euler's totient φ(100)", "B. Number of positive divisors τ(72)", "C. Sum of positive divisors σ(28)", "D. Remainder of 3²⁴ divided by 23"], "list2": ["1. 12", "2. 56", "3. 40", "4. 9"], "options": ["A-3, B-1, C-2, D-4", "A-4, B-1, C-2, D-3", "A-3, B-2, C-1, D-4", "A-1, B-3, C-2, D-4"], "ans": 0, "exp": "A: 100(1−1/2)(1−1/5) = 40 (3). B: 72 = 2³×3² ⇒ τ(72) = (3+1)(2+1) = 12 (1). C: 28 is a perfect number ⇒ σ(28) = 2×28 = 56 (2). D: By Fermat's Little Theorem, 3²² ≡ 1 (mod 23), so 3²⁴ = 3²² · 3² ≡ 1 · 9 = 9 (mod 23) (4).", "id": 46}, {"type": "oneliner", "topic": "Dynamics - Projectiles", "q": "A particle is projected with velocity u at an angle α to the horizontal. What is the radius of curvature of its trajectory at the instant when its velocity makes an angle β with the horizontal?", "options": ["(u² sin² α) / (g cos³ β)", "(u² cos² β) / (g cos³ α)", "(u² cos² α) / (g cos³ β)", "(u² cos α) / (g cos² β)"], "ans": 2, "exp": "Horizontal velocity remains constant: v cos β = u cos α ⇒ v = u cos α / cos β. Normal acceleration a_n = g cos β. Radius of curvature ρ = v² / a_n = (u² cos² α / cos² β) / (g cos β) = (u² cos² α) / (g cos³ β).", "id": 47}, {"type": "match", "topic": "Limits & Indeterminate Forms", "q": "Match List-I (Limit Expression as x → 0) with List-II (Exact Value):", "list1": ["A. lim (x → 0) (tan x − sin x) / x³", "B. lim (x → 0) (1 − cos 2x) / x²", "C. lim (x → 0) (aˣ − bˣ) / x", "D. lim (x → 0) (1 + 3x)^(2/x)"], "list2": ["1. e⁶", "2. 1/2", "3. ln(a/b)", "4. 2"], "options": ["A-4, B-2, C-1, D-3", "A-2, B-4, C-3, D-1", "A-2, B-3, C-4, D-1", "A-1, B-4, C-3, D-2"], "ans": 1, "exp": "A: tan x − sin x = tan x(1 − cos x) ~ x · (x²/2) = x³/2 ⇒ limit = 1/2 (2). B: (2 sin² x)/x² → 2 (4). C: ln a − ln b = ln(a/b) (3). D: e^(3×2) = e⁶ (1).", "id": 48}, {"type": "match", "topic": "3D Geometry - Quadric Surfaces", "q": "Match List-I (3D Equation) with List-II (Surface Represented):", "list1": ["A. x²/a² + y²/b² + z²/c² = 1", "B. x²/a² + y²/b² − z²/c² = 1", "C. x²/a² − y²/b² − z²/c² = 1", "D. x²/a² + y²/b² = z²/c²"], "list2": ["1. Elliptic Cone", "2. Hyperboloid of Two Sheets", "3. Ellipsoid", "4. Hyperboloid of One Sheet"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A: All positive signs = 1 ⇒ Ellipsoid (3). B: One minus sign = 1 ⇒ Hyperboloid of one sheet (4). C: Two minus signs = 1 ⇒ Hyperboloid of two sheets (2). D: Homogeneous = 0 ⇒ Elliptic cone (1).", "id": 49}, {"type": "oneliner", "topic": "Integral Calculus", "q": "Evaluate the definite integral: ∫ (from 0 to π/2) [ sin³ x / (sin³ x + cos³ x) ] dx.", "options": ["π/4", "π/3", "π/6", "π/2"], "ans": 0, "exp": "By King's property ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx, I = ∫₀^(π/2) cos³ x / (cos³ x + sin³ x) dx. Adding both gives 2I = ∫₀^(π/2) 1 dx = π/2 ⇒ I = π/4.", "id": 50}, {"type": "oneliner", "topic": "2D Geometry - Circle", "q": "Find the length of the common chord of the two circles x² + y² − 4x − 2y − 31 = 0 and x² + y² + 4x + 4y + 3 = 0.", "options": ["(8√29)/5", "(2√29)/5", "(6√29)/5", "(4√29)/5"], "ans": 3, "exp": "Circle 1: (x − 2)² + (y − 1)² = 36 ⇒ Centre C₁(2, 1), r₁ = 6. Common chord S₁ − S₂ = 0 gives −8x − 6y − 34 = 0 ⇒ 4x + 3y + 17 = 0. Perpendicular distance from C₁(2, 1) to chord: p = |4(2) + 3(1) + 17| / √(4² + 3²) = 28/5. Length of common chord = 2√(r₁² − p²) = 2√(36 − 784/25) = 2√(116/25) = (4√29)/5.", "id": 51}, {"type": "match", "topic": "Group Theory - Orders", "q": "Match List-I (Group) with List-II (Property / Order):", "list1": ["A. Klein-4 group V₄", "B. Alternating group A₄", "C. Symmetric group S₃", "D. Dihedral group D₅"], "list2": ["1. Non-abelian group of order 6", "2. Group of order 12 with no subgroup of order 6", "3. Abelian non-cyclic group of order 4", "4. Group of symmetries of a regular pentagon (order 10)"], "options": ["A-2, B-3, C-1, D-4", "A-3, B-2, C-1, D-4", "A-3, B-1, C-4, D-2", "A-1, B-2, C-3, D-4"], "ans": 1, "exp": "A: V₄ ≅ Z₂ × Z₂ is abelian non-cyclic of order 4 (3). B: A₄ (order 12) is the classic counterexample to the converse of Lagrange's theorem, having no subgroup of order 6 (2). C: S₃ is the smallest non-abelian group, order 6 (1). D: D₅ has 2×5 = 10 elements (4).", "id": 52}, {"type": "oneliner", "topic": "Curvature & Asymptotes", "q": "What is the radius of curvature of the curve y² = 4ax at the point (a, 2a)?", "options": ["2a", "2√2 a", "4√2 a", "4a"], "ans": 2, "exp": "Differentiating y² = 4ax: 2y y' = 4a ⇒ y' = 2a/y. At (a, 2a), y' = 1. Again, y'' = −2a y'/y² = −2a(1)/(4a²) = −1/(2a). Radius of curvature ρ = [1 + (y')²]^(3/2) / |y''| = (1 + 1)^(3/2) / (1/(2a)) = 2√2 × 2a = 4√2 a.", "id": 53}, {"type": "match", "topic": "Vector Calculus - Theorems", "q": "Match List-I (Theorem) with List-II (Mathematical Statement):", "list1": ["A. Gauss Divergence Theorem", "B. Stokes' Theorem", "C. Green's Theorem in Plane", "D. Directional Derivative of φ along û"], "list2": ["1. ∮_C (P dx + Q dy) = ∬_R (∂Q/∂x − ∂P/∂y) dA", "2. (∇φ) · û", "3. ∬_S F · n̂ dS = ∭_V (∇ · F) dV", "4. ∮_C F · dr = ∬_S (∇ × F) · n̂ dS"], "options": ["A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-4, B-3, C-1, D-2", "A-2, B-4, C-1, D-3"], "ans": 0, "exp": "A-3 (Surface to Volume via div), B-4 (Line to Surface via curl), C-1 (2D line integral to double integral), D-2 (grad φ dot unit vector).", "id": 54}, {"type": "match", "topic": "Linear Transformations", "q": "Match List-I (Geometric Transformation in R²) with List-II (Standard Matrix):", "list1": ["A. Reflection across the line y = x", "B. Anticlockwise rotation by 90°", "C. Orthogonal projection onto the x-axis", "D. Reflection across the y-axis"], "list2": ["1. [−1  0;  0  1]", "2. [ 0 −1;  1  0]", "3. [ 0  1;  1  0]", "4. [ 1  0;  0  0]"], "options": ["A-3, B-4, C-2, D-1", "A-1, B-2, C-4, D-3", "A-2, B-3, C-4, D-1", "A-3, B-2, C-4, D-1"], "ans": 3, "exp": "A: (x,y) → (y,x) ⇒ [0 1; 1 0] (3). B: (x,y) → (−y,x) ⇒ [0 −1; 1 0] (2). C: (x,y) → (x,0) ⇒ [1 0; 0 0] (4). D: (x,y) → (−x,y) ⇒ [−1 0; 0 1] (1).", "id": 55}, {"type": "match", "topic": "Statistics - Distributions", "q": "Match List-I (Probability Distribution) with List-II (Variance):", "list1": ["A. Binomial B(n, p)", "B. Poisson P(λ)", "C. Geometric G(p) on {1, 2, 3, ...}", "D. Continuous Uniform U(a, b)"], "list2": ["1. (b − a)² / 12", "2. (1 − p) / p²", "3. n p (1 − p)", "4. λ"], "options": ["A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 2, "exp": "A: npq = np(1−p) (3). B: λ (4). C: q/p² = (1−p)/p² (2). D: (b−a)²/12 (1).", "id": 56}, {"type": "stmt4", "topic": "Statics & Dynamics", "q": "Evaluate the following four statements from Classical Mechanics (Statics & Dynamics):", "statements": ["1. If three coplanar forces keep a rigid body in equilibrium, they must either be concurrent or all three must be parallel.", "2. In a common catenary, the horizontal component of tension T₀ = w c is constant at every point of the chain.", "3. For a projectile on an inclined plane of inclination β, maximum range up the plane is u² / [g(1 − sin β)].", "4. In a central orbit under an inverse-square attractive force F = μ/r², the path is always an ellipse."], "options": ["2 and 4 are correct", "All 1, 2, 3 and 4 are correct", "1 and 2 are correct", "1, 2 and 3 are correct"], "ans": 2, "exp": "Statement 1 is TRUE (fundamental theorem of three coplanar forces). Statement 2 is TRUE (T cos ψ = T₀ = wc). Statement 3 is FALSE (maximum range UP the inclined plane has PLUS in denominator: u² / [g(1 + sin β)]; minus is for DOWN the plane!). Statement 4 is FALSE (the conic can be an ellipse, parabola, or hyperbola depending on total energy E < 0, E = 0, or E > 0).", "id": 57}, {"type": "stmt5", "topic": "Partial Differential Equations & Calculus of Variations", "q": "Consider the following five statements in Advanced Calculus and Differential Equations:", "statements": ["1. Lagrange's linear PDE Pp + Qq = R has auxiliary equations dx/P = dy/Q = dz/R.", "2. If f(x, y) has continuous mixed partial derivatives f_xy and f_yx in a neighborhood of (a, b), then f_xy(a, b) = f_yx(a, b) (Schwarz's Theorem).", "3. At a stationary point (a, b) of f(x, y), if rt − s² > 0 and r < 0 (where r = f_xx, s = f_xy, t = f_yy), then f has a local maximum at (a, b).", "4. The envelope of the family of straight lines y = mx + a/m (m parameter) is the parabola y² = 4ax.", "5. An asymptote to a curve is a tangent to the curve at infinity, and a cubic curve can have at most 2 asymptotes."], "options": ["All 1, 2, 3, 4 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 3 and 4 are correct", "1, 2, 3 and 4 are correct"], "ans": 3, "exp": "Statements 1, 2, 3, and 4 are completely TRUE. Statement 5 is FALSE (an algebraic curve of degree n can have at most n asymptotes, so a cubic curve of degree 3 can have at most 3 asymptotes, not 2).", "id": 58}, {"type": "oneliner", "topic": "Beta & Gamma Functions", "q": "What is the value of ∫ (from 0 to ∞) x⁴ e^(−x²) dx?", "options": ["3√π / 8", "3√π / 4", "√π / 8", "5√π / 8"], "ans": 0, "exp": "Put x² = t ⇒ 2x dx = dt ⇒ dx = dt/(2√t). Integral becomes (1/2) ∫₀^∞ t^(3/2) e^(−t) dt = (1/2) Γ(5/2) = (1/2) · (3/2) · (1/2) · Γ(1/2) = 3√π / 8.", "id": 59}, {"type": "match", "topic": "Partial Derivatives & Homogeneous Functions", "q": "Match List-I (Function u(x, y)) with List-II (Value of x ∂u/∂x + y ∂u/∂y):", "list1": ["A. u = (x⁴ + y⁴) / (x + y)", "B. u = tan⁻¹(y / x)", "C. u = sin⁻¹[(x² + y²) / (x + y)]", "D. u = ln[(x³ + y³) / (x² + y²)]"], "list2": ["1. 1", "2. tan u", "3. 3u", "4. 0"], "options": ["A-3, B-2, C-4, D-1", "A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A: Homogeneous of degree 4−1=3 ⇒ 3u (3). B: Homogeneous of degree 0 ⇒ 0 (4). C: sin u has degree 2−1=1 ⇒ 1·tan u = tan u (2). D: eᵘ has degree 3−2=1 ⇒ 1·(eᵘ/eᵘ) = 1 (1).", "id": 60}, {"type": "oneliner", "topic": "Partial Differentiation", "q": "If u = sin⁻¹ [ (x³ + y³) / (x + y) ], then what is the value of x²(∂²u/∂x²) + 2xy(∂²u/∂x∂y) + y²(∂²u/∂y²)?", "options": ["tan u (1 − tan² u)", "2 tan u sec² u", "2 tan u (1 + 2 tan² u)", "tan u (2 sec² u − 1)"], "ans": 2, "exp": "Here sin u = (x³ + y³)/(x + y) is homogeneous of degree n = 3 − 1 = 2. By Euler's theorem, x u_x + y u_y = n tan u = 2 tan u. Differentiating again gives x² u_xx + 2xy u_xy + y² u_yy = g(u)[g'(u) − 1] where g(u) = 2 tan u. Thus = 2 tan u (2 sec² u − 1) = 2 tan u (1 + 2 tan² u).", "id": 61}, {"type": "oneliner", "topic": "Commercial Maths", "q": "A contractor undertakes to complete a 12 km canal in 350 days with 45 men. After 200 days, he finds that only 4.5 km of the canal is completed. How many extra men must he employ so that the work is finished on time?", "options": ["45 men", "60 men", "55 men", "50 men"], "ans": 2, "exp": "Using (M₁D₁)/W₁ = (M₂D₂)/W₂: (45 × 200)/4.5 = (M₂ × 150)/7.5 ⇒ 2000 = 20 M₂ ⇒ M₂ = 100 men. Since 45 men are already working, extra men required = 100 - 45 = 55 men.", "id": 62}, {"type": "stmt5", "topic": "Set Theory, Relations & Functions", "q": "Let f : X → Y be a mapping between two non-empty sets X and Y:", "statements": ["1. f is injective (one-one) if and only if f(A ∩ B) = f(A) ∩ f(B) for all subsets A, B ⊆ X.", "2. f(A ∪ B) = f(A) ∪ f(B) holds for EVERY function f, regardless of whether f is one-one or onto.", "3. If g ∘ f is injective, then g must be injective.", "4. If g ∘ f is surjective, then g must be surjective.", "5. The cardinality of the power set of a countably infinite set N is uncountable (2^ℵ₀)."], "options": ["1, 2, 4 and 5 are correct", "1, 2, 3 and 4 are correct", "2, 4 and 5 are correct", "1, 3 and 5 are correct"], "ans": 0, "exp": "Statement 1 is TRUE. Statement 2 is TRUE. Statement 3 is FALSE (if g ∘ f is injective, the INNER function f must be injective, not g!). Statement 4 is TRUE (if g ∘ f is surjective, the OUTER function g must be surjective). Statement 5 is TRUE (Cantor's theorem).", "id": 63}, {"type": "stmt5", "topic": "Commercial Maths & Mensuration", "q": "Consider the following five quantitative assertions:", "statements": ["1. If the radius of a right circular cylinder is increased by 20% and its height is decreased by 20%, its volume increases by 15.2%.", "2. A shopkeeper marks goods 40% above CP and gives a 25% discount; his net profit percentage is 5%.", "3. Simple interest on a sum for 2 years at 10% p.a. is ₹ 400; compound interest on the same sum at the same rate for 2 years is ₹ 420.", "4. If the diagonals of a rhombus are 16 cm and 30 cm, its perimeter is 68 cm.", "5. A sphere and a cube have equal surface areas; the ratio of the volume of the sphere to that of the cube is √6 : √π."], "options": ["1, 3 and 4 are correct", "All 1, 2, 3, 4 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 2, 3 and 4 are correct"], "ans": 1, "exp": "1: (1.2)²(0.8) = 1.44 × 0.8 = 1.152 ⇒ +15.2% (TRUE). 2: 1.40 × 0.75 = 1.05 ⇒ +5% profit (TRUE). 3: SI = 400 ⇒ 1 yr SI = 200 ⇒ CI = 200 + 200 + 10% of 200 = 420 (TRUE). 4: Half-diagonals 8, 15 ⇒ side = √(64+225) = 17 ⇒ perimeter = 4×17 = 68 cm (TRUE). 5: 4πr² = 6a² ⇒ r/a = √(6/4π); V_s/V_c = (4/3)π(r/a)³ = (4π/3)(6/4π)√(6/4π) = 2·√6/(2√π) = √6/√π (TRUE).", "id": 64}, {"type": "oneliner", "topic": "Combinatorics", "q": "In how many ways can 15 identical balls be distributed among 4 distinct boxes such that no box is empty and no box receives more than 6 balls?", "options": ["140", "148", "164", "156"], "ans": 0, "exp": "Give 1 ball to each box first; we need x₁ + x₂ + x₃ + x₄ = 11 with 0 ≤ xᵢ ≤ 5. Coefficient of x¹¹ in (1 − x⁶)⁴(1 − x)⁻⁴ = (1 − 4x⁶ + 6x¹² − ...)(1 − x)⁻⁴. Required coefficient = C(11+4−1, 3) − 4·C(5+4−1, 3) = C(14, 3) − 4·C(8, 3) = 364 − 4(56) = 364 − 224 = 140.", "id": 65}, {"type": "stmt4", "topic": "Statistics & Probability", "q": "In probability theory and mathematical statistics, check the validity of these four statements:", "statements": ["1. If two events A and B are mutually exclusive with P(A) > 0 and P(B) > 0, they cannot be independent.", "2. For a Poisson distribution with parameter λ, the mean, variance, and third central moment μ₃ are all equal to λ.", "3. Karl Pearson's correlation coefficient r is independent of change of origin, but depends on change of scale.", "4. In a moderately skewed distribution, Empirical Mode = 3 Median − 2 Mean."], "options": ["2 and 3 are correct", "1 and 4 are correct", "1, 2 and 4 are correct", "1, 2, 3 and 4 are correct"], "ans": 2, "exp": "Statement 1 is TRUE: mutually exclusive ⇒ P(A∩B) = 0 ≠ P(A)P(B) > 0. Statement 2 is TRUE (for Poisson(λ), κ₁ = κ₂ = κ₃ = λ, hence μ₁' = μ₂ = μ₃ = λ). Statement 3 is FALSE (r is independent of BOTH change of origin and positive change of scale; only sign flips if scales have opposite signs). Statement 4 is TRUE.", "id": 66}, {"type": "oneliner", "topic": "Ring & Field Theory", "q": "How many maximal ideals does the commutative ring Z₃₆ have?", "options": ["4", "2", "6", "3"], "ans": 1, "exp": "In Zₙ, maximal ideals correspond bijectively to the distinct prime divisors of n. Since 36 = 2² × 3², the distinct prime divisors are 2 and 3. Thus Z₃₆ has exactly 2 maximal ideals, generated by ⟨2⟩ and ⟨3⟩.", "id": 67}, {"type": "stmt5", "topic": "Calculus - Mean Value Theorems", "q": "Consider the following five statements on Rolle's and Lagrange's Mean Value Theorems:", "statements": ["1. Rolle's theorem applies to f(x) = |x − 1| on [0, 2] because f(0) = f(2) = 1.", "2. If f is continuous on [a, b], differentiable on (a, b), and f'(x) = 0 for all x ∈ (a, b), then f is constant on [a, b].", "3. By Cauchy's Mean Value Theorem, for f, g continuous on [a, b] and differentiable on (a, b) with g'(x) ≠ 0, there exists c ∈ (a, b) such that [f(b)−f(a)]/[g(b)−g(a)] = f'(c)/g'(c).", "4. Darboux's theorem states that every derivative function f'(x) on [a, b] satisfies the Intermediate Value Property.", "5. If f''(x) > 0 on (a, b), then the graph of f lies strictly above every tangent line on (a, b)."], "options": ["2, 3 and 5 are correct", "All 1, 2, 3, 4 and 5 are correct", "1, 2 and 3 are correct", "2, 3, 4 and 5 are correct"], "ans": 3, "exp": "Statement 1 is FALSE (|x − 1| is not differentiable at x = 1 ∈ (0, 2)). Statements 2, 3, 4, and 5 are all classical theorems in Differential Calculus and are TRUE.", "id": 68}, {"type": "oneliner", "topic": "Statics - Forces & Equilibrium", "q": "Two equal uniform ladders AB and AC, each of weight W and length 2a, are freely hinged at A and rest on a smooth horizontal floor, connected by a light inextensible string at their midpoints so that ∠BAC = 2α. What is the tension in the string?", "options": ["W cot α", "(W/2) tan α", "2W tan α", "W tan α"], "ans": 3, "exp": "By symmetry, normal reaction at each foot B and C is R = W. Taking moments about hinge A for ladder AB: R(2a sin α) = W(a sin α) + T(a cos α). Substituting R = W: 2Wa sin α = Wa sin α + Ta cos α ⇒ T = W tan α.", "id": 69}, {"type": "match", "topic": "Differential Equations - Integrating Factors", "q": "Match List-I (Differential Equation) with List-II (Integrating Factor):", "list1": ["A. dy/dx + y tan x = sec x", "B. y dx − x dy = y² dy", "C. (1 + x²) dy/dx + 2xy = cos x", "D. dy/dx − (2/x) y = x³"], "list2": ["1. 1 / y²", "2. sec x", "3. 1 + x²", "4. 1 / x²"], "options": ["A-1, B-2, C-3, D-4", "A-2, B-4, C-3, D-1", "A-2, B-1, C-3, D-4", "A-3, B-1, C-2, D-4"], "ans": 2, "exp": "A: e^(∫ tan x dx) = sec x (2). B: y dx − x dy = y² dy has IF = 1/y² (1). C: Dividing by (1+x²) gives P(x) = 2x/(1+x²) ⇒ IF = 1+x² (3). D: e^(∫ −2/x dx) = 1/x² (4).", "id": 70}, {"type": "stmt4", "topic": "3D Geometry", "q": "Consider planes, lines, and spheres in three-dimensional Euclidean space:", "statements": ["1. Two planes a₁x + b₁y + c₁z + d₁ = 0 and a₂x + b₂y + c₂z + d₂ = 0 are perpendicular iff a₁a₂ + b₁b₂ + c₁c₂ = 0.", "2. A plane touches a sphere if and only if the perpendicular distance from the centre of the sphere to the plane equals the radius of the sphere.", "3. Every homogeneous equation of second degree in x, y, z represents a cone with vertex at the origin.", "4. The section of a sphere by any plane is always a circle, and its radius is maximum when the plane passes through the centre."], "options": ["1 and 2 are correct", "All 1, 2, 3 and 4 are correct", "1, 2 and 4 are correct", "2, 3 and 4 are correct"], "ans": 1, "exp": "All four statements are foundational theorems in 3D Analytical Geometry and are 100% TRUE.", "id": 71}, {"type": "match", "topic": "Differential Calculus - Successive Differentiation", "q": "Match List-I (Function y) with List-II (n-th Derivative yₙ):", "list1": ["A. y = e^(ax) sin(bx + c)", "B. y = ln(ax + b)", "C. y = (ax + b)ᵐ (m ∈ N, n ≤ m)", "D. y = cos(ax + b)"], "list2": ["1. aⁿ cos(ax + b + nπ/2)", "2. [m! / (m − n)!] aⁿ (ax + b)^(m−n)", "3. (a² + b²)^(n/2) e^(ax) sin(bx + c + n tan⁻¹(b/a))", "4. (−1)ⁿ⁻¹ (n − 1)! aⁿ / (ax + b)ⁿ"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3", "A-3, B-2, C-4, D-1"], "ans": 1, "exp": "A-3, B-4, C-2, D-1 are the four standard nth-derivative formulas.", "id": 72}, {"type": "stmt5", "topic": "Integral Calculus - Improper & Definite", "q": "Evaluate the following five statements on Definite and Improper Integrals:", "statements": ["1. ∫ (from 0 to ∞) (sin x / x) dx = π/2.", "2. B(m, n) = Γ(m)Γ(n) / Γ(m + n) holds for all m > 0, n > 0.", "3. Γ(1/2) = √π and Γ(−1/2) = −2√π.", "4. ∫ (from −a to a) f(x) dx = 0 whenever f(x) is an even function.", "5. By Wallis' formula, ∫ (from 0 to π/2) sin⁶ x dx = 5π / 32."], "options": ["2, 3, 4 and 5 are correct", "1, 2, 3 and 5 are correct", "1, 2 and 5 are correct", "1, 3 and 5 are correct"], "ans": 1, "exp": "Statement 1 is TRUE (Dirichlet integral). Statement 2 is TRUE. Statement 3 is TRUE: Γ(1/2) = (−1/2)Γ(−1/2) ⇒ Γ(−1/2) = −2√π. Statement 4 is FALSE (the integral is 0 for an ODD function, not an even function). Statement 5 is TRUE: (5/6)·(3/4)·(1/2)·(π/2) = 5π/32.", "id": 73}, {"type": "stmt5", "topic": "Vector Algebra & 3D Geometry", "q": "Examine the following five statements on Vectors and 3D Lines/Planes:", "statements": ["1. [a + b, b + c, c + a] = 2 [a b c].", "2. [a × b, b × c, c × a] = [a b c]².", "3. If l, m, n are direction cosines of a line in space, then l² + m² + n² = 1.", "4. A line (x − x₁)/l = (y − y₁)/m = (z − z₁)/n lies completely in the plane ax + by + cz + d = 0 iff al + bm + cn = 0.", "5. Volume of a tetrahedron with coterminous edges a, b, c is (1/6) |[a b c]|."], "options": ["All 1, 2, 3, 4 and 5 are correct", "1, 3 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 2, 3 and 5 are correct"], "ans": 3, "exp": "Statements 1, 2, 3, and 5 are standard identities and are TRUE. Statement 4 is FALSE (al + bm + cn = 0 only guarantees the line is PARALLEL to the plane; for it to LIE in the plane, the point (x₁, y₁, z₁) must ALSO satisfy ax₁ + by₁ + cz₁ + d = 0!).", "id": 74}, {"type": "oneliner", "topic": "2D Geometry - Conics", "q": "The locus of the point of intersection of two perpendicular tangents to the hyperbola x²/25 − y²/16 = 1 is:", "options": ["x² − y² = 9", "x² + y² = 9", "x² + y² = 41", "x² + y² = 16"], "ans": 1, "exp": "The locus of the point of intersection of perpendicular tangents to a central conic is its Director Circle. For the hyperbola x²/a² − y²/b² = 1, the director circle is x² + y² = a² − b². Here a² = 25 and b² = 16, so x² + y² = 25 − 16 = 9.", "id": 75}, {"type": "match", "topic": "Coordinate Geometry - Tangents & Normals", "q": "Match List-I (Curve & Condition) with List-II (Equation of Tangent):", "list1": ["A. Circle x² + y² = a² with slope m", "B. Parabola y² = 4ax with slope m", "C. Ellipse x²/a² + y²/b² = 1 with slope m", "D. Hyperbola x²/a² − y²/b² = 1 with slope m"], "list2": ["1. y = mx ± √(a²m² − b²)", "2. y = mx ± √(a²m² + b²)", "3. y = mx + a/m", "4. y = mx ± a√(1 + m²)"], "options": ["A-3, B-4, C-2, D-1", "A-4, B-3, C-2, D-1", "A-1, B-3, C-2, D-4", "A-4, B-2, C-3, D-1"], "ans": 1, "exp": "A-4, B-3, C-2, D-1 are the four canonical slope-form tangent equations.", "id": 76}, {"type": "stmt5", "topic": "Ring Theory & Number Theory", "q": "Assess the validity of the following five statements in Ring Theory and Number Theory:", "statements": ["1. Every finite integral domain is a field.", "2. In a commutative ring with unity, every prime ideal is a maximal ideal.", "3. The ring of Gaussian integers Z[i] is a Euclidean Domain and hence a Principal Ideal Domain.", "4. By Wilson's Theorem, (p − 1)! ≡ −1 (mod p) if and only if p is a prime number.", "5. Euler's totient function φ(n) is completely multiplicative, i.e., φ(mn) = φ(m)φ(n) for all m, n ∈ N."], "options": ["1, 3, 4 and 5 are correct", "1, 2, 3 and 4 are correct", "3 and 4 are correct", "1, 3 and 4 are correct"], "ans": 3, "exp": "Statement 1 is TRUE (Wedderburn's finite theorem). Statement 2 is FALSE (e.g., ⟨0⟩ in Z is prime but not maximal; converse is true: every maximal ideal is prime). Statement 3 is TRUE. Statement 4 is TRUE. Statement 5 is FALSE (φ is multiplicative only when gcd(m, n) = 1, NOT for all m, n).", "id": 77}, {"type": "oneliner", "topic": "Set Theory & Relations", "q": "Let A be a finite set with n(A) = 5. How many binary relations on A are reflexive and symmetric, but NOT transitive?", "options": ["952", "1008", "972", "1024"], "ans": 2, "exp": "Total reflexive and symmetric relations on a set of size 5 = 2^(5×4/2) = 2¹⁰ = 1024. The number of equivalence relations (reflexive, symmetric, AND transitive) on a set of size 5 is the 5th Bell number B₅ = 52 (since B₀=1, B₁=1, B₂=2, B₃=5, B₄=15, B₅=52). Hence, required relations = 1024 − 52 = 972.", "id": 78}, {"type": "match", "topic": "Commercial Maths - Ratio, Mixture & Partnership", "q": "Match List-I (Problem Scenario) with List-II (Exact Answer):", "list1": ["A. Milk & water in 40 L is 3:1; water added to make ratio 3:2", "B. A, B, C invest in ratio 2:3:5 for time 4:3:2; B's share in ₹ 54,000 profit", "C. Two trains 120m & 180m run opposite at 54 km/h & 36 km/h; crossing time", "D. A does work in 12 days, B in 18 days; together they finish in"], "list2": ["1. 12 seconds", "2. 7.2 days", "3. 10 litres", "4. ₹ 18,000"], "options": ["A-4, B-3, C-1, D-2", "A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3", "A-3, B-1, C-4, D-2"], "ans": 1, "exp": "A: Milk=30L, Water=10L; for 3:2, water=20L ⇒ +10L (3). B: Profit ratio = 8:9:10 (sum 27); B = (9/27)×54000 = ₹ 18,000 (4). C: Dist = 300m, rel speed = 90 km/h = 25 m/s ⇒ 300/25 = 12s (1). D: (12×18)/(12+18) = 216/30 = 7.2 days (2).", "id": 79}, {"type": "stmt5", "topic": "Combinatorics & Binomial Theorem", "q": "Consider the following five combinatorial and binomial identities for positive integers n:", "statements": ["1. C(n, 0)² + C(n, 1)² + C(n, 2)² + ... + C(n, n)² = C(2n, n).", "2. The number of derangements Dₙ of n distinct objects is n! [1 − 1/1! + 1/2! − 1/3! + ... + (−1)ⁿ/n!], and D₄ = 9.", "3. The total number of terms in the expansion of (x + y + z)ⁿ is (n + 1)(n + 2) / 2.", "4. C(n, r) + C(n, r − 1) = C(n + 1, r − 1).", "5. The sum of coefficients of all even powers of x in (1 + x)ⁿ is 2ⁿ⁻¹ (for n ≥ 1)."], "options": ["1, 3 and 5 are correct", "1, 2 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 2, 3 and 5 are correct"], "ans": 3, "exp": "Statement 1 is TRUE (Vandermonde's identity). Statement 2 is TRUE: D₄ = 24(1 − 1 + 1/2 − 1/6 + 1/24) = 12 − 4 + 1 = 9. Statement 3 is TRUE: C(n + 3 − 1, 2) = (n+1)(n+2)/2. Statement 4 is FALSE (Pascal's rule gives C(n + 1, r), NOT C(n + 1, r − 1)). Statement 5 is TRUE.", "id": 80}, {"type": "stmt4", "topic": "Group Theory", "q": "Examine the truth of the following four statements in Abstract Algebra:", "statements": ["1. Every group of order p² (where p is prime) is abelian.", "2. Every abelian group of order 36 is cyclic.", "3. The quaternion group Q₈ is non-abelian, yet every subgroup of Q₈ is normal.", "4. A subgroup H of a group G is normal if and only if every left coset of H is equal to some right coset of H."], "options": ["1, 2 and 4 are correct", "2 and 3 are correct", "1, 3 and 4 are correct", "1 and 3 are correct"], "ans": 2, "exp": "Statement 1 is TRUE (every group of order p² is abelian). Statement 2 is FALSE (Z₆ × Z₆ is abelian of order 36 but not cyclic). Statement 3 is TRUE (Q₈ is non-abelian with all subgroups normal). Statement 4 is TRUE (if gH = Hk, then g ∈ Hk ⇒ Hk = Hg, so every left coset equals its corresponding right coset).", "id": 81}, {"type": "stmt4", "topic": "Vector Calculus", "q": "Let F be a twice continuously differentiable vector field and φ be a twice continuously differentiable scalar field in R³. Assess the following:", "statements": ["1. curl(grad φ) = ∇²φ for every twice differentiable scalar field φ.", "2. div(curl F) = |F| for every differentiable vector field F.", "3. curl(curl F) = grad(div F) + ∇²F.", "4. If curl F = 0 in a simply connected domain in R³, then F = ∇φ for some scalar potential φ."], "options": ["2 and 4 are correct", "Only 4 is correct", "1, 3 and 4 are correct", "1 and 2 are correct"], "ans": 1, "exp": "Statement 1 is FALSE (curl(grad φ) = 0 identically). Statement 2 is FALSE (div(curl F) = 0 identically). Statement 3 is FALSE (minus sign: grad(div F) − ∇²F). Statement 4 is TRUE (Poincaré's Lemma). Hence ONLY 4 is correct.", "id": 82}, {"type": "match", "topic": "Theory of Equations - Symmetric Functions", "q": "If α, β, γ are roots of x³ − px² + qx − r = 0, match List-I with List-II:", "list1": ["A. α² + β² + γ²", "B. 1/α + 1/β + 1/γ", "C. α³ + β³ + γ³", "D. (α + β)(β + γ)(γ + α)"], "list2": ["1. p q − r", "2. q / r", "3. p² − 2q", "4. p³ − 3pq + 3r"], "options": ["A-2, B-3, C-4, D-1", "A-3, B-1, C-4, D-2", "A-3, B-2, C-4, D-1", "A-4, B-2, C-3, D-1"], "ans": 2, "exp": "A: (Σα)² − 2Σαβ = p² − 2q (3). B: (αβ+βγ+γα)/(αβγ) = q/r (2). C: p(p²−3q) + 3r = p³ − 3pq + 3r (4). D: (p−γ)(p−α)(p−β) = P(p) = p³ − p³ + pq − r = pq − r (1).", "id": 83}, {"type": "match", "topic": "Dynamics - Moment of Inertia", "q": "Match List-I (Uniform Rigid Body of mass M) with List-II (Moment of Inertia about standard axis):", "list1": ["A. Solid Sphere of radius R about a diameter", "B. Hollow Spherical Shell of radius R about a tangent", "C. Circular Disc of radius R about a diameter", "D. Thin Rod of length L about a perpendicular bisector"], "list2": ["1. M L² / 12", "2. M R² / 4", "3. (2/5) M R²", "4. (5/3) M R²"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1", "A-1, B-4, C-2, D-3"], "ans": 1, "exp": "A: (2/5)MR² (3). B: (2/3)MR² + MR² = (5/3)MR² (4). C: (1/2)MR² / 2 = MR²/4 (2). D: ML²/12 (1).", "id": 84}, {"type": "match", "topic": "Dynamics - Central Orbits & Constrained Motion", "q": "Match List-I (Dynamical System) with List-II (Characteristic Formula):", "list1": ["A. Differential equation of central orbit in polar form", "B. Time period of a simple pendulum of length l", "C. Escape velocity from Earth's surface of radius R", "D. Radial and transverse accelerations in polar coordinates"], "list2": ["1. r̈ − r θ̇²  and  (1/r) d/dt(r² θ̇)", "2. √(2gR)", "3. d²u/dθ² + u = P / (h² u²)", "4. 2π √(l / g)"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A-3 (Binet's equation), B-4, C-2, D-1.", "id": 85}, {"type": "oneliner", "topic": "Properties of Triangles", "q": "In a triangle ABC, if a = 13, b = 14, and c = 15, what is the distance between the circumcentre and the incentre of the triangle?", "options": ["√(65)/8", "√(260)/8", "√(65)/4", "√(130)/8"], "ans": 0, "exp": "Semi-perimeter s = (13+14+15)/2 = 21. Area Δ = √[21 × 8 × 7 × 6] = 84. Circumradius R = abc/(4Δ) = (13×14×15)/(4×84) = 65/8. Inradius r = Δ/s = 84/21 = 4. By Euler's formula, distance OI = √(R² − 2Rr) = √[(65/8)² − 2(65/8)(4)] = √[4225/64 − 65] = √[(4225 − 4160)/64] = √(65)/8.", "id": 86}, {"type": "stmt4", "topic": "Linear Algebra - Matrices", "q": "Let A and B be two n × n real matrices (n ≥ 2). Evaluate the following statements:", "statements": ["1. If AB = O, then either A = O or B = O.", "2. If A is skew-symmetric of odd order, then det(A) = 0.", "3. Every orthogonal matrix has eigenvalues equal to +1 or −1 only.", "4. If A is idempotent (A² = A) and A ≠ I, then A must be singular."], "options": ["1, 2 and 4 are correct", "Only 2 is correct", "2, 3 and 4 are correct", "2 and 4 are correct"], "ans": 3, "exp": "Statement 1 is FALSE (matrix ring Mₙ(R) has zero divisors). Statement 2 is TRUE: det(Aᵀ) = det(−A) ⇒ det(A) = (−1)ⁿ det(A) = −det(A) for odd n ⇒ det(A) = 0. Statement 3 is FALSE (a rotation matrix is orthogonal and can have complex eigenvalues e^(±iθ) of modulus 1). Statement 4 is TRUE: eigenvalues of idempotent matrix are 0 or 1; if all eigenvalues were 1, since A is diagonalizable, A = I. As A ≠ I, at least one eigenvalue is 0 ⇒ det(A) = 0.", "id": 87}, {"type": "oneliner", "topic": "Statistics", "q": "If the regression coefficient of Y on X is −0.8 and the angle θ between the two lines of regression satisfies tan θ = 21/25, what is the value of the regression coefficient of X on Y (given both variables have negative correlation)?", "options": ["−0.45", "−0.20", "−0.32", "−0.50"], "ans": 1, "exp": "Let b_yx = −0.8 and b_xy = −k (k > 0). Then r² = 0.8k. Using tan θ = (1 − r²)/(|b_yx| + |b_xy|) = (1 − 0.8k)/(0.8 + k). Setting (1 − 0.8k)/(0.8 + k) = 21/25 gives 25 − 20k = 16.8 + 21k ⇒ 41k = 8.2 ⇒ k = 0.20. Thus b_xy = −0.20.", "id": 88}, {"type": "oneliner", "topic": "Vector Analysis", "q": "If a, b, c are three non-coplanar unit vectors such that a × (b × c) = (b + c)/√2, then what is the angle between a and b?", "options": ["3π/4", "π/4", "π/2", "2π/3"], "ans": 0, "exp": "Using vector triple product: a × (b × c) = (a·c)b − (a·b)c = (1/√2)b + (1/√2)c. Since b and c are non-collinear, comparing coefficients gives a·b = −1/√2. As |a| = |b| = 1, cos θ = −1/√2 ⇒ θ = 3π/4.", "id": 89}, {"type": "oneliner", "topic": "Trigonometry", "q": "Find the exact value of tan 9° − tan 27° − tan 63° + tan 81°.", "options": ["2", "4√5", "4", "2√5"], "ans": 2, "exp": "Group as (tan 81° + tan 9°) − (tan 63° + tan 27°) = (cot 9° + tan 9°) − (cot 27° + tan 27°) = 2/sin 18° − 2/sin 54°. Since sin 18° = (√5 − 1)/4 and sin 54° = cos 36° = (√5 + 1)/4, expression = 8/(√5 − 1) − 8/(√5 + 1) = 8(2)/(5 − 1) = 16/4 = 4.", "id": 90}];
+
+let candidateName = "Candidate";
+let candidateRoll = "";
+let currentIdx = 0;
+let userAnswers = new Array(TGT_QUESTIONS.length).fill(null);
+let visited = new Array(TGT_QUESTIONS.length).fill(false);
+let markedReview = new Array(TGT_QUESTIONS.length).fill(false);
+let totalSeconds = 90 * 60; // 90 minutes
+let timerInterval = null;
+let testSubmitted = false;
+
+function startTgtTest() {
+  const nameInput = document.getElementById("tgt-input-name").value.trim();
+  if (!nameInput) {
+    alert("Please enter your Candidate Full Name before starting the test.");
+    document.getElementById("tgt-input-name").focus();
+    return;
+  }
+  candidateName = nameInput;
+  candidateRoll = document.getElementById("tgt-input-roll").value.trim();
+
+  document.getElementById("tgt-hud-name").textContent = candidateRoll
+    ? `Candidate: ${candidateName} (${candidateRoll})`
+    : `Candidate: ${candidateName}`;
+
+  document.getElementById("tgt-screen-start").classList.add("tgt-hidden");
+  document.getElementById("tgt-screen-test").classList.remove("tgt-hidden");
+  document.getElementById("tgt-active-hud").style.display = "flex";
+
+  buildPalette();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    totalSeconds--;
+    updateTimerDisplay();
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Your test is being submitted automatically.");
+      submitTest();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(Math.max(0, totalSeconds) / 60);
+  const secs = Math.max(0, totalSeconds) % 60;
+  const el = document.getElementById("tgt-timer");
+  el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  if (totalSeconds <= 600) {
+    el.classList.remove("safe");
+  }
+}
+
+function getTypeLabel(type) {
+  if (type === "oneliner") return "One-Liner";
+  if (type === "stmt4") return "4-Statement Based";
+  if (type === "stmt5") return "5-Statement Based";
+  if (type === "match") return "Match the Following";
+  return type;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  visited[idx] = true;
+  const q = TGT_QUESTIONS[idx];
+
+  document.getElementById("tgt-q-number").textContent = `Question ${idx + 1} of ${TGT_QUESTIONS.length}`;
+  document.getElementById("tgt-q-topic").textContent = q.topic;
+  document.getElementById("tgt-q-type").textContent = getTypeLabel(q.type);
+  document.getElementById("tgt-q-text").textContent = q.q;
+
+  const extraDiv = document.getElementById("tgt-q-extra");
+  extraDiv.innerHTML = "";
+
+  if ((q.type === "stmt4" || q.type === "stmt5") && q.statements) {
+    const box = document.createElement("div");
+    box.className = "tgt-statements-box";
+    q.statements.forEach(st => {
+      const item = document.createElement("div");
+      item.className = "tgt-stmt-item";
+      item.textContent = st;
+      box.appendChild(item);
+    });
+    extraDiv.appendChild(box);
+  } else if (q.type === "match" && q.list1 && q.list2) {
+    const table = document.createElement("table");
+    table.className = "tgt-match-table";
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>List-I (सूची-I)</th>
+          <th>List-II (सूची-II)</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${q.list1.map((l1, i) => `
+          <tr>
+            <td>${l1}</td>
+            <td>${q.list2[i] || ""}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    `;
+    extraDiv.appendChild(table);
+  }
+
+  const optDiv = document.getElementById("tgt-q-options");
+  optDiv.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  q.options.forEach((optText, optIdx) => {
+    const optEl = document.createElement("div");
+    optEl.className = "tgt-option" + (userAnswers[idx] === optIdx ? " selected" : "");
+    optEl.onclick = () => selectOption(optIdx);
+    optEl.innerHTML = `
+      <div class="tgt-opt-letter">${letters[optIdx]}</div>
+      <div class="tgt-opt-text">${optText}</div>
+    `;
+    optDiv.appendChild(optEl);
+  });
+
+  updatePalette();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  renderQuestion(currentIdx);
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  renderQuestion(currentIdx);
+}
+
+function toggleReview() {
+  markedReview[currentIdx] = !markedReview[currentIdx];
+  updatePalette();
+}
+
+function navQuestion(delta) {
+  const next = currentIdx + delta;
+  if (next >= 0 && next < TGT_QUESTIONS.length) {
+    renderQuestion(next);
+  }
+}
+
+function buildPalette() {
+  const pal = document.getElementById("tgt-palette");
+  pal.innerHTML = "";
+  for (let i = 0; i < TGT_QUESTIONS.length; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tgt-pal-btn";
+    btn.id = `tgt-pal-${i}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    pal.appendChild(btn);
+  }
+}
+
+function updatePalette() {
+  let solvedCount = 0;
+  for (let i = 0; i < TGT_QUESTIONS.length; i++) {
+    const btn = document.getElementById(`tgt-pal-${i}`);
+    if (!btn) continue;
+    btn.className = "tgt-pal-btn";
+    const isAns = userAnswers[i] !== null;
+    const isRev = markedReview[i];
+    if (isAns) solvedCount++;
+
+    if (isAns && isRev) {
+      btn.classList.add("answered-review");
+    } else if (isRev) {
+      btn.classList.add("review");
+    } else if (isAns) {
+      btn.classList.add("answered");
+    } else if (visited[i]) {
+      btn.classList.add("visited");
+    }
+
+    if (i === currentIdx) {
+      btn.classList.add("current");
+    }
+  }
+  document.getElementById("tgt-answered-count").textContent = `${solvedCount}/${TGT_QUESTIONS.length} Solved`;
+}
+
+function confirmSubmitTest() {
+  const attempted = userAnswers.filter(a => a !== null).length;
+  const unattempted = TGT_QUESTIONS.length - attempted;
+  if (confirm(`Are you sure you want to submit the test?\n\nAttempted: ${attempted}\nUnattempted: ${unattempted}`)) {
+    submitTest();
+  }
+}
+
+function calculateExpectedPercentile(score) {
+  // Calibration anchors specified:
+  // >= 267 -> 100.00
+  // == 108 -> 50.00
+  // <= 0   -> 0.00
+  // Piecewise linear interpolation in between, rounded to 2 decimal places.
+  if (score <= 0) return 0.00;
+  if (score >= 267) return 100.00;
+  if (score <= 108) {
+    return (score / 108.0) * 50.0;
+  } else {
+    return 50.0 + ((score - 108.0) / (267.0 - 108.0)) * 50.0;
+  }
+}
+
+function submitTest() {
+  if (testSubmitted) return;
+  testSubmitted = true;
+  clearInterval(timerInterval);
+
+  const elapsedSeconds = (90 * 60) - Math.max(0, totalSeconds);
+  const elMins = Math.floor(elapsedSeconds / 60);
+  const elSecs = elapsedSeconds % 60;
+
+  let correct = 0;
+  let wrong = 0;
+  let unattempted = 0;
+
+  TGT_QUESTIONS.forEach((q, idx) => {
+    if (userAnswers[idx] === null) {
+      unattempted++;
+    } else if (userAnswers[idx] === q.ans) {
+      correct++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const posMarks = correct * 3;
+  const negMarks = wrong * 1;
+  const totalScore = posMarks - negMarks;
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : "0.00";
+  const percentileVal = calculateExpectedPercentile(totalScore);
+  const percentileStr = percentileVal.toFixed(2);
+
+  document.getElementById("tgt-screen-test").classList.add("tgt-hidden");
+  document.getElementById("tgt-active-hud").style.display = "none";
+  document.getElementById("tgt-screen-result").classList.remove("tgt-hidden");
+
+  document.getElementById("tgt-res-title").textContent = `Official Scorecard: ${candidateName}`;
+  document.getElementById("tgt-res-meta").textContent = `${candidateRoll ? "Roll No: " + candidateRoll + " | " : ""}Time Taken: ${elMins}m ${elSecs}s | Max Marks: 270`;
+
+  document.getElementById("tgt-res-score").textContent = `${totalScore} / 270`;
+  document.getElementById("tgt-res-percentile").textContent = `${percentileStr} %ile`;
+  document.getElementById("tgt-res-correct").textContent = correct;
+  document.getElementById("tgt-res-pos-marks").textContent = `+${posMarks} Marks`;
+  document.getElementById("tgt-res-wrong").textContent = wrong;
+  document.getElementById("tgt-res-neg-marks").textContent = `−${negMarks} Marks`;
+  document.getElementById("tgt-res-unattempted").textContent = unattempted;
+  document.getElementById("tgt-res-accuracy").textContent = `Accuracy: ${accuracy}%`;
+  document.getElementById("tgt-pct-bar").style.width = `${Math.min(100, Math.max(0, percentileVal))}%`;
+
+  renderSolutions("all");
+}
+
+function renderSolutions(filterType) {
+  const container = document.getElementById("tgt-solutions-list");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  TGT_QUESTIONS.forEach((q, idx) => {
+    const uAns = userAnswers[idx];
+    let status = "unattempted";
+    if (uAns !== null) {
+      status = (uAns === q.ans) ? "correct" : "wrong";
+    }
+
+    if (filterType !== "all" && filterType !== status) return;
+
+    const card = document.createElement("div");
+    card.className = `tgt-sol-card ${status}`;
+
+    let statusBadge = `<span style="background:#e2e8f0; color:#334155; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700;">Unattempted (0)</span>`;
+    if (status === "correct") {
+      statusBadge = `<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700;">Correct (+3)</span>`;
+    } else if (status === "wrong") {
+      statusBadge = `<span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700;">Incorrect (−1)</span>`;
+    }
+
+    let extraHtml = "";
+    if ((q.type === "stmt4" || q.type === "stmt5") && q.statements) {
+      extraHtml = `<div class="tgt-statements-box" style="margin-top:10px;">` +
+        q.statements.map(s => `<div class="tgt-stmt-item">${s}</div>`).join("") +
+        `</div>`;
+    } else if (q.type === "match" && q.list1 && q.list2) {
+      extraHtml = `
+        <table class="tgt-match-table" style="margin-top:10px;">
+          <thead><tr><th>List-I (सूची-I)</th><th>List-II (सूची-II)</th></tr></thead>
+          <tbody>
+            ${q.list1.map((l1, i) => `<tr><td>${l1}</td><td>${q.list2[i] || ""}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    const optsHtml = q.options.map((optText, optIdx) => {
+      let cls = "tgt-sol-opt";
+      let tag = "";
+      if (optIdx === q.ans) {
+        cls += " is-correct";
+        tag = " ✓ [Correct Answer]";
+      } else if (optIdx === uAns && uAns !== q.ans) {
+        cls += " is-wrong";
+        tag = " ✗ [Your Selection]";
+      }
+      return `<div class="${cls}"><strong>(${letters[optIdx]})</strong> ${optText}${tag}</div>`;
+    }).join("");
+
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="color:#1e3a8a; font-size:15px;">Q.${idx + 1}</strong>
+          <span class="tgt-topic-badge" style="margin-left:6px;">${q.topic}</span>
+          <span class="tgt-type-badge" style="margin-left:4px;">${getTypeLabel(q.type)}</span>
+        </div>
+        ${statusBadge}
+      </div>
+      <div style="font-weight:600; font-size:15px; line-height:1.55; margin-bottom:10px;">${q.q}</div>
+      ${extraHtml}
+      <div style="margin-top:10px;">${optsHtml}</div>
+      <div class="tgt-exp-box">
+        <strong>Detailed Explanation:</strong> ${q.exp}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function filterSolutions(type, btnEl) {
+  document.querySelectorAll(".tgt-filter-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderSolutions(type);
+}
+</script>
+
+</body>
+</html>
