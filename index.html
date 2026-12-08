@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP TGT Mathematics 2026 - Bilingual Ultra-Hard Mock Test (JobAlerT)</title>
+<style>
+  /* Blogger-Safe Scoped Styles */
+  #tgt-mock-app {
+    font-family: 'Segoe UI', Roboto, 'Noto Sans Devanagari', Helvetica, Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+    max-width: 1200px;
+    margin: 15px auto;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    position: relative;
+  }
+  #tgt-mock-app * {
+    box-sizing: border-box;
+  }
+
+  /* Header Banner */
+  .tgt-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 3px solid #f59e0b;
+  }
+  .tgt-brand {
+    display: flex;
+    flex-direction: column;
+  }
+  .tgt-brand-badge {
+    display: inline-block;
+    background: #f59e0b;
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 4px;
+  }
+  .tgt-brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .tgt-brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: #cbd5e1;
+  }
+  .tgt-timer-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tgt-lang-switch {
+    display: inline-flex;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .tgt-lang-btn {
+    background: transparent;
+    color: #e2e8f0;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tgt-lang-btn.active {
+    background: #f59e0b;
+    color: #0f172a;
+  }
+  .tgt-candidate-chip {
+    background: rgba(255,255,255,0.12);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #e2e8f0;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .tgt-timer {
+    background: #dc2626;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.4);
+    font-variant-numeric: tabular-nums;
+  }
+  .tgt-timer.safe {
+    background: #059669;
+    box-shadow: 0 2px 8px rgba(5, 150, 105, 0.35);
+  }
+
+  /* Start Screen */
+  .tgt-start-screen {
+    padding: 32px 24px;
+    background: #ffffff;
+    max-width: 780px;
+    margin: 24px auto;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+  }
+  .tgt-start-title {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .tgt-start-title h2 {
+    margin: 0 0 6px;
+    color: #1e3a8a;
+    font-size: 22px;
+  }
+  .tgt-start-title p {
+    margin: 0;
+    color: #475569;
+    font-size: 14px;
+  }
+  .tgt-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  .tgt-rule-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .tgt-rule-card strong {
+    display: block;
+    font-size: 17px;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+  .tgt-rule-card span {
+    font-size: 12px;
+    color: #64748b;
+  }
+  .tgt-instructions {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-bottom: 22px;
+    font-size: 13.5px;
+    color: #1e293b;
+    line-height: 1.65;
+  }
+  .tgt-instructions ul {
+    margin: 6px 0 0 18px;
+    padding: 0;
+  }
+  .tgt-form-group {
+    margin-bottom: 16px;
+  }
+  .tgt-form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #0f172a;
+  }
+  .tgt-form-group input, .tgt-form-group select {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 15px;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    transition: border-color 0.2s;
+  }
+  .tgt-form-group input:focus, .tgt-form-group select:focus {
+    border-color: #2563eb;
+  }
+  .tgt-start-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  }
+  .tgt-start-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(29, 78, 216, 0.4);
+  }
+
+  /* Main Test Layout */
+  .tgt-test-container {
+    display: grid;
+    grid-template-columns: 1fr 310px;
+    gap: 18px;
+    padding: 18px;
+  }
+  @media (max-width: 900px) {
+    .tgt-test-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Question Area */
+  .tgt-question-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 490px;
+  }
+  .tgt-q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 8px;
+  }
+  .tgt-q-num {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .tgt-q-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .tgt-topic-badge {
+    background: #e0e7ff;
+    color: #1e40af;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tgt-type-badge {
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tgt-marks-badge {
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tgt-q-text {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: #0f172a;
+    margin-bottom: 16px;
+  }
+  .tgt-hi-sub {
+    display: block;
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed #e2e8f0;
+    color: #1e293b;
+    font-weight: 500;
+    font-size: 15.5px;
+  }
+
+  /* Statements Box */
+  .tgt-statements-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+  .tgt-stmt-item {
+    padding: 7px 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #1e293b;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .tgt-stmt-item:last-child {
+    border-bottom: none;
+  }
+  .tgt-stmt-hi {
+    display: block;
+    color: #334155;
+    margin-top: 3px;
+    font-size: 14px;
+  }
+
+  /* Match Table Side-by-Side */
+  .tgt-match-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    font-size: 14px;
+    background: #ffffff;
+  }
+  .tgt-match-table th {
+    background: #1e3a8a;
+    color: #ffffff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    border: 1px solid #1e3a8a;
+    width: 50%;
+  }
+  .tgt-match-table td {
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    vertical-align: top;
+    line-height: 1.48;
+  }
+  .tgt-match-table tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .tgt-cell-hi {
+    display: block;
+    color: #334155;
+    font-size: 13.5px;
+    margin-top: 2px;
+  }
+
+  /* Options List */
+  .tgt-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .tgt-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #ffffff;
+  }
+  .tgt-option:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .tgt-option.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  .tgt-opt-letter {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 13.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tgt-option.selected .tgt-opt-letter {
+    background: #2563eb;
+    color: #ffffff;
+  }
+  .tgt-opt-text {
+    font-size: 15px;
+    line-height: 1.5;
+    padding-top: 2px;
+    color: #0f172a;
+  }
+
+  /* Control Buttons */
+  .tgt-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .tgt-btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .tgt-btn {
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: opacity 0.15s;
+  }
+  .tgt-btn:hover {
+    opacity: 0.9;
+  }
+  .tgt-btn-prev {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  .tgt-btn-clear {
+    background: #fff;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+  .tgt-btn-review {
+    background: #7c3aed;
+    color: #fff;
+  }
+  .tgt-btn-next {
+    background: #2563eb;
+    color: #fff;
+  }
+  .tgt-btn-submit {
+    background: #059669;
+    color: #fff;
+  }
+
+  /* Sidebar Palette */
+  .tgt-sidebar {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: fit-content;
+  }
+  .tgt-palette-header {
+    font-weight: 800;
+    font-size: 14.5px;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tgt-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    font-size: 11px;
+    color: #475569;
+  }
+  .tgt-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tgt-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .tgt-palette-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .tgt-pal-btn {
+    padding: 7px 0;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    cursor: pointer;
+    text-align: center;
+  }
+  .tgt-pal-btn.visited {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+  }
+  .tgt-pal-btn.answered {
+    background: #16a34a;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+  .tgt-pal-btn.review {
+    background: #7c3aed;
+    border-color: #6d28d9;
+    color: #ffffff;
+  }
+  .tgt-pal-btn.answered-review {
+    background: #7c3aed;
+    border-color: #16a34a;
+    border-width: 2px;
+    color: #ffffff;
+  }
+  .tgt-pal-btn.current {
+    outline: 2.5px solid #0f172a;
+    outline-offset: 1px;
+  }
+
+  /* Result Screen */
+  .tgt-result-screen {
+    padding: 24px;
+    background: #ffffff;
+  }
+  .tgt-result-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .tgt-result-banner h2 {
+    margin: 0 0 6px;
+    font-size: 21px;
+    color: #fff;
+  }
+  .tgt-result-banner p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13.5px;
+  }
+  .tgt-print-btn {
+    background: #f59e0b;
+    color: #0f172a;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+  }
+  .tgt-print-btn:hover {
+    background: #fbbf24;
+  }
+
+  /* Score & Percentile Cards */
+  .tgt-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .tgt-stat-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+  }
+  .tgt-stat-card.highlight-score {
+    background: #eff6ff;
+    border: 2px solid #2563eb;
+  }
+  .tgt-stat-card.highlight-pct {
+    background: #fefce8;
+    border: 2px solid #eab308;
+  }
+  .tgt-stat-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #64748b;
+    margin-bottom: 6px;
+  }
+  .tgt-stat-val {
+    font-size: 25px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .tgt-stat-sub {
+    font-size: 11.5px;
+    color: #475569;
+    margin-top: 4px;
+  }
+
+  /* Percentile Scale Bar */
+  .tgt-pct-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .tgt-pct-box h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    color: #1e3a8a;
+  }
+  .tgt-pct-bar-wrap {
+    background: #e2e8f0;
+    height: 16px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+  .tgt-pct-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444 0%, #f59e0b 50%, #16a34a 100%);
+    transition: width 0.6s ease;
+  }
+  .tgt-pct-benchmarks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #475569;
+    font-weight: 600;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Review Solutions */
+  .tgt-review-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 10px;
+  }
+  .tgt-filter-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .tgt-filter-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .tgt-filter-btn.active {
+    background: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
+  }
+  .tgt-sol-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    background: #ffffff;
+    page-break-inside: avoid;
+  }
+  .tgt-sol-card.correct {
+    border-left: 5px solid #16a34a;
+  }
+  .tgt-sol-card.wrong {
+    border-left: 5px solid #dc2626;
+  }
+  .tgt-sol-card.unattempted {
+    border-left: 5px solid #94a3b8;
+  }
+  .tgt-sol-opt {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin: 6px 0;
+    font-size: 14px;
+    border: 1px solid #e2e8f0;
+  }
+  .tgt-sol-opt.is-correct {
+    background: #dcfce7;
+    border-color: #16a34a;
+    font-weight: 700;
+    color: #14532d;
+  }
+  .tgt-sol-opt.is-wrong {
+    background: #fee2e2;
+    border-color: #dc2626;
+    font-weight: 700;
+    color: #7f1d1d;
+  }
+  .tgt-exp-box {
+    margin-top: 12px;
+    background: #f1f5f9;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #1e293b;
+  }
+
+  .tgt-hidden {
+    display: none !important;
+  }
+
+  /* Watermark Container for Print / PDF */
+  .tgt-print-watermark {
+    display: none;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #tgt-mock-app, #tgt-mock-app * {
+      visibility: visible;
+    }
+    #tgt-mock-app {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      box-shadow: none;
+      border: none;
+      margin: 0;
+    }
+    .tgt-no-print {
+      display: none !important;
+    }
+    .tgt-print-watermark {
+      display: flex !important;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .tgt-print-watermark-text {
+      font-size: 110px;
+      font-weight: 900;
+      color: #0f172a;
+      opacity: 0.25;
+      transform: rotate(-45deg);
+      letter-spacing: 8px;
+      user-select: none;
+      white-space: nowrap;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="tgt-mock-app">
+  <!-- Print Watermark (45 deg, 25% opacity) -->
+  <div class="tgt-print-watermark">
+    <div class="tgt-print-watermark-text">JobAlerT</div>
+  </div>
+
+  <!-- Top Header -->
+  <div class="tgt-header">
+    <div class="tgt-brand">
+      <span class="tgt-brand-badge">JobAlerT • UP TGT 2026 New Pattern (Bilingual / द्विभाषी)</span>
+      <h1>UP TGT Mathematics — Ultra-Hard Full Mock Test</h1>
+      <p>90 Mixed Questions • English + हिन्दी (Bilingual) • +3 / −1 Negative Marking</p>
+    </div>
+    <div class="tgt-timer-box">
+      <div class="tgt-lang-switch tgt-no-print" title="Switch Display Language / भाषा बदलें">
+        <button type="button" class="tgt-lang-btn active" id="btn-lang-both" onclick="setLanguageMode('both')">EN + हिं</button>
+        <button type="button" class="tgt-lang-btn" id="btn-lang-en" onclick="setLanguageMode('en')">English</button>
+        <button type="button" class="tgt-lang-btn" id="btn-lang-hi" onclick="setLanguageMode('hi')">हिन्दी</button>
+      </div>
+      <div id="tgt-active-hud" style="display:none; align-items:center; gap:10px;">
+        <div class="tgt-candidate-chip" id="tgt-hud-name">Candidate: Guest</div>
+        <div class="tgt-timer safe" id="tgt-timer">90:00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: Candidate Entry & Instructions -->
+  <div id="tgt-screen-start" class="tgt-start-screen">
+    <div class="tgt-start-title">
+      <h2>Candidate Registration & Exam Instructions<br><span style="font-size:17px; color:#334155; font-weight:600;">अभ्यर्थी पंजीकरण एवं परीक्षा निर्देश</span></h2>
+      <p>Enter your name below to unlock the 90-minute Bilingual UP TGT Mathematics 2026 Mock Test</p>
+    </div>
+
+    <div class="tgt-rules-grid">
+      <div class="tgt-rule-card">
+        <strong>90 Questions / प्रश्न</strong>
+        <span>Mixed Order / मिश्रित क्रम</span>
+      </div>
+      <div class="tgt-rule-card">
+        <strong>90 Minutes / मिनट</strong>
+        <span>Live Countdown / उलटी गिनती</span>
+      </div>
+      <div class="tgt-rule-card">
+        <strong>270 Marks / अंक</strong>
+        <span>+3 Correct / −1 Wrong</span>
+      </div>
+      <div class="tgt-rule-card">
+        <strong>Bilingual / द्विभाषी</strong>
+        <span>English & हिन्दी Both</span>
+      </div>
+    </div>
+
+    <div class="tgt-instructions">
+      <strong>Question Composition & Bilingual Controls (प्रश्न संरचना एवं द्विभाषी नियंत्रण):</strong>
+      <ul>
+        <li><strong>Mixed Question Sequence:</strong> 38 One-Liner, 11 Four-Statement, 12 Five-Statement, and 29 Match-the-Following questions are randomly interleaved across Q.1 to Q.90. (38 एक-पंक्ति, 11 चार-कथन, 12 पाँच-कथन और 29 सुमेलित कीजिए प्रश्न मिश्रित क्रम में हैं।)</li>
+        <li><strong>Live Language Toggle:</strong> Use the top-right toggle (<strong>EN + हिं</strong> | <strong>English</strong> | <strong>हिन्दी</strong>) at any time during the exam or in the detailed solutions view.</li>
+        <li><strong>Syllabus Coverage:</strong> Covers Commercial Maths, Statistics, Probability, Modern & Linear Algebra, Calculus, Differential Equations, 2D & 3D Geometry, Vector Analysis, Statics, and Dynamics.</li>
+      </ul>
+    </div>
+
+    <div class="tgt-form-group">
+      <label for="tgt-input-name">Candidate Full Name / अभ्यर्थी का पूरा नाम <span style="color:#dc2626;">*</span></label>
+      <input type="text" id="tgt-input-name" placeholder="Enter your full name (e.g., Ankit Verma / अंकित वर्मा)" required>
+    </div>
+    <div class="tgt-form-group">
+      <label for="tgt-input-roll">Roll Number / Target Batch (अनुक्रमांक / बैच — वैकल्पिक)</label>
+      <input type="text" id="tgt-input-roll" placeholder="e.g., UPTGT-2026-0412">
+    </div>
+    <div class="tgt-form-group">
+      <label for="tgt-input-lang">Preferred Display Mode / प्रदर्शन भाषा चुनें</label>
+      <select id="tgt-input-lang" onchange="setLanguageMode(this.value)">
+        <option value="both" selected>Bilingual (English + हिन्दी दोनों साथ-साथ)</option>
+        <option value="en">English Only (केवल अंग्रेज़ी)</option>
+        <option value="hi">Hindi Only (केवल हिन्दी)</option>
+      </select>
+    </div>
+
+    <button type="button" class="tgt-start-btn" onclick="startTgtTest()">Start 90-Minute Mock Test / परीक्षा प्रारंभ करें →</button>
+  </div>
+
+  <!-- SCREEN 2: Active Test Interface -->
+  <div id="tgt-screen-test" class="tgt-test-container tgt-hidden">
+    <div class="tgt-question-card">
+      <div>
+        <div class="tgt-q-meta">
+          <span class="tgt-q-num" id="tgt-q-number">Question 1 of 90</span>
+          <div class="tgt-q-badges">
+            <span class="tgt-topic-badge" id="tgt-q-topic">Topic</span>
+            <span class="tgt-type-badge" id="tgt-q-type">Type</span>
+            <span class="tgt-marks-badge">+3 / −1</span>
+          </div>
+        </div>
+
+        <div class="tgt-q-text" id="tgt-q-text"></div>
+        <div id="tgt-q-extra"></div>
+        <div class="tgt-options" id="tgt-q-options"></div>
+      </div>
+
+      <div class="tgt-controls">
+        <div class="tgt-btn-group">
+          <button type="button" class="tgt-btn tgt-btn-prev" onclick="navQuestion(-1)">← Previous / पिछला</button>
+          <button type="button" class="tgt-btn tgt-btn-clear" onclick="clearResponse()">Clear / साफ़ करें</button>
+          <button type="button" class="tgt-btn tgt-btn-review" onclick="toggleReview()">Mark Review / समीक्षा</button>
+        </div>
+        <div class="tgt-btn-group">
+          <button type="button" class="tgt-btn tgt-btn-next" onclick="navQuestion(1)">Save & Next / अगला →</button>
+          <button type="button" class="tgt-btn tgt-btn-submit" onclick="confirmSubmitTest()">Submit / जमा करें</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sequential Question Palette -->
+    <div class="tgt-sidebar">
+      <div class="tgt-palette-header">
+        <span>Question Palette (1–90)</span>
+        <span id="tgt-answered-count" style="font-size:12px; color:#16a34a;">0/90 Solved</span>
+      </div>
+      <div class="tgt-legend">
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#16a34a;"></span> Answered / उत्तरित</div>
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#fee2e2; border:1px solid #ef4444;"></span> Unanswered / अनुत्तरित</div>
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#7c3aed;"></span> Review / समीक्षा</div>
+        <div class="tgt-legend-item"><span class="tgt-dot" style="background:#f8fafc; border:1px solid #cbd5e1;"></span> Not Visited / अपठित</div>
+      </div>
+      <div class="tgt-palette-grid" id="tgt-palette"></div>
+      <button type="button" class="tgt-btn tgt-btn-submit" style="width:100%; margin-top:6px;" onclick="confirmSubmitTest()">Final Submit & View Result / अंतिम सबमिट</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Result & Detailed Solutions -->
+  <div id="tgt-screen-result" class="tgt-result-screen tgt-hidden">
+    <div class="tgt-result-banner">
+      <div>
+        <h2 id="tgt-res-title">Performance Scorecard — JobAlerT</h2>
+        <p id="tgt-res-meta">Candidate: — | Time Taken: —</p>
+      </div>
+      <button type="button" class="tgt-print-btn tgt-no-print" onclick="window.print()">🖨️ Print / Save PDF (JobAlerT)</button>
+    </div>
+
+    <div class="tgt-stats-grid">
+      <div class="tgt-stat-card highlight-score">
+        <div class="tgt-stat-label">Total Score / कुल प्राप्तांक</div>
+        <div class="tgt-stat-val" id="tgt-res-score">0 / 270</div>
+        <div class="tgt-stat-sub">+3 Correct | −1 Incorrect</div>
+      </div>
+      <div class="tgt-stat-card highlight-pct">
+        <div class="tgt-stat-label">Expected Percentile / पर्सेंटाइल</div>
+        <div class="tgt-stat-val" id="tgt-res-percentile">0.00%ile</div>
+        <div class="tgt-stat-sub">Normalized UP TGT 2026 Scale</div>
+      </div>
+      <div class="tgt-stat-card">
+        <div class="tgt-stat-label">Correct / सही उत्तर</div>
+        <div class="tgt-stat-val" style="color:#16a34a;" id="tgt-res-correct">0</div>
+        <div class="tgt-stat-sub" id="tgt-res-pos-marks">+0 Marks</div>
+      </div>
+      <div class="tgt-stat-card">
+        <div class="tgt-stat-label">Wrong / गलत उत्तर</div>
+        <div class="tgt-stat-val" style="color:#dc2626;" id="tgt-res-wrong">0</div>
+        <div class="tgt-stat-sub" id="tgt-res-neg-marks">−0 Marks</div>
+      </div>
+      <div class="tgt-stat-card">
+        <div class="tgt-stat-label">Unattempted & Accuracy</div>
+        <div class="tgt-stat-val" id="tgt-res-unattempted">90</div>
+        <div class="tgt-stat-sub" id="tgt-res-accuracy">Accuracy: 0.00%</div>
+      </div>
+    </div>
+
+    <div class="tgt-pct-box">
+      <h3>Expected Percentile Calibration (UP TGT Mathematics 2026 Ultra-Hard Benchmark)</h3>
+      <div class="tgt-pct-bar-wrap">
+        <div class="tgt-pct-bar-fill" id="tgt-pct-bar" style="width: 0%;"></div>
+      </div>
+      <div class="tgt-pct-benchmarks">
+        <span>≤ 0 Marks → 0.00 %ile</span>
+        <span>108 Marks → 50.00 %ile (Median Cutoff)</span>
+        <span>≥ 267 Marks → 100.00 %ile (Topper)</span>
+      </div>
+    </div>
+
+    <div class="tgt-review-header">
+      <h3 style="margin:0; color:#0f172a;">Detailed Bilingual Solutions & Answer Key (विस्तृत हल एवं उत्तर कुंजी)</h3>
+      <div class="tgt-filter-btns tgt-no-print">
+        <button type="button" class="tgt-filter-btn active" onclick="filterSolutions('all', this)">All / सभी (90)</button>
+        <button type="button" class="tgt-filter-btn" onclick="filterSolutions('correct', this)">Correct / सही</button>
+        <button type="button" class="tgt-filter-btn" onclick="filterSolutions('wrong', this)">Incorrect / गलत</button>
+        <button type="button" class="tgt-filter-btn" onclick="filterSolutions('unattempted', this)">Unattempted / अनुत्तरित</button>
+      </div>
+    </div>
+
+    <div id="tgt-solutions-list"></div>
+  </div>
+</div>
+
+<script>
+const TGT_QUESTIONS = [{"type": "oneliner", "topic": "Algebra - Series", "q": "Find the sum to infinity of the series: 1 + (1 + 1/2)·(1/3) + (1 + 1/2 + 1/4)·(1/9) + (1 + 1/2 + 1/4 + 1/8)·(1/27) + ...", "options": ["12/5", "18/5", "9/5", "3/2"], "ans": 2, "exp": "General term Tₙ = [1 − (1/2)ⁿ]/(1 − 1/2) · (1/3)ⁿ⁻¹ = 2 [1 − (1/2)ⁿ] (1/3)ⁿ⁻¹ for n ≥ 1. Summing from n = 1 to ∞: S = 2 Σ (1/3)ⁿ⁻¹ − Σ (1/6)ⁿ⁻¹ = 2/(1 − 1/3) − 1/(1 − 1/6) = 3 − 6/5 = 9/5.", "id": 1, "topic_hi": "बीजगणित - श्रेणी", "q_hi": "श्रेणी 1 + (1 + 1/2)·(1/3) + (1 + 1/2 + 1/4)·(1/9) + (1 + 1/2 + 1/4 + 1/8)·(1/27) + ... का अनंत तक योग ज्ञात कीजिए।", "exp_hi": "व्यापक पद Tₙ = [1 − (1/2)ⁿ]/(1 − 1/2) · (1/3)ⁿ⁻¹ = 2 [1 − (1/2)ⁿ] (1/3)ⁿ⁻¹ (n ≥ 1 के लिए)। n = 1 से ∞ तक योग करने पर: S = 2 Σ (1/3)ⁿ⁻¹ − Σ (1/6)ⁿ⁻¹ = 2/(1 − 1/3) − 1/(1 − 1/6) = 3 − 6/5 = 9/5।"}, {"type": "stmt4", "topic": "Differential Equations", "q": "Consider the first-order ordinary differential equation dy/dx = f(x, y):", "statements": ["1. If M dx + N dy = 0 is homogeneous and Mx + Ny ≠ 0, then 1/(Mx + Ny) is an integrating factor.", "2. Clairaut's equation y = px + f(p) (where p = dy/dx) has general solution y = cx + f(c), and its singular solution is obtained by eliminating p between y = px + f(p) and x + f'(p) = 0.", "3. The Wronskian of two linearly independent solutions of y'' + P(x)y' + Q(x)y = 0 can vanish at an interior point where P, Q are continuous.", "4. Every exact differential equation has a unique integrating factor."], "options": ["1, 2 and 3 are correct", "1 and 2 are correct", "2 and 4 are correct", "Only 2 is correct"], "ans": 1, "exp": "Statement 1 is TRUE (Euler's theorem directly proves d[(Mx+Ny)⁻¹(Mdx+Ndy)] = 0). Statement 2 is TRUE (standard property of Clairaut's form; singular solution is the p-discriminant envelope). Statement 3 is FALSE (Abel's theorem: Wronskian of two linearly independent solutions is either identically zero or NEVER zero on the interval of continuity). Statement 4 is FALSE (if μ is an integrating factor, μ·φ(u) is also an integrating factor, so infinitely many exist).", "id": 2, "topic_hi": "अवकल समीकरण", "q_hi": "प्रथम कोटि के साधारण अवकल समीकरण dy/dx = f(x, y) पर विचार कीजिए:", "exp_hi": "कथन 1 सत्य है (आइलर प्रमेय से सिद्ध होता है कि d[(Mx+Ny)⁻¹(Mdx+Ndy)] = 0)। कथन 2 सत्य है (क्लेरो रूप का मानक गुण; विचित्र हल p-विविक्तकर अन्वालोप होता है)। कथन 3 असत्य है (एबेल प्रमेय: दो रैखिकतः स्वतंत्र हलों का रॉन्सकियन सांतत्य अंतराल पर या तो सर्वत्र शून्य होता है या कभी शून्य नहीं होता)। कथन 4 असत्य है (यदि μ एक समाकलन गुणांक है, तो μ·φ(u) भी एक समाकलन गुणांक होगा, अतः अनंत समाकलन गुणांक होते हैं)।", "statements_hi": ["1. यदि M dx + N dy = 0 समघात (homogeneous) है तथा Mx + Ny ≠ 0, तो 1/(Mx + Ny) एक समाकलन गुणांक (integrating factor) होता है।", "2. क्लेरो समीकरण (Clairaut's equation) y = px + f(p) (जहाँ p = dy/dx) का व्यापक हल y = cx + f(c) है, तथा इसका विचित्र हल (singular solution) y = px + f(p) और x + f'(p) = 0 के बीच से p का विलोपन करने पर प्राप्त होता है।", "3. y'' + P(x)y' + Q(x)y = 0 के दो रैखिकतः स्वतंत्र हलों का रॉन्सकियन (Wronskian) किसी आंतरिक बिंदु पर शून्य हो सकता है जहाँ P, Q संतत हैं।", "4. प्रत्येक यथार्थ (exact) अवकल समीकरण का एक अद्वितीय समाकलन गुणांक होता है।"], "options_hi": ["1, 2 और 3 सही हैं", "1 और 2 सही हैं", "2 और 4 सही हैं", "केवल 2 सही है"]}, {"type": "oneliner", "topic": "Vector Calculus", "q": "If r = xî + yĵ + zk̂ and r = |r|, what is the value of div(rⁿ r)?", "options": ["(n + 3)rⁿ", "3 rⁿ", "(n + 2)rⁿ", "n rⁿ⁻¹"], "ans": 0, "exp": "Using the identity ∇·(φ A) = (∇φ)·A + φ(∇·A): here φ = rⁿ and A = r. ∇(rⁿ) = n rⁿ⁻¹ (r/r) = n rⁿ⁻² r. Thus ∇·(rⁿ r) = n rⁿ⁻² (r·r) + rⁿ (3) = (n + 3)rⁿ.", "id": 3, "topic_hi": "सदिश कलन", "q_hi": "यदि r = xî + yĵ + zk̂ तथा r = |r|, तो div(rⁿ r) का मान क्या है?", "exp_hi": "सर्वसमिका ∇·(φ A) = (∇φ)·A + φ(∇·A) का उपयोग करने पर: यहाँ φ = rⁿ और A = r है। ∇(rⁿ) = n rⁿ⁻¹ (r/r) = n rⁿ⁻² r। अतः ∇·(rⁿ r) = n rⁿ⁻² (r·r) + rⁿ (3) = (n + 3)rⁿ।"}, {"type": "match", "topic": "Taylor & Maclaurin Series", "q": "Match List-I (Function) with List-II (Maclaurin Expansion):", "list1": ["A. ln(1 + x) for −1 < x ≤ 1", "B. tan⁻¹ x for |x| ≤ 1", "C. sinh x for all x ∈ R", "D. (1 − x)⁻² for |x| < 1"], "list2": ["1. 1 + 2x + 3x² + 4x³ + ...", "2. x − x³/3 + x⁵/5 − x⁷/7 + ...", "3. x − x²/2 + x³/3 − x⁴/4 + ...", "4. x + x³/3! + x⁵/5! + x⁷/7! + ..."], "options": ["A-3, B-2, C-4, D-1", "A-2, B-3, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-2, C-4, D-3"], "ans": 0, "exp": "A-3 (logarithmic series), B-2 (Gregory's series), C-4 (odd powers with + signs), D-1 (binomial series for negative index).", "id": 4, "topic_hi": "टेलर और मैक्लॉरिन श्रेणी", "q_hi": "सूची-I (फलन) को सूची-II (मैक्लॉरिन प्रसार) के साथ सुमेलित कीजिए:", "exp_hi": "A-3 (लघुगणकीय श्रेणी), B-2 (ग्रेगरी श्रेणी), C-4 (+ चिह्न के साथ विषम घातें), D-1 (ऋणात्मक घातांक के लिए द्विपद श्रेणी)।", "list1_hi": ["A. ln(1 + x), जहाँ −1 < x ≤ 1", "B. tan⁻¹ x, जहाँ |x| ≤ 1", "C. sinh x, सभी x ∈ R के लिए", "D. (1 − x)⁻², जहाँ |x| < 1"]}, {"type": "oneliner", "topic": "3D Geometry - Lines & Planes", "q": "Find the shortest distance between the skew lines (x − 3)/1 = (y − 5)/(−2) = (z − 7)/1 and (x + 1)/7 = (y + 1)/(−6) = (z + 1)/1.", "options": ["2√29", "√29", "3√29", "4√29"], "ans": 0, "exp": "a₂ − a₁ = (−4, −6, −8). Cross product b₁ × b₂ = |i j k; 1 −2 1; 7 −6 1| = (4, 6, 8). Notice a₂ − a₁ = −(4, 6, 8) is parallel to b₁ × b₂! Thus SD = |(a₂ − a₁)·(b₁ × b₂)| / |b₁ × b₂| = |−16 − 36 − 64| / √(16 + 36 + 64) = 116 / √116 = √116 = 2√29.", "id": 5, "topic_hi": "त्रिविमीय ज्यामिति - रेखाएँ और समतल", "q_hi": "विषमतलीय रेखाओं (skew lines) (x − 3)/1 = (y − 5)/(−2) = (z − 7)/1 तथा (x + 1)/7 = (y + 1)/(−6) = (z + 1)/1 के बीच न्यूनतम दूरी ज्ञात कीजिए।", "exp_hi": "a₂ − a₁ = (−4, −6, −8)। सदिश गुणनफल b₁ × b₂ = |i j k; 1 −2 1; 7 −6 1| = (4, 6, 8)। ध्यान दें कि a₂ − a₁ = −(4, 6, 8), b₁ × b₂ के समांतर है! अतः न्यूनतम दूरी SD = |(a₂ − a₁)·(b₁ × b₂)| / |b₁ × b₂| = |−16 − 36 − 64| / √(16 + 36 + 64) = 116 / √116 = √116 = 2√29।"}, {"type": "match", "topic": "Asymptotes & Curve Tracing", "q": "Match List-I (Famous Curve) with List-II (Cartesian / Polar Equation):", "list1": ["A. Cardioid", "B. Cissoid of Diocles", "C. Folium of Descartes", "D. Lemniscate of Bernoulli"], "list2": ["1. x³ + y³ = 3axy", "2. r² = a² cos 2θ", "3. r = a(1 + cos θ)", "4. y²(2a − x) = x³"], "options": ["A-4, B-3, C-1, D-2", "A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-2, B-4, C-1, D-3"], "ans": 1, "exp": "A: Cardioid r = a(1 + cos θ) (3). B: Cissoid y²(2a − x) = x³ (4). C: Folium x³ + y³ = 3axy (1). D: Lemniscate r² = a² cos 2θ (2).", "id": 6, "topic_hi": "अनंतस्पर्शी और वक्र अनुरेखण", "q_hi": "सूची-I (प्रसिद्ध वक्र) को सूची-II (कार्तीय / ध्रुवीय समीकरण) के साथ सुमेलित कीजिए:", "exp_hi": "A: हृदयाभ r = a(1 + cos θ) (3)। B: सिसॉइड y²(2a − x) = x³ (4)। C: फोलियम x³ + y³ = 3axy (1)। D: लेम्निस्केट r² = a² cos 2θ (2)।", "list1_hi": ["A. हृदयाभ (Cardioid)", "B. डायोक्लीज का सिसॉइड (Cissoid of Diocles)", "C. देकार्ते का फोलियम (Folium of Descartes)", "D. बर्नौली का लेम्निस्केट (Lemniscate of Bernoulli)"]}, {"type": "match", "topic": "Complex Numbers - Loci", "q": "Match List-I (Complex Equation) with List-II (Geometric Locus in Argand Plane):", "list1": ["A. |z − 2| + |z + 2| = 6", "B. |z − 2| − |z + 2| = 3", "C. arg[(z − 1)/(z + 1)] = π/2", "D. |z − 3i| = |z + 3|"], "list2": ["1. Straight line (perpendicular bisector)", "2. Semicircle", "3. Ellipse", "4. One branch of a hyperbola"], "options": ["A-4, B-3, C-2, D-1", "A-1, B-4, C-2, D-3", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 2, "exp": "A: Sum of distances to foci (±2,0) is 6 > 4 ⇒ Ellipse (3). B: Difference of distances = 3 < 4 (without modulus) ⇒ single branch of hyperbola (4). C: Angle subtended by segment [−1, 1] is +π/2 ⇒ upper semicircle (2). D: Equidistant from (0,3) and (−3,0) ⇒ perpendicular bisector line (1).", "id": 7, "topic_hi": "सम्मिश्र संख्याएँ - बिंदुपथ", "q_hi": "सूची-I (सम्मिश्र समीकरण) को सूची-II (आर्गंड तल में ज्यामितीय बिंदुपथ) के साथ सुमेलित कीजिए:", "exp_hi": "A: नाभियों (±2,0) से दूरियों का योग 6 > 4 ⇒ दीर्घवृत्त (3)। B: दूरियों का अंतर = 3 < 4 (बिना मापांक के) ⇒ अतिपरवलय की एक शाखा (4)। C: रेखाखंड [−1, 1] द्वारा अंतरित कोण +π/2 ⇒ ऊपरी अर्धवृत्त (2)। D: (0,3) और (−3,0) से समदूरस्थ ⇒ लंब समद्विभाजक रेखा (1)।", "list1_hi": ["A. |z − 2| + |z + 2| = 6", "B. |z − 2| − |z + 2| = 3", "C. arg[(z − 1)/(z + 1)] = π/2", "D. |z − 3i| = |z + 3|"], "list2_hi": ["1. सरल रेखा (लंब समद्विभाजक)", "2. अर्धवृत्त", "3. दीर्घवृत्त", "4. अतिपरवलय की एक शाखा"]}, {"type": "match", "topic": "Conic Sections - Eccentricity", "q": "Match List-I (Conic Equation) with List-II (Eccentricity e):", "list1": ["A. 9x² + 25y² = 225", "B. 9x² − 16y² = 144", "C. x² − y² = 36", "D. y² − 12x + 4y + 40 = 0"], "list2": ["1. 1", "2. √2", "3. 4/5", "4. 5/4"], "options": ["A-4, B-3, C-1, D-2", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1", "A-2, B-4, C-3, D-1"], "ans": 1, "exp": "A: x²/25 + y²/9 = 1 ⇒ e = √(1 − 9/25) = 4/5 (3). B: x²/16 − y²/9 = 1 ⇒ e = √(1 + 9/16) = 5/4 (4). C: Rectangular hyperbola ⇒ e = √2 (2). D: Parabola ⇒ e = 1 (1).", "id": 8, "topic_hi": "शांकव परिच्छेद - उत्केंद्रता", "q_hi": "सूची-I (शांकव समीकरण) को सूची-II (उत्केंद्रता e) के साथ सुमेलित कीजिए:", "exp_hi": "A: x²/25 + y²/9 = 1 ⇒ e = √(1 − 9/25) = 4/5 (3)। B: x²/16 − y²/9 = 1 ⇒ e = √(1 + 9/16) = 5/4 (4)। C: समकोणीय अतिपरवलय ⇒ e = √2 (2)। D: परवलय ⇒ e = 1 (1)।"}, {"type": "oneliner", "topic": "Matrices & Determinants", "q": "Let A be a 3 × 3 non-singular matrix such that A² − 5A + 7I = O and det(A) = 7. What is the value of det(adj(A) − 2A⁻¹)?", "options": ["64/7", "216/7", "125/7", "343/7"], "ans": 2, "exp": "Since det(A) = 7, adj(A) = det(A)·A⁻¹ = 7 A⁻¹. Therefore, adj(A) − 2A⁻¹ = 7A⁻¹ − 2A⁻¹ = 5A⁻¹. Taking determinant: det(5A⁻¹) = 5³ · det(A⁻¹) = 125 / 7.", "id": 9, "topic_hi": "आव्यूह और सारणिक", "q_hi": "मान लीजिए A एक 3 × 3 व्युत्क्रमणीय (non-singular) आव्यूह है इस प्रकार कि A² − 5A + 7I = O और det(A) = 7 है। det(adj(A) − 2A⁻¹) का मान क्या है?", "exp_hi": "चूँकि det(A) = 7, adj(A) = det(A)·A⁻¹ = 7 A⁻¹। इसलिए, adj(A) − 2A⁻¹ = 7A⁻¹ − 2A⁻¹ = 5A⁻¹। सारणिक लेने पर: det(5A⁻¹) = 5³ · det(A⁻¹) = 125 / 7।"}, {"type": "oneliner", "topic": "Differential Calculus - Limits", "q": "Evaluate: lim (x → 0) [ (eˣ − e⁻ˣ − 2x) / (x − sin x) ].", "options": ["1", "2", "3", "4"], "ans": 1, "exp": "Using Taylor expansions around x = 0: eˣ − e⁻ˣ − 2x = 2(x + x³/3! + x⁵/5! + ...) − 2x = x³/3 + x⁵/60 + ... Denominator: x − sin x = x − (x − x³/3! + x⁵/5! − ...) = x³/6 − x⁵/120 + ... Dividing numerator by denominator as x → 0 gives (1/3)/(1/6) = 2.", "id": 10, "topic_hi": "अवकलन गणित - सीमाएँ", "q_hi": "मान ज्ञात कीजिए: lim (x → 0) [ (eˣ − e⁻ˣ − 2x) / (x − sin x) ]।", "exp_hi": "x = 0 के परितः टेलर प्रसार का उपयोग करने पर: eˣ − e⁻ˣ − 2x = 2(x + x³/3! + x⁵/5! + ...) − 2x = x³/3 + x⁵/60 + ... हर: x − sin x = x − (x − x³/3! + x⁵/5! − ...) = x³/6 − x⁵/120 + ... x → 0 पर अंश को हर से भाग देने पर (1/3)/(1/6) = 2 प्राप्त होता है।"}, {"type": "stmt4", "topic": "Conic Sections", "q": "Consider a general second-degree equation S ≡ ax² + 2hxy + by² + 2gx + 2fy + c = 0 with Δ = abc + 2fgh − af² − bg² − ch². Which statements are valid?", "statements": ["1. If Δ ≠ 0 and h² = ab, the equation always represents a parabola.", "2. If Δ = 0 and h² < ab, the equation represents a pair of coincident real straight lines.", "3. If Δ ≠ 0, a + b = 0, and h² > ab, the equation represents a rectangular hyperbola.", "4. The eccentricity of any rectangular hyperbola is always √2."], "options": ["2, 3 and 4 are correct", "3 and 4 are correct", "1, 3 and 4 are correct", "1 and 4 are correct"], "ans": 2, "exp": "Statement 1 is TRUE (Δ ≠ 0 ensures non-degenerate conic, h² = ab ensures eccentricity e = 1 ⇒ parabola). Statement 2 is FALSE (for Δ = 0 and h² < ab, it represents a single point / pair of imaginary lines intersecting at a real point, NOT coincident real lines which require h² = ab). Statement 3 is TRUE (a + b = 0 means asymptotes are perpendicular). Statement 4 is TRUE (e = √(1 + b²/a²) = √(1 + 1) = √2).", "id": 11, "topic_hi": "शांकव परिच्छेद", "q_hi": "द्वितीय घात के व्यापक समीकरण S ≡ ax² + 2hxy + by² + 2gx + 2fy + c = 0 पर विचार कीजिए, जहाँ Δ = abc + 2fgh − af² − bg² − ch² है। कौन-से कथन सत्य हैं?", "exp_hi": "कथन 1 सत्य है (Δ ≠ 0 अनपभ्रष्ट शांकव सुनिश्चित करता है, h² = ab से उत्केंद्रता e = 1 ⇒ परवलय)। कथन 2 असत्य है (Δ = 0 और h² < ab के लिए यह एकल बिंदु / वास्तविक बिंदु पर प्रतिच्छेद करने वाली काल्पनिक रेखाओं को निरूपित करता है, न कि संपाती वास्तविक रेखाओं को जिसके लिए h² = ab आवश्यक है)। कथन 3 सत्य है (a + b = 0 का अर्थ है अनंतस्पर्शियाँ लंबवत हैं)। कथन 4 सत्य है (e = √(1 + b²/a²) = √(1 + 1) = √2)।", "statements_hi": ["1. यदि Δ ≠ 0 तथा h² = ab, तो समीकरण सदैव एक परवलय निरूपित करता है।", "2. यदि Δ = 0 तथा h² < ab, तो समीकरण संपाती वास्तविक सरल रेखाओं के एक युग्म को निरूपित करता है।", "3. यदि Δ ≠ 0, a + b = 0, तथा h² > ab, तो समीकरण एक समकोणीय अतिपरवलय निरूपित करता है।", "4. किसी भी समकोणीय अतिपरवलय की उत्केंद्रता सदैव √2 होती है।"], "options_hi": ["2, 3 और 4 सही हैं", "3 और 4 सही हैं", "1, 3 और 4 सही हैं", "1 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Dynamics - Simple Harmonic Motion", "q": "A particle executing SHM has velocities v₁ and v₂ at distances x₁ and x₂ respectively from the mean position. What is its time period T?", "options": ["2π √[(x₂² − x₁²) / (v₁² − v₂²)]", "π √[(x₂² − x₁²) / (v₁² − v₂²)]", "2π √[(x₁² + x₂²) / (v₁² + v₂²)]", "2π √[(v₁² − v₂²) / (x₂² − x₁²)]"], "ans": 0, "exp": "In SHM, v₁² = ω²(a² − x₁²) and v₂² = ω²(a² − x₂²). Subtracting gives v₁² − v₂² = ω²(x₂² − x₁²) ⇒ ω = √[(v₁² − v₂²)/(x₂² − x₁²)]. Hence T = 2π/ω = 2π √[(x₂² − x₁²)/(v₁² − v₂²)].", "id": 12, "topic_hi": "गतिविज्ञान - सरल आवर्त गति", "q_hi": "सरल आवर्त गति (SHM) करते हुए एक कण के वेग माध्य स्थिति से क्रमशः x₁ और x₂ दूरियों पर v₁ और v₂ हैं। इसका आवर्तकाल T क्या है?", "exp_hi": "SHM में, v₁² = ω²(a² − x₁²) और v₂² = ω²(a² − x₂²)। घटाने पर v₁² − v₂² = ω²(x₂² − x₁²) ⇒ ω = √[(v₁² − v₂²)/(x₂² − x₁²)]। अतः T = 2π/ω = 2π √[(x₂² − x₁²)/(v₁² − v₂²)]।"}, {"type": "match", "topic": "Calculus - Maxima, Minima & Extrema", "q": "Match List-I (Function) with List-II (Global Minimum / Maximum Value):", "list1": ["A. Maximum value of (ln x) / x for x > 0", "B. Minimum value of xˣ for x > 0", "C. Maximum value of 3 sin x + 4 cos x", "D. Minimum value of 4 tan² θ + 9 cot² θ"], "list2": ["1. 12", "2. 5", "3. 1 / e", "4. (1 / e)^(1/e)"], "options": ["A-3, B-2, C-4, D-1", "A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A: Occurs at x = e ⇒ 1/e (3). B: Occurs at x = 1/e ⇒ (1/e)^(1/e) (4). C: √(3²+4²) = 5 (2). D: By AM-GM, ≥ 2√(4×9) = 12 (1).", "id": 13, "topic_hi": "कलन - उच्चिष्ठ, निम्निष्ठ और चरम मान", "q_hi": "सूची-I (फलन) को सूची-II (सार्वत्रिक न्यूनतम / अधिकतम मान) के साथ सुमेलित कीजिए:", "exp_hi": "A: x = e पर प्राप्त होता है ⇒ 1/e (3)। B: x = 1/e पर प्राप्त होता है ⇒ (1/e)^(1/e) (4)। C: √(3²+4²) = 5 (2)। D: AM-GM असमिका से, ≥ 2√(4×9) = 12 (1)।", "list1_hi": ["A. x > 0 के लिए (ln x) / x का अधिकतम मान", "B. x > 0 के लिए xˣ का न्यूनतम मान", "C. 3 sin x + 4 cos x का अधिकतम मान", "D. 4 tan² θ + 9 cot² θ का न्यूनतम मान"]}, {"type": "match", "topic": "Definite Integrals", "q": "Match List-I (Definite Integral) with List-II (Value):", "list1": ["A. ∫ (from 0 to π/2) ln(sin x) dx", "B. ∫ (from 0 to π) x sin x / (1 + cos² x) dx", "C. ∫ (from 0 to ∞) e^(−x²) dx", "D. ∫ (from 0 to 1) ln(x) / (1 − x) dx"], "list2": ["1. √π / 2", "2. −π² / 6", "3. −(π/2) ln 2", "4. π² / 4"], "options": ["A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-2, B-4, C-1, D-3", "A-4, B-3, C-1, D-2"], "ans": 0, "exp": "A: Euler's classic integral = −(π/2) ln 2 (3). B: Using King's rule, (π/2) ∫₀^π sin x/(1+cos²x) dx = (π/2)(π/2) = π²/4 (4). C: Gaussian integral = √π/2 (1). D: −Σ 1/n² = −π²/6 (2).", "id": 14, "topic_hi": "निश्चित समाकल", "q_hi": "सूची-I (निश्चित समाकल) को सूची-II (मान) के साथ सुमेलित कीजिए:", "exp_hi": "A: आइलर का प्रसिद्ध समाकल = −(π/2) ln 2 (3)। B: किंग गुणधर्म से, (π/2) ∫₀^π sin x/(1+cos²x) dx = (π/2)(π/2) = π²/4 (4)। C: गाउसीय समाकल = √π/2 (1)। D: −Σ 1/n² = −π²/6 (2)।", "list1_hi": ["A. ∫ (0 से π/2 तक) ln(sin x) dx", "B. ∫ (0 से π तक) x sin x / (1 + cos² x) dx", "C. ∫ (0 से ∞ तक) e^(−x²) dx", "D. ∫ (0 से 1 तक) ln(x) / (1 − x) dx"]}, {"type": "oneliner", "topic": "Complex Numbers", "q": "If z is a complex number satisfying |z − 2 − 3i| ≤ 2, what is the maximum value of |z + 1 + i|²?", "options": ["64", "49", "36", "29"], "ans": 1, "exp": "The disk has centre C(2, 3) and radius R = 2. Distance from P(−1, −1) to C(2, 3) is √[(2+1)² + (3+1)²] = √(9 + 16) = 5. By triangle inequality, max |z + 1 + i| = PC + R = 5 + 2 = 7. Hence max |z + 1 + i|² = 49.", "id": 15, "topic_hi": "सम्मिश्र संख्याएँ", "q_hi": "यदि z एक सम्मिश्र संख्या है जो |z − 2 − 3i| ≤ 2 को संतुष्ट करती है, तो |z + 1 + i|² का अधिकतम मान क्या है?", "exp_hi": "डिस्क का केंद्र C(2, 3) और त्रिज्या R = 2 है। P(−1, −1) से C(2, 3) की दूरी √[(2+1)² + (3+1)²] = √(9 + 16) = 5 है। त्रिभुज असमिका से, max |z + 1 + i| = PC + R = 5 + 2 = 7। अतः max |z + 1 + i|² = 49।"}, {"type": "oneliner", "topic": "Higher Order Differential Equations", "q": "What is the particular integral (P.I.) of the differential equation (D² − 4D + 4)y = x² e^(2x)?", "options": ["(x⁴ / 24) e^(2x)", "(x⁴ / 12) e^(2x)", "(x³ / 6) e^(2x)", "(x² / 2) e^(2x)"], "ans": 1, "exp": "P.I. = [1 / (D − 2)²] (x² e^(2x)) = e^(2x) [1 / D²] (x²). Integrating x² twice gives ∫ (x³/3) dx = x⁴ / 12. Hence P.I. = (x⁴ / 12) e^(2x).", "id": 16, "topic_hi": "उच्च कोटि के अवकल समीकरण", "q_hi": "अवकल समीकरण (D² − 4D + 4)y = x² e^(2x) का विशेष समाकल (P.I.) क्या है?", "exp_hi": "P.I. = [1 / (D − 2)²] (x² e^(2x)) = e^(2x) [1 / D²] (x²)। x² का दो बार समाकलन करने पर ∫ (x³/3) dx = x⁴ / 12 प्राप्त होता है। अतः P.I. = (x⁴ / 12) e^(2x)।"}, {"type": "oneliner", "topic": "Commercial Maths", "q": "A sum of ₹ 1,26,100 is borrowed at 5% per annum compound interest and is repaid in three equal annual instalments. What is the difference between one annual instalment and the total compound interest paid?", "options": ["₹ 35,210", "₹ 32,815", "₹ 33,490", "₹ 31,490"], "ans": 2, "exp": "Here r = 5% = 1/20. Principal P = x[(20/21) + (20/21)² + (20/21)³] = x(8820 + 8400 + 8000)/9261 = 25220x/9261. Given P = ₹ 1,26,100 ⇒ x = 5 × 9261 = ₹ 46,305. Total paid = 3 × 46,305 = ₹ 1,38,915. Total Interest = 1,38,915 - 1,26,100 = ₹ 12,815. Required difference = 46,305 - 12,815 = ₹ 33,490.", "id": 17, "topic_hi": "वाणिज्यिक गणित", "q_hi": "₹ 1,26,100 की राशि 5% वार्षिक चक्रवृद्धि ब्याज पर उधार ली जाती है और तीन समान वार्षिक किस्तों में चुकाई जाती है। एक वार्षिक किस्त और भुगतान किए गए कुल चक्रवृद्धि ब्याज के बीच का अंतर क्या है?", "exp_hi": "यहाँ r = 5% = 1/20। मूलधन P = x[(20/21) + (20/21)² + (20/21)³] = x(8820 + 8400 + 8000)/9261 = 25220x/9261। दिया है P = ₹ 1,26,100 ⇒ x = 5 × 9261 = ₹ 46,305। कुल भुगतान = 3 × 46,305 = ₹ 1,38,915। कुल ब्याज = 1,38,915 - 1,26,100 = ₹ 12,815। अभीष्ट अंतर = 46,305 - 12,815 = ₹ 33,490।"}, {"type": "oneliner", "topic": "Differential Calculus - Continuity", "q": "Let f(x) = [x] + √(x − [x]), where [·] denotes the greatest integer function. At how many points in the open interval (0, 5) is f(x) non-differentiable?", "options": ["5", "9", "8", "4"], "ans": 3, "exp": "At every integer x = k ∈ {1, 2, 3, 4}: LHL = (k − 1) + 1 = k, RHL = k + 0 = k, so f(x) is continuous everywhere! However, LHD at x = k is lim (h→0⁺) [k − 1 + √(1 − h) − k]/(−h) = lim [1 − √(1 − h)]/h = 1/2, while RHD at x = k is lim (h→0⁺) [k + √h − k]/h = +∞. Hence f(x) is non-differentiable at all 4 integers {1, 2, 3, 4} in (0, 5).", "id": 18, "topic_hi": "अवकलन गणित - सांतत्य", "q_hi": "मान लीजिए f(x) = [x] + √(x − [x]), जहाँ [·] महत्तम पूर्णांक फलन को दर्शाता है। विवृत अंतराल (0, 5) में कितने बिंदुओं पर f(x) अवकलनीय नहीं है?", "exp_hi": "प्रत्येक पूर्णांक x = k ∈ {1, 2, 3, 4} पर: LHL = (k − 1) + 1 = k, RHL = k + 0 = k, अतः f(x) सर्वत्र संतत है! परंतु x = k पर LHD = lim (h→0⁺) [k − 1 + √(1 − h) − k]/(−h) = lim [1 − √(1 − h)]/h = 1/2, जबकि RHD = lim (h→0⁺) [k + √h − k]/h = +∞। अतः f(x), (0, 5) के सभी 4 पूर्णांकों {1, 2, 3, 4} पर अवकलनीय नहीं है।"}, {"type": "oneliner", "topic": "Theory of Equations", "q": "If α, β, γ are the roots of the cubic equation x³ − 3x² + 4x − 1 = 0, what is the value of (α² + β²)(β² + γ²)(γ² + α²)?", "options": ["15", "11", "9", "17"], "ans": 2, "exp": "Given α+β+γ = 3, αβ+βγ+γα = 4, αβγ = 1. Here s = α²+β²+γ² = 3² − 2(4) = 1. Thus α²+β² = 1 − γ², β²+γ² = 1 − α², γ²+α² = 1 − β². Product = (1 − α²)(1 − β²)(1 − γ²) = P(1)·(−P(−1)), where P(x) = x³ − 3x² + 4x − 1. Since P(1) = 1 and −P(−1) = −(−1 − 3 − 4 − 1) = 9, product = 1 × 9 = 9.", "id": 19, "topic_hi": "समीकरण सिद्धांत", "q_hi": "यदि α, β, γ त्रिघात समीकरण x³ − 3x² + 4x − 1 = 0 के मूल हैं, तो (α² + β²)(β² + γ²)(γ² + α²) का मान क्या है?", "exp_hi": "दिया है α+β+γ = 3, αβ+βγ+γα = 4, αβγ = 1। यहाँ s = α²+β²+γ² = 3² − 2(4) = 1। इस प्रकार α²+β² = 1 − γ², β²+γ² = 1 − α², γ²+α² = 1 − β²। गुणनफल = (1 − α²)(1 − β²)(1 − γ²) = P(1)·(−P(−1)), जहाँ P(x) = x³ − 3x² + 4x − 1। चूँकि P(1) = 1 और −P(−1) = −(−1 − 3 − 4 − 1) = 9, गुणनफल = 1 × 9 = 9।"}, {"type": "oneliner", "topic": "3D Geometry - Sphere & Cone", "q": "What is the semi-vertical angle of the right circular cone which passes through the three coordinate axes?", "options": ["cos⁻¹(1/√3)", "sin⁻¹(1/√3)", "cos⁻¹(1/3)", "tan⁻¹(√2)"], "ans": 0, "exp": "The equation of a cone passing through the coordinate axes has the form fyz + gzx + hxy = 0. For a right circular cone, f = g = h = 1 ⇒ yz + zx + xy = 0. Its axis is equally inclined to the three axes, having direction cosines (1/√3, 1/√3, 1/√3). Since the x-axis (1, 0, 0) is a generator, cos α = 1/√3 ⇒ α = cos⁻¹(1/√3).", "id": 20, "topic_hi": "त्रिविमीय ज्यामिति - गोला और शंकु", "q_hi": "तीनों निर्देशांक अक्षों से होकर गुजरने वाले लंब वृत्तीय शंकु का अर्ध-शीर्ष कोण (semi-vertical angle) क्या है?", "exp_hi": "निर्देशांक अक्षों से गुजरने वाले शंकु का समीकरण fyz + gzx + hxy = 0 रूप का होता है। लंब वृत्तीय शंकु के लिए f = g = h = 1 ⇒ yz + zx + xy = 0। इसका अक्ष तीनों अक्षों से समान रूप से झुका है, जिसकी दिक्-कोज्याएँ (1/√3, 1/√3, 1/√3) हैं। चूँकि x-अक्ष (1, 0, 0) एक जनक रेखा है, cos α = 1/√3 ⇒ α = cos⁻¹(1/√3)।"}, {"type": "oneliner", "topic": "Differential Equations", "q": "Find the orthogonal trajectories of the family of confocal conics x² / (a² + λ) + y² / (b² + λ) = 1, where λ is a parameter.", "options": ["It is self-orthogonal", "xy = c", "x² + y² = cλ", "x² − y² = c"], "ans": 0, "exp": "Differentiating w.r.t. x: x/(a²+λ) + y y'/(b²+λ) = 0 ⇒ (b²+λ)/(a²+λ) = −y y'/x. Solving for λ gives a² + λ = (a² − b²)x / (x + y y') and b² + λ = −(a² − b²)y y' / (x + y y'). Substituting into the original equation gives (x + y y')(x − y/y') = a² − b². Replacing y' by −1/y' leaves the differential equation completely invariant! Hence the family is self-orthogonal.", "id": 21, "topic_hi": "अवकल समीकरण", "q_hi": "संनाभि शांकवों (confocal conics) के कुल x² / (a² + λ) + y² / (b² + λ) = 1, जहाँ λ एक प्राचल है, के लंबकोणीय संछेदी (orthogonal trajectories) ज्ञात कीजिए।", "exp_hi": "x के सापेक्ष अवकलन करने पर: x/(a²+λ) + y y'/(b²+λ) = 0 ⇒ (b²+λ)/(a²+λ) = −y y'/x। λ के लिए हल करने पर a² + λ = (a² − b²)x / (x + y y') तथा b² + λ = −(a² − b²)y y' / (x + y y')। मूल समीकरण में प्रतिस्थापित करने पर (x + y y')(x − y/y') = a² − b² प्राप्त होता है। y' को −1/y' से प्रतिस्थापित करने पर अवकल समीकरण पूर्णतः अपरिवर्तित रहता है! अतः यह कुल स्व-लंबकोणीय है।", "options_hi": ["यह स्व-लंबकोणीय (self-orthogonal) है", "xy = c", "x² + y² = cλ", "x² − y² = c"]}, {"type": "match", "topic": "Matrices - Special Types", "q": "Match List-I (Matrix Condition) with List-II (Eigenvalue Property):", "list1": ["A. Hermitian Matrix (A* = A)", "B. Skew-Hermitian Matrix (A* = −A)", "C. Unitary Matrix (A*A = I)", "D. Nilpotent Matrix (Aᵏ = O)"], "list2": ["1. All eigenvalues have modulus 1", "2. All eigenvalues are purely imaginary or zero", "3. All eigenvalues are strictly zero", "4. All eigenvalues are purely real"], "options": ["A-4, B-2, C-1, D-3", "A-4, B-1, C-2, D-3", "A-2, B-4, C-1, D-3", "A-1, B-2, C-4, D-3"], "ans": 0, "exp": "A: Hermitian ⇒ real eigenvalues (4). B: Skew-Hermitian ⇒ purely imaginary or zero (2). C: Unitary ⇒ |λ| = 1 (1). D: Nilpotent ⇒ λᵏ = 0 ⇒ λ = 0 (3).", "id": 22, "topic_hi": "आव्यूह - विशेष प्रकार", "q_hi": "सूची-I (आव्यूह प्रतिबंध) को सूची-II (अभिलक्षणिक मान गुणधर्म) के साथ सुमेलित कीजिए:", "exp_hi": "A: हर्मिटी ⇒ वास्तविक अभिलक्षणिक मान (4)। B: विषम-हर्मिटी ⇒ शुद्ध काल्पनिक या शून्य (2)। C: ऐकिक ⇒ |λ| = 1 (1)। D: शून्यंभावी ⇒ λᵏ = 0 ⇒ λ = 0 (3)।", "list1_hi": ["A. हर्मिटी आव्यूह (Hermitian Matrix, A* = A)", "B. विषम-हर्मिटी आव्यूह (Skew-Hermitian Matrix, A* = −A)", "C. ऐकिक आव्यूह (Unitary Matrix, A*A = I)", "D. शून्यंभावी आव्यूह (Nilpotent Matrix, Aᵏ = O)"], "list2_hi": ["1. सभी अभिलक्षणिक मानों का मापांक 1 होता है", "2. सभी अभिलक्षणिक मान शुद्ध रूप से काल्पनिक या शून्य होते हैं", "3. सभी अभिलक्षणिक मान निश्चित रूप से शून्य होते हैं", "4. सभी अभिलक्षणिक मान शुद्ध रूप से वास्तविक होते हैं"]}, {"type": "stmt5", "topic": "Algebra - Sequence & Series", "q": "Examine the convergence of the following five infinite series:", "statements": ["1. Σ (1 / nᵖ) converges if and only if p > 1.", "2. Σ [1 / (n ln n)] (from n = 2 to ∞) is convergent by the Integral Test.", "3. The alternating series Σ (−1)ⁿ⁻¹ / √n is conditionally convergent.", "4. If lim (n → ∞) aₙ = 0, then the series Σ aₙ must converge.", "5. By D'Alembert's Ratio Test, if lim (aₙ₊₁ / aₙ) = 1, the series necessarily diverges."], "options": ["Only 1 is correct", "1, 3 and 4 are correct", "1, 2 and 3 are correct", "1 and 3 are correct"], "ans": 3, "exp": "Statement 1 is TRUE (p-series test). Statement 2 is FALSE (∫ dx/(x ln x) = ln(ln x) → ∞, so it diverges). Statement 3 is TRUE (converges by Leibniz test, but Σ 1/√n diverges, so conditionally convergent). Statement 4 is FALSE (harmonic series Σ 1/n has aₙ → 0 yet diverges). Statement 5 is FALSE (Ratio test is inconclusive when limit = 1).", "id": 23, "topic_hi": "बीजगणित - अनुक्रम और श्रेणी", "q_hi": "निम्नलिखित पाँच अनंत श्रेणियों के अभिसरण (convergence) की जाँच कीजिए:", "exp_hi": "कथन 1 सत्य है (p-श्रेणी परीक्षण)। कथन 2 असत्य है (∫ dx/(x ln x) = ln(ln x) → ∞, अतः यह अपसारी है)। कथन 3 सत्य है (लाइबनिज परीक्षण से अभिसारी है, परंतु Σ 1/√n अपसारी है, इसलिए सप्रतिबंध अभिसारी है)। कथन 4 असत्य है (हरात्मक श्रेणी Σ 1/n में aₙ → 0 है फिर भी यह अपसारी है)। कथन 5 असत्य है (सीमा = 1 होने पर अनुपात परीक्षण अनिर्णीत रहता है)।", "statements_hi": ["1. Σ (1 / nᵖ) अभिसारी है यदि और केवल यदि p > 1।", "2. Σ [1 / (n ln n)] (n = 2 से ∞ तक) समाकलन परीक्षण (Integral Test) द्वारा अभिसारी है।", "3. एकांतर श्रेणी Σ (−1)ⁿ⁻¹ / √n सप्रतिबंध अभिसारी (conditionally convergent) है।", "4. यदि lim (n → ∞) aₙ = 0, तो श्रेणी Σ aₙ अवश्य अभिसारी होगी।", "5. डी'अलेम्बर्ट के अनुपात परीक्षण (Ratio Test) द्वारा, यदि lim (aₙ₊₁ / aₙ) = 1, तो श्रेणी अनिवार्य रूप से अपसारी होती है।"], "options_hi": ["केवल 1 सही है", "1, 3 और 4 सही हैं", "1, 2 और 3 सही हैं", "1 और 3 सही हैं"]}, {"type": "stmt4", "topic": "Trigonometry & Hyperbolic Functions", "q": "Check the correctness of the following identities involving circular and hyperbolic functions:", "statements": ["1. cosh² x + sinh² x = cosh 2x.", "2. sin(ix) = −i sinh x and cos(ix) = −cosh x.", "3. tanh⁻¹ x = (1/2) ln[(1 − x)/(1 + x)] for |x| < 1.", "4. The fundamental period of f(x) = |sin x| + |cos x| is π/2."], "options": ["2 and 3 are correct", "1 and 4 are correct", "Only 1 is correct", "1, 2 and 4 are correct"], "ans": 1, "exp": "Statement 1 is TRUE. Statement 2 is FALSE (sin(ix) = +i sinh x and cos(ix) = +cosh x). Statement 3 is FALSE (should be ln[(1+x)/(1−x)]). Statement 4 is TRUE. Hence ONLY 1 and 4 are correct.", "id": 24, "topic_hi": "त्रिकोणमिति और अतिपरवलयिक फलन", "q_hi": "वृत्तीय और अतिपरवलयिक फलनों से संबंधित निम्नलिखित सर्वसमिकाओं की सत्यता की जाँच कीजिए:", "exp_hi": "कथन 1 सत्य है। कथन 2 असत्य है (sin(ix) = +i sinh x तथा cos(ix) = +cosh x होता है)। कथन 3 असत्य है (ln[(1+x)/(1−x)] होना चाहिए)। कथन 4 सत्य है। अतः केवल 1 और 4 सही हैं।", "statements_hi": ["1. cosh² x + sinh² x = cosh 2x.", "2. sin(ix) = −i sinh x तथा cos(ix) = −cosh x.", "3. tanh⁻¹ x = (1/2) ln[(1 − x)/(1 + x)], जहाँ |x| < 1.", "4. फलन f(x) = |sin x| + |cos x| का मूल आवर्तकाल (fundamental period) π/2 है।"], "options_hi": ["2 और 3 सही हैं", "1 और 4 सही हैं", "केवल 1 सही है", "1, 2 और 4 सही हैं"]}, {"type": "oneliner", "topic": "2D Geometry - Pair of Lines", "q": "If the pair of straight lines ax² + 2hxy + by² = 0 is rotated about the origin through an angle of 90°, what is the equation of the new pair of lines?", "options": ["hx² − (a + b)xy + hy² = 0", "bx² − 2hxy + ay² = 0", "bx² + 2hxy + ay² = 0", "ax² − 2hxy + by² = 0"], "ans": 1, "exp": "Rotation by +90° transforms (x, y) → (−y, x). Substituting x → −y and y → x into ax² + 2hxy + by² = 0 yields a(−y)² + 2h(−y)(x) + bx² = 0 ⇒ bx² − 2hxy + ay² = 0.", "id": 25, "topic_hi": "द्विविमीय ज्यामिति - रेखा युग्म", "q_hi": "यदि सरल रेखाओं के युग्म ax² + 2hxy + by² = 0 को मूल बिंदु के परितः 90° के कोण से घुमाया जाता है, तो रेखाओं के नए युग्म का समीकरण क्या होगा?", "exp_hi": "+90° से घूर्णन (x, y) → (−y, x) में रूपांतरित करता है। ax² + 2hxy + by² = 0 में x → −y और y → x प्रतिस्थापित करने पर a(−y)² + 2h(−y)(x) + bx² = 0 ⇒ bx² − 2hxy + ay² = 0 प्राप्त होता है।"}, {"type": "match", "topic": "Algebra - Determinants", "q": "Match List-I (Special Determinant) with List-II (Factorized Value):", "list1": ["A. |1  1  1; a  b  c; a²  b²  c²|", "B. |1  1  1; a  b  c; a³  b³  c³|", "C. |a  b  c; b  c  a; c  a  b|", "D. |1+a  1  1; 1  1+b  1; 1  1  1+c|"], "list2": ["1. abc (1 + 1/a + 1/b + 1/c)", "2. −(a + b + c)(a² + b² + c² − ab − bc − ca)", "3. (a − b)(b − c)(c − a)", "4. (a − b)(b − c)(c − a)(a + b + c)"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A-3 (Vandermonde 3×3), B-4 (symmetric polynomial factor), C-2 (circulant determinant), D-1 (border determinant).", "id": 26, "topic_hi": "बीजगणित - सारणिक", "q_hi": "सूची-I (विशेष सारणिक) को सूची-II (गुणनखंडित मान) के साथ सुमेलित कीजिए:", "exp_hi": "A-3 (वैंडरमोंडे 3×3 सारणिक), B-4 (सममित बहुपद गुणनखंड), C-2 (चक्रिय सारणिक), D-1 (बॉर्डर सारणिक)।"}, {"type": "match", "topic": "Statics - Virtual Work & Equilibrium", "q": "Match List-I (Statics Concept) with List-II (Governing Equation / Result):", "list1": ["A. Lami's Theorem for three concurrent forces P, Q, R", "B. Intrinsic equation of a common catenary", "C. Angle of friction λ and coefficient of limiting friction μ", "D. Resultant R of two forces P and Q inclined at angle α"], "list2": ["1. R = √(P² + Q² + 2PQ cos α)", "2. μ = tan λ", "3. P / sin α = Q / sin β = R / sin γ", "4. s = c tan ψ"], "options": ["A-1, B-4, C-2, D-3", "A-3, B-2, C-4, D-1", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A-3, B-4, C-2, D-1 are the fundamental equations of Statics.", "id": 27, "topic_hi": "स्थितिविज्ञान - आभासी कार्य और संतुलन", "q_hi": "सूची-I (स्थितिविज्ञान अवधारणा) को सूची-II (संबंधित समीकरण / परिणाम) के साथ सुमेलित कीजिए:", "exp_hi": "A-3, B-4, C-2, D-1 स्थितिविज्ञान (Statics) के आधारभूत समीकरण हैं।", "list1_hi": ["A. तीन संगामी बलों P, Q, R के लिए लामी की प्रमेय", "B. सामान्य कैटनरी का नैज समीकरण (Intrinsic equation)", "C. घर्षण कोण λ तथा सीमांत घर्षण गुणांक μ", "D. कोण α पर झुके दो बलों P और Q का परिणामी R"]}, {"type": "oneliner", "topic": "Linear Algebra", "q": "Let T : R³ → R³ be a linear transformation defined by T(x, y, z) = (x + 2y − z, 2x + 4y − 2z, −x − 2y + z). What is the dimension of the kernel (nullity) of T?", "options": ["3", "1", "0", "2"], "ans": 3, "exp": "Notice that Row 2 = 2 × Row 1 and Row 3 = −1 × Row 1 in the matrix of T. Thus rank(T) = 1. By Rank-Nullity Theorem, nullity(T) = dim(R³) − rank(T) = 3 − 1 = 2.", "id": 28, "topic_hi": "रैखिक बीजगणित", "q_hi": "मान लीजिए T : R³ → R³ एक रैखिक रूपांतरण है जो T(x, y, z) = (x + 2y − z, 2x + 4y − 2z, −x − 2y + z) द्वारा परिभाषित है। T की अष्टि (kernel) की विमा (शून्यता / nullity) क्या है?", "exp_hi": "ध्यान दें कि T के आव्यूह में पंक्ति 2 = 2 × पंक्ति 1 और पंक्ति 3 = −1 × पंक्ति 1 है। अतः rank(T) = 1। जाति-शून्यता प्रमेय (Rank-Nullity Theorem) से, nullity(T) = dim(R³) − rank(T) = 3 − 1 = 2।"}, {"type": "match", "topic": "Trigonometric Equations - General Solutions", "q": "Match List-I (Trigonometric Equation) with List-II (General Solution, n ∈ Z):", "list1": ["A. sin θ = sin α", "B. cos θ = cos α", "C. tan² θ = tan² α", "D. cos θ = 0"], "list2": ["1. (2n + 1) π/2", "2. nπ ± α", "3. 2nπ ± α", "4. nπ + (−1)ⁿ α"], "options": ["A-1, B-3, C-2, D-4", "A-3, B-4, C-2, D-1", "A-4, B-2, C-3, D-1", "A-4, B-3, C-2, D-1"], "ans": 3, "exp": "A-4, B-3, C-2, D-1 are the exact standard general solution formulas.", "id": 29, "topic_hi": "त्रिकोणमितीय समीकरण - व्यापक हल", "q_hi": "सूची-I (त्रिकोणमितीय समीकरण) को सूची-II (व्यापक हल, n ∈ Z) के साथ सुमेलित कीजिए:", "exp_hi": "A-4, B-3, C-2, D-1 त्रिकोणमितीय समीकरणों के सटीक मानक व्यापक हल सूत्र हैं।"}, {"type": "stmt5", "topic": "Dynamics - Work, Energy & Impulse", "q": "Assess the truth of the following five principles in Dynamics:", "statements": ["1. The work done by a non-conservative frictional force around a closed loop is always zero.", "2. When two smooth elastic spheres collide obliquely, the component of velocity of each sphere along the common tangent remains unchanged.", "3. In SHM of amplitude a, kinetic energy equals potential energy at displacement x = ±a/2.", "4. For a projectile on a horizontal plane, maximum height is u² sin² α / g.", "5. Impulse of a variable force equals the rate of change of linear momentum."], "options": ["1 and 2 are correct", "Only 2 is correct", "2, 4 and 5 are correct", "2 and 3 are correct"], "ans": 1, "exp": "Statement 1 is FALSE (work by non-conservative force over a closed path is non-zero). Statement 2 is TRUE (smooth spheres exert no tangential impulse). Statement 3 is FALSE (occurs at x = ±a/√2). Statement 4 is FALSE (missing factor of 2 in denominator: u² sin²α / 2g). Statement 5 is FALSE (impulse equals total change in momentum, whereas force equals rate of change). Hence ONLY 2 is correct.", "id": 30, "topic_hi": "गतिविज्ञान - कार्य, ऊर्जा और आवेग", "q_hi": "गतिविज्ञान (Dynamics) के निम्नलिखित पाँच सिद्धांतों की सत्यता का आकलन कीजिए:", "exp_hi": "कथन 1 असत्य है (बंद पथ पर असंरक्षी बल द्वारा किया गया कार्य अशून्य होता है)। कथन 2 सत्य है (चिकने गोले स्पर्शरेखीय आवेग नहीं लगाते)। कथन 3 असत्य है (यह x = ±a/√2 पर होता है)। कथन 4 असत्य है (हर में 2 का गुणांक छूटा है: u² sin²α / 2g)। कथन 5 असत्य है (आवेग संवेग में कुल परिवर्तन के बराबर होता है, जबकि बल परिवर्तन की दर के बराबर होता है)। अतः केवल 2 सही है।", "statements_hi": ["1. एक बंद लूप के चारों ओर असंरक्षी घर्षण बल द्वारा किया गया कार्य सदैव शून्य होता है।", "2. जब दो चिकने प्रत्यास्थ गोले तिर्यक रूप से टकराते हैं, तो उभयनिष्ठ स्पर्शरेखा के अनुदिश प्रत्येक गोले के वेग का घटक अपरिवर्तित रहता है।", "3. आयाम a की सरल आवर्त गति (SHM) में, विस्थापन x = ±a/2 पर गतिज ऊर्जा और स्थितिज ऊर्जा बराबर होती हैं।", "4. क्षैतिज तल पर एक प्रक्षेप्य के लिए अधिकतम ऊँचाई u² sin² α / g होती है।", "5. किसी परिवर्ती बल का आवेग रैखिक संवेग में परिवर्तन की दर के बराबर होता है।"], "options_hi": ["1 और 2 सही हैं", "केवल 2 सही है", "2, 4 और 5 सही हैं", "2 और 3 सही हैं"]}, {"type": "oneliner", "topic": "Inverse Trigonometry", "q": "What is the exact value of the infinite series Σ (from r = 1 to ∞) tan⁻¹ (2 / r²)?", "options": ["tan⁻¹(2)", "π", "3π/4", "π/2"], "ans": 2, "exp": "For r ≥ 2, tan⁻¹(2/r²) = tan⁻¹[( (r+1) − (r−1) ) / (1 + (r+1)(r−1))] = tan⁻¹(r+1) − tan⁻¹(r−1). Summing from r = 2 to N gives tan⁻¹(N+1) + tan⁻¹(N) − tan⁻¹(2) − tan⁻¹(1). Adding the r = 1 term tan⁻¹(2) and taking N → ∞ yields π/2 + π/2 − π/4 = 3π/4.", "id": 31, "topic_hi": "प्रतिलोम त्रिकोणमिति", "q_hi": "अनंत श्रेणी Σ (r = 1 से ∞ तक) tan⁻¹ (2 / r²) का सटीक मान क्या है?", "exp_hi": "r ≥ 2 के लिए, tan⁻¹(2/r²) = tan⁻¹[( (r+1) − (r−1) ) / (1 + (r+1)(r−1))] = tan⁻¹(r+1) − tan⁻¹(r−1)। r = 2 से N तक योग करने पर tan⁻¹(N+1) + tan⁻¹(N) − tan⁻¹(2) − tan⁻¹(1) प्राप्त होता है। r = 1 का पद tan⁻¹(2) जोड़ने और N → ∞ लेने पर π/2 + π/2 − π/4 = 3π/4 प्राप्त होता है।"}, {"type": "match", "topic": "Statics - Centre of Gravity", "q": "Match List-I (Uniform Lamina / Solid) with List-II (Distance of CG from Base / Centre):", "list1": ["A. Solid Hemisphere of radius r (from base)", "B. Hollow Hemispherical Shell of radius r (from base)", "C. Solid Right Circular Cone of height h (from base)", "D. Semicircular Lamina of radius r (from bounding diameter)"], "list2": ["1. 4r / (3π)", "2. h / 4", "3. 3r / 8", "4. r / 2"], "options": ["A-3, B-2, C-4, D-1", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A: Solid hemisphere = 3r/8 (3). B: Hollow hemisphere = r/2 (4). C: Solid cone = h/4 (2). D: Semicircular plate = 4r/(3π) (1).", "id": 32, "topic_hi": "स्थितिविज्ञान - गुरुत्व केंद्र", "q_hi": "सूची-I (एकसमान पटल / ठोस) को सूची-II (आधार / केंद्र से गुरुत्व केंद्र की दूरी) के साथ सुमेलित कीजिए:", "exp_hi": "A: ठोस अर्धगोला = 3r/8 (3)। B: खोखला अर्धगोला = r/2 (4)। C: ठोस शंकु = h/4 (2)। D: अर्धवृत्ताकार प्लेट = 4r/(3π) (1)।", "list1_hi": ["A. त्रिज्या r का ठोस अर्धगोला (आधार से)", "B. त्रिज्या r का खोखला अर्धगोलीय कोश (आधार से)", "C. ऊँचाई h का ठोस लंब वृत्तीय शंकु (आधार से)", "D. त्रिज्या r का अर्धवृत्ताकार पटल (परिबद्ध व्यास से)"]}, {"type": "stmt5", "topic": "Matrices & System of Equations", "q": "Consider a non-homogeneous system of linear equations AX = B in n unknowns, where A is an m × n matrix:", "statements": ["1. A non-homogeneous system AX = B is consistent if and only if rank(A) = rank([A | B]).", "2. If A is an n × n matrix with det(A) = 0, then AX = B always has infinitely many solutions.", "3. If rank(A) = rank([A | B]) = r < n, the general solution contains r arbitrary parameters.", "4. Every homogeneous system AX = O has only the trivial solution X = O.", "5. The eigenvalues of a real symmetric matrix are always real, and eigenvectors for distinct eigenvalues are orthogonal."], "options": ["1 and 5 are correct", "1, 3 and 5 are correct", "Only 1 is correct", "1, 2, 4 and 5 are correct"], "ans": 0, "exp": "Statement 1 is TRUE (Rouché-Capelli theorem). Statement 2 is FALSE (could be inconsistent). Statement 3 is FALSE (contains n − r arbitrary parameters, not r). Statement 4 is FALSE (non-trivial solutions exist whenever rank(A) < n). Statement 5 is TRUE. Hence ONLY 1 and 5 are correct.", "id": 33, "topic_hi": "आव्यूह और समीकरण निकाय", "q_hi": "n अज्ञात राशियों में असमघात रैखिक समीकरणों के निकाय AX = B पर विचार कीजिए, जहाँ A एक m × n आव्यूह है:", "exp_hi": "कथन 1 सत्य है (रूशे-कैपेली प्रमेय)। कथन 2 असत्य है (निकाय असंगत भी हो सकता है)। कथन 3 असत्य है (इसमें n − r स्वेच्छ प्राचल होते हैं, न कि r)। कथन 4 असत्य है (जब भी rank(A) < n हो, अनिरर्थक हल विद्यमान होते हैं)। कथन 5 सत्य है। अतः केवल 1 और 5 सही हैं।", "statements_hi": ["1. एक असमघात निकाय AX = B संगत (consistent) होता है यदि और केवल यदि rank(A) = rank([A | B])।", "2. यदि A एक n × n आव्यूह है जिसका det(A) = 0 है, तो AX = B के सदैव अनंततः अनेक हल होते हैं।", "3. यदि rank(A) = rank([A | B]) = r < n, तो व्यापक हल में r स्वेच्छ प्राचल (arbitrary parameters) होते हैं।", "4. प्रत्येक समघात निकाय AX = O का केवल निरर्थक हल (trivial solution) X = O होता है।", "5. एक वास्तविक सममित आव्यूह के अभिलक्षणिक मान सदैव वास्तविक होते हैं, तथा भिन्न अभिलक्षणिक मानों के संगत अभिलक्षणिक सदिश लंबकोणीय होते हैं।"], "options_hi": ["1 और 5 सही हैं", "1, 3 और 5 सही हैं", "केवल 1 सही है", "1, 2, 4 और 5 सही हैं"]}, {"type": "oneliner", "topic": "Area Under Curves", "q": "Find the area bounded by the curve y = |x − 1| + |x − 3| and the line y = 4.", "options": ["4 sq. units", "6 sq. units", "10 sq. units", "8 sq. units"], "ans": 1, "exp": "For 1 ≤ x ≤ 3, y = (x − 1) + (3 − x) = 2 (flat base of length 2). For x < 1, y = 4 − 2x, intersecting y = 4 at x = 0. For x > 3, y = 2x − 4, intersecting y = 4 at x = 4. The region is a trapezium with parallel sides of lengths 4 (at y = 4, from x = 0 to 4) and 2 (at y = 2, from x = 1 to 3), and height 4 − 2 = 2. Area = (1/2)(4 + 2) × 2 = 6 sq. units.", "id": 34, "topic_hi": "वक्रों के अंतर्गत क्षेत्रफल", "q_hi": "वक्र y = |x − 1| + |x − 3| और रेखा y = 4 से घिरे क्षेत्र का क्षेत्रफल ज्ञात कीजिए।", "exp_hi": "1 ≤ x ≤ 3 के लिए, y = (x − 1) + (3 − x) = 2 (लंबाई 2 का समतल आधार)। x < 1 के लिए, y = 4 − 2x, जो y = 4 को x = 0 पर काटता है। x > 3 के लिए, y = 2x − 4, जो y = 4 को x = 4 पर काटता है। यह क्षेत्र एक समलंब चतुर्भुज है जिसकी समांतर भुजाओं की लंबाइयाँ 4 (y = 4 पर, x = 0 से 4 तक) और 2 (y = 2 पर, x = 1 से 3 तक) हैं, तथा ऊँचाई 4 − 2 = 2 है। क्षेत्रफल = (1/2)(4 + 2) × 2 = 6 वर्ग इकाई।", "options_hi": ["4 वर्ग इकाई", "6 वर्ग इकाई", "10 वर्ग इकाई", "8 वर्ग इकाई"]}, {"type": "oneliner", "topic": "Statics - Friction", "q": "A uniform rod rests in limiting equilibrium inside a rough hollow sphere of radius r, subtending an angle 2α at the centre. If λ is the angle of friction, what is the inclination θ of the rod to the horizontal?", "options": ["tan θ = tan α tan λ", "tan θ = (sin 2α) / (cos 2α + cos 2λ)", "tan θ = (sin 2λ) / (cos 2α + cos 2λ)", "tan θ = cot α tan λ"], "ans": 2, "exp": "Let G be the midpoint of rod AB. Since ∠AOB = 2α, ∠OAB = ∠OBA = 90° − α. Total reactions at A and B make angle λ with normals OA and OB, meeting at C on the vertical through G. By standard cotangent theorem in ΔABC: 2 cot(90° + θ) = cot(90° − α − λ) − cot(90° − α + λ) ⇒ −2 tan θ = tan(α + λ) − tan(α − λ) = 2 sin 2λ / (cos 2α + cos 2λ), so tan θ = (sin 2λ) / (cos 2α + cos 2λ).", "id": 35, "topic_hi": "स्थितिविज्ञान - घर्षण", "q_hi": "एकसमान छड़ त्रिज्या r के एक खुरदरे खोखले गोले के अंदर सीमांत संतुलन में टिकी हुई है और केंद्र पर 2α कोण अंतरित करती है। यदि λ घर्षण कोण है, तो क्षैतिज के साथ छड़ का झुकाव θ क्या है?", "exp_hi": "मान लीजिए G छड़ AB का मध्यबिंदु है। चूँकि ∠AOB = 2α, ∠OAB = ∠OBA = 90° − α। A और B पर कुल प्रतिक्रियाएँ अभिलंबों OA और OB के साथ λ कोण बनाती हैं और G से गुजरने वाली ऊर्ध्वाधर रेखा पर C पर मिलती हैं। ΔABC में मानक कोटैंजेंट प्रमेय से: 2 cot(90° + θ) = cot(90° − α − λ) − cot(90° − α + λ) ⇒ −2 tan θ = tan(α + λ) − tan(α − λ) = 2 sin 2λ / (cos 2α + cos 2λ), अतः tan θ = (sin 2λ) / (cos 2α + cos 2λ)।"}, {"type": "oneliner", "topic": "Binomial Theorem", "q": "What is the remainder when 7¹⁰³ + 11¹⁰³ is divided by 18?", "options": ["7", "0", "11", "16"], "ans": 1, "exp": "For any odd positive integer n, aⁿ + bⁿ is always divisible by (a + b). Here n = 103 is odd, and a + b = 7 + 11 = 18. Hence 7¹⁰³ + 11¹⁰³ is completely divisible by 18, leaving remainder 0.", "id": 36, "topic_hi": "द्विपद प्रमेय", "q_hi": "जब 7¹⁰³ + 11¹⁰³ को 18 से विभाजित किया जाता है, तो शेषफल क्या होता है?", "exp_hi": "किसी भी विषम धनात्मक पूर्णांक n के लिए, aⁿ + bⁿ सदैव (a + b) से विभाज्य होता है। यहाँ n = 103 विषम है, और a + b = 7 + 11 = 18 है। अतः 7¹⁰³ + 11¹⁰³ संख्या 18 से पूर्णतः विभाज्य है, जिससे शेषफल 0 बचता है।"}, {"type": "match", "topic": "Permutations & Combinations", "q": "Match List-I (Counting Problem) with List-II (Exact Count):", "list1": ["A. Number of diagonals in a regular decagon (10 sides)", "B. Number of rectangles on a standard 8 × 8 chessboard", "C. Number of permutations of the letters of 'MISSISSIPPI'", "D. Number of non-negative integer solutions to x + y + z = 10"], "list2": ["1. 66", "2. 34,650", "3. 35", "4. 1,296"], "options": ["A-1, B-4, C-2, D-3", "A-3, B-4, C-2, D-1", "A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 1, "exp": "A: 10(10−3)/2 = 35 (3). B: C(9,2) × C(9,2) = 36 × 36 = 1296 (4). C: 11! / (4! 4! 2!) = 34,650 (2). D: C(10+3−1, 2) = C(12, 2) = 66 (1).", "id": 37, "topic_hi": "क्रमचय और संचय", "q_hi": "सूची-I (गणना समस्या) को सूची-II (सटीक संख्या) के साथ सुमेलित कीजिए:", "exp_hi": "A: 10(10−3)/2 = 35 (3)। B: C(9,2) × C(9,2) = 36 × 36 = 1296 (4)। C: 11! / (4! 4! 2!) = 34,650 (2)। D: C(10+3−1, 2) = C(12, 2) = 66 (1)।", "list1_hi": ["A. एक सम दशभुज (10 भुजाओं) में विकर्णों की संख्या", "B. एक मानक 8 × 8 शतरंज की बिसात पर आयतों की संख्या", "C. 'MISSISSIPPI' के अक्षरों के क्रमचयों की संख्या", "D. समीकरण x + y + z = 10 के ऋणेतर पूर्णांक हलों की संख्या"]}, {"type": "stmt4", "topic": "Real Analysis & Functions", "q": "Consider the following four statements regarding real-valued functions on R:", "statements": ["1. Every continuous function on a bounded open interval (a, b) is uniformly continuous.", "2. The Dirichlet function f(x) = 1 (x ∈ Q), 0 (x ∉ Q) is nowhere continuous, yet f²(x) is continuous everywhere.", "3. A monotone function on [a, b] can have at most countably many discontinuities.", "4. If f'(x) exists on [a, b], then f'(x) must be continuous on [a, b]."], "options": ["2 and 3 are correct", "1 and 4 are correct", "1, 2 and 3 are correct", "Only 3 is correct"], "ans": 3, "exp": "Statement 1 is FALSE (e.g., f(x) = 1/x on (0, 1) is continuous but not uniformly continuous). Statement 2 is FALSE (for Dirichlet function, f²(x) = f(x), which is still nowhere continuous!). Statement 3 is TRUE (Froda's theorem: monotone functions only have jump discontinuities, at most countable). Statement 4 is FALSE (e.g., f(x) = x² sin(1/x) for x ≠ 0, f(0)=0 is differentiable everywhere on R, but f'(x) is discontinuous at 0). Thus ONLY 3 is correct.", "id": 38, "topic_hi": "वास्तविक विश्लेषण और फलन", "q_hi": "R पर वास्तविक-मान फलनों से संबंधित निम्नलिखित चार कथनों पर विचार कीजिए:", "exp_hi": "कथन 1 असत्य है (उदाहरण के लिए, (0, 1) पर f(x) = 1/x संतत है परंतु एकसमानतः संतत नहीं है)। कथन 2 असत्य है (डिरिचलेट फलन के लिए f²(x) = f(x), जो अभी भी कहीं संतत नहीं है!)। कथन 3 सत्य है (फ्रोडा की प्रमेय: एकदिष्ट फलनों में केवल प्लुति असांतत्य होते हैं, जो अधिकतम गणनीय होते हैं)। कथन 4 असत्य है (उदाहरण: f(x) = x² sin(1/x) यदि x ≠ 0, f(0)=0, R पर सर्वत्र अवकलनीय है, परंतु f'(x) बिंदु 0 पर असंतत है)। अतः केवल 3 सही है।", "statements_hi": ["1. एक परिबद्ध विवृत अंतराल (a, b) पर प्रत्येक संतत फलन एकसमानतः संतत (uniformly continuous) होता है।", "2. डिरिचलेट फलन f(x) = 1 (x ∈ Q), 0 (x ∉ Q) कहीं भी संतत नहीं है, फिर भी f²(x) सर्वत्र संतत है।", "3. [a, b] पर एक एकदिष्ट फलन (monotone function) में अधिकतम गणनीय असांतत्य (at most countably many discontinuities) हो सकते हैं।", "4. यदि [a, b] पर f'(x) विद्यमान है, तो f'(x) को [a, b] पर अवश्य संतत होना चाहिए।"], "options_hi": ["2 और 3 सही हैं", "1 और 4 सही हैं", "1, 2 और 3 सही हैं", "केवल 3 सही है"]}, {"type": "stmt4", "topic": "Complex Numbers & Geometry", "q": "For complex numbers z₁, z₂, z₃ representing vertices of a triangle in the Argand plane, consider:", "statements": ["1. The triangle is equilateral if and only if z₁² + z₂² + z₃² = z₁z₂ + z₂z₃ + z₃z₁.", "2. |z₁ + z₂| = |z₁ − z₂| implies arg(z₁/z₂) = ±π/2 (for non-zero z₁, z₂).", "3. Principal argument Arg(z₁z₂) is always equal to Arg(z₁) + Arg(z₂).", "4. For any complex number z, |e^(iz)| = e^(−Im(z))."], "options": ["1, 2 and 4 are correct", "1 and 2 are correct", "All 1, 2, 3 and 4 are correct", "2, 3 and 4 are correct"], "ans": 0, "exp": "Statement 1 is TRUE (classical condition for equilateral triangle). Statement 2 is TRUE (diagonals of parallelogram are equal iff it is a rectangle). Statement 3 is FALSE (principal argument wraps into (−π, π], so Arg(z₁z₂) = Arg(z₁) + Arg(z₂) + 2kπ). Statement 4 is TRUE: |e^(i(x+iy))| = |e^(−y + ix)| = e^(−y) = e^(−Im(z)).", "id": 39, "topic_hi": "सम्मिश्र संख्याएँ और ज्यामिति", "q_hi": "आर्गंड तल में एक त्रिभुज के शीर्षों को निरूपित करने वाली सम्मिश्र संख्याओं z₁, z₂, z₃ के लिए विचार कीजिए:", "exp_hi": "कथन 1 सत्य है (समबाहु त्रिभुज के लिए चिरसम्मत प्रतिबंध)। कथन 2 सत्य है (समांतर चतुर्भुज के विकर्ण बराबर होते हैं यदि और केवल यदि वह एक आयत हो)। कथन 3 असत्य है (मुख्य कोणांक (−π, π] में सीमित रहता है, अतः Arg(z₁z₂) = Arg(z₁) + Arg(z₂) + 2kπ)। कथन 4 सत्य है: |e^(i(x+iy))| = |e^(−y + ix)| = e^(−y) = e^(−Im(z))।", "statements_hi": ["1. त्रिभुज समबाहु है यदि और केवल यदि z₁² + z₂² + z₃² = z₁z₂ + z₂z₃ + z₃z₁।", "2. |z₁ + z₂| = |z₁ − z₂| से तात्पर्य है कि arg(z₁/z₂) = ±π/2 (अशून्य z₁, z₂ के लिए)।", "3. मुख्य कोणांक Arg(z₁z₂) सदैव Arg(z₁) + Arg(z₂) के बराबर होता है।", "4. किसी भी सम्मिश्र संख्या z के लिए, |e^(iz)| = e^(−Im(z))।"], "options_hi": ["1, 2 और 4 सही हैं", "1 और 2 सही हैं", "सभी 1, 2, 3 और 4 सही हैं", "2, 3 और 4 सही हैं"]}, {"type": "match", "topic": "3D Geometry - Sphere & Plane Sections", "q": "For sphere x² + y² + z² − 2x − 4y − 6z − 11 = 0, match List-I with List-II:", "list1": ["A. Coordinates of the centre", "B. Radius of the sphere", "C. Perpendicular distance from centre to plane 2x + 2y + z + 3 = 0", "D. Radius of the circle of intersection with plane 2x + 2y + z + 3 = 0"], "list2": ["1. 3", "2. 4", "3. (1, 2, 3)", "4. 5"], "options": ["A-1, B-4, C-2, D-3", "A-3, B-4, C-2, D-1", "A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 1, "exp": "A: Centre = (1, 2, 3) (3). B: R = √(1 + 4 + 9 + 11) = 5 (4). C: p = |2(1) + 2(2) + 1(3) + 3| / √(4 + 4 + 1) = 12 / 3 = 4 (2). D: Circle radius = √(R² − p²) = √(25 − 16) = 3 (1).", "id": 40, "topic_hi": "त्रिविमीय ज्यामिति - गोला और समतल परिच्छेद", "q_hi": "गोले x² + y² + z² − 2x − 4y − 6z − 11 = 0 के लिए, सूची-I को सूची-II के साथ सुमेलित कीजिए:", "exp_hi": "A: केंद्र = (1, 2, 3) (3)। B: R = √(1 + 4 + 9 + 11) = 5 (4)। C: p = |2(1) + 2(2) + 1(3) + 3| / √(4 + 4 + 1) = 12 / 3 = 4 (2)। D: वृत्त की त्रिज्या = √(R² − p²) = √(25 − 16) = 3 (1)।", "list1_hi": ["A. केंद्र के निर्देशांक", "B. गोले की त्रिज्या", "C. केंद्र से समतल 2x + 2y + z + 3 = 0 की लंबवत दूरी", "D. समतल 2x + 2y + z + 3 = 0 के साथ प्रतिच्छेदन वृत्त की त्रिज्या"]}, {"type": "oneliner", "topic": "Group Theory", "q": "How many elements of order 6 are there in the external direct product group Z₁₂ × Z₁₈?", "options": ["32", "16", "20", "24"], "ans": 2, "exp": "An element (a, b) ∈ Z₁₂ × Z₁₈ has order lcm(|a|, |b|) = 6. Valid pairs of orders (|a|, |b|) are (6,1), (6,2), (6,3), (6,6), (1,6), (2,6), (3,6). Using φ(1)=1, φ(2)=1, φ(3)=2, φ(6)=2: count = 2×1 + 2×1 + 2×2 + 2×2 + 1×2 + 1×2 + 2×2 = 20.", "id": 41, "topic_hi": "समूह सिद्धांत", "q_hi": "बाह्य प्रत्यक्ष गुणनफल समूह (external direct product group) Z₁₂ × Z₁₈ में कोटि 6 के कितने अवयव हैं?", "exp_hi": "Z₁₂ × Z₁₈ के किसी अवयव (a, b) की कोटि lcm(|a|, |b|) = 6 होती है। कोटियों (|a|, |b|) के मान्य युग्म (6,1), (6,2), (6,3), (6,6), (1,6), (2,6), (3,6) हैं। φ(1)=1, φ(2)=1, φ(3)=2, φ(6)=2 का उपयोग करने पर: कुल संख्या = 2×1 + 2×1 + 2×2 + 2×2 + 1×2 + 1×2 + 2×2 = 20।"}, {"type": "stmt5", "topic": "2D Geometry - Parabola & Ellipse", "q": "Consider the standard parabola y² = 4ax and standard ellipse x²/a² + y²/b² = 1 (a > b):", "statements": ["1. The foot of the perpendicular from the focus of y² = 4ax onto any tangent lies on the tangent at the vertex (x = 0).", "2. The product of perpendiculars from the two foci of an ellipse onto any tangent equals b².", "3. The locus of the midpoint of focal chords of y² = 4ax is y² = 2a(x − a).", "4. Three normals can be drawn from any point in the plane to a parabola, and the algebraic sum of their slopes is always zero.", "5. The auxiliary circle of the ellipse x²/a² + y²/b² = 1 is x² + y² = b²."], "options": ["2, 3, 4 and 5 are correct", "1, 2, 3 and 4 are correct", "1, 2 and 3 are correct", "1, 3 and 4 are correct"], "ans": 1, "exp": "Statements 1, 2, 3, and 4 are classic, exact properties of the parabola and ellipse and are TRUE. Statement 5 is FALSE (the auxiliary circle has radius equal to the semi-major axis a, so its equation is x² + y² = a², not b²).", "id": 42, "topic_hi": "द्विविमीय ज्यामिति - परवलय और दीर्घवृत्त", "q_hi": "मानक परवलय y² = 4ax तथा मानक दीर्घवृत्त x²/a² + y²/b² = 1 (a > b) पर विचार कीजिए:", "exp_hi": "कथन 1, 2, 3 और 4 परवलय और दीर्घवृत्त के चिरसम्मत, सटीक गुणधर्म हैं और सत्य हैं। कथन 5 असत्य है (सहायक वृत्त की त्रिज्या अर्ध-दीर्घ अक्ष a के बराबर होती है, अतः इसका समीकरण x² + y² = a² होता है, न कि b²)।", "statements_hi": ["1. y² = 4ax की नाभि से किसी भी स्पर्शरेखा पर डाले गए लंब का पाद शीर्ष पर स्पर्शरेखा (x = 0) पर स्थित होता है।", "2. किसी दीर्घवृत्त की दोनों नाभियों से किसी भी स्पर्शरेखा पर डाले गए लंबों का गुणनफल b² के बराबर होता है।", "3. y² = 4ax की नाभीय जीवाओं के मध्यबिंदु का बिंदुपथ y² = 2a(x − a) है।", "4. समतल के किसी भी बिंदु से परवलय पर तीन अभिलंब खींचे जा सकते हैं, और उनकी प्रवणताओं का बीजीय योग सदैव शून्य होता है।", "5. दीर्घवृत्त x²/a² + y²/b² = 1 का सहायक वृत्त (auxiliary circle) x² + y² = b² है।"], "options_hi": ["2, 3, 4 और 5 सही हैं", "1, 2, 3 और 4 सही हैं", "1, 2 और 3 सही हैं", "1, 3 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Probability", "q": "An unbiased coin is tossed n times. If the probability of getting at least one head is greater than 0.999 and the probability of getting at most one tail is less than 0.011, what is the unique value of n?", "options": ["12", "11", "9", "10"], "ans": 3, "exp": "P(at least one head) = 1 − (1/2)ⁿ > 0.999 ⇒ 2ⁿ > 1000 ⇒ n ≥ 10. Also, P(at most one tail) = (n + 1)/2ⁿ < 0.011. For n = 10: 11/1024 ≈ 0.01074 < 0.011 (holds). For n = 9: 10/512 ≈ 0.0195 > 0.011 (fails). Hence n = 10.", "id": 43, "topic_hi": "प्रायिकता", "q_hi": "एक निष्पक्ष सिक्के को n बार उछाला जाता है। यदि कम से कम एक चित (head) आने की प्रायिकता 0.999 से अधिक है और अधिकतम एक पट (tail) आने की प्रायिकता 0.011 से कम है, तो n का अद्वितीय मान क्या है?", "exp_hi": "P(कम से कम एक चित) = 1 − (1/2)ⁿ > 0.999 ⇒ 2ⁿ > 1000 ⇒ n ≥ 10। साथ ही, P(अधिकतम एक पट) = (n + 1)/2ⁿ < 0.011। n = 10 के लिए: 11/1024 ≈ 0.01074 < 0.011 (संतुष्ट)। n = 9 के लिए: 10/512 ≈ 0.0195 > 0.011 (असंतुष्ट)। अतः n = 10।"}, {"type": "oneliner", "topic": "Dynamics - Collision", "q": "A smooth sphere of mass m impinges directly with velocity u on another smooth sphere of mass 2m at rest. If the coefficient of restitution is e = 1/2, what fraction of the initial kinetic energy is lost in the impact?", "options": ["1/4", "1/2", "3/4", "2/3"], "ans": 1, "exp": "Loss of kinetic energy ΔK = [1/2 · (m₁ m₂)/(m₁ + m₂)] (1 − e²) u² = [1/2 · (2m²)/(3m)] (1 − 1/4) u² = (1/3 m)(3/4) u² = (1/4) m u². Initial KE = (1/2) m u². Fraction lost = [(1/4) m u²] / [(1/2) m u²] = 1/2.", "id": 44, "topic_hi": "गतिविज्ञान - संघट्ट", "q_hi": "द्रव्यमान m का एक चिकना गोला वेग u से विराम में रखे द्रव्यमान 2m के एक अन्य चिकने गोले से सीधा टकराता है। यदि प्रत्यावस्थान गुणांक (coefficient of restitution) e = 1/2 है, तो संघट्ट में प्रारंभिक गतिज ऊर्जा का कितना अंश नष्ट हो जाता है?", "exp_hi": "गतिज ऊर्जा की हानि ΔK = [1/2 · (m₁ m₂)/(m₁ + m₂)] (1 − e²) u² = [1/2 · (2m²)/(3m)] (1 − 1/4) u² = (1/3 m)(3/4) u² = (1/4) m u²। प्रारंभिक गतिज ऊर्जा = (1/2) m u²। नष्ट हुआ अंश = [(1/4) m u²] / [(1/2) m u²] = 1/2।"}, {"type": "match", "topic": "Vector Algebra - Products", "q": "Match List-I (Vector Expression) with List-II (Equivalent Identity):", "list1": ["A. (a × b) · (c × d)", "B. (a × b) × (c × d)", "C. |a × b|² + (a · b)²", "D. a × (b × c) + b × (c × a) + c × (a × b)"], "list2": ["1. 0 (Jacobi's Identity)", "2. |a|² |b|² (Lagrange's Identity)", "3. (a·c)(b·d) − (a·d)(b·c)", "4. [a b d] c − [a b c] d"], "options": ["A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A-3 (Scalar quadruple product), B-4 (Vector quadruple product), C-2 (Lagrange's identity), D-1 (Jacobi's identity).", "id": 45, "topic_hi": "सदिश बीजगणित - गुणनफल", "q_hi": "सूची-I (सदिश व्यंजक) को सूची-II (समतुल्य सर्वसमिका) के साथ सुमेलित कीजिए:", "exp_hi": "A-3 (अदिश चतुष्क गुणनफल), B-4 (सदिश चतुष्क गुणनफल), C-2 (लाग्रांज की सर्वसमिका), D-1 (जैकॉबी की सर्वसमिका)।", "list2_hi": ["1. 0 (जैकॉबी की सर्वसमिका)", "2. |a|² |b|² (लाग्रांज की सर्वसमिका)", "3. (a·c)(b·d) − (a·d)(b·c)", "4. [a b d] c − [a b c] d"]}, {"type": "match", "topic": "Number Theory & Congruences", "q": "Match List-I (Arithmetic Function / Congruence) with List-II (Exact Value):", "list1": ["A. Euler's totient φ(100)", "B. Number of positive divisors τ(72)", "C. Sum of positive divisors σ(28)", "D. Remainder of 3²⁴ divided by 23"], "list2": ["1. 12", "2. 56", "3. 40", "4. 9"], "options": ["A-3, B-1, C-2, D-4", "A-4, B-1, C-2, D-3", "A-3, B-2, C-1, D-4", "A-1, B-3, C-2, D-4"], "ans": 0, "exp": "A: 100(1−1/2)(1−1/5) = 40 (3). B: 72 = 2³×3² ⇒ τ(72) = (3+1)(2+1) = 12 (1). C: 28 is a perfect number ⇒ σ(28) = 2×28 = 56 (2). D: By Fermat's Little Theorem, 3²² ≡ 1 (mod 23), so 3²⁴ = 3²² · 3² ≡ 1 · 9 = 9 (mod 23) (4).", "id": 46, "topic_hi": "संख्या सिद्धांत और सर्वांगसमता", "q_hi": "सूची-I (अंकगणितीय फलन / सर्वांगसमता) को सूची-II (सटीक मान) के साथ सुमेलित कीजिए:", "exp_hi": "A: 100(1−1/2)(1−1/5) = 40 (3)। B: 72 = 2³×3² ⇒ τ(72) = (3+1)(2+1) = 12 (1)। C: 28 एक परिपूर्ण संख्या (perfect number) है ⇒ σ(28) = 2×28 = 56 (2)। D: फर्मेट की लघु प्रमेय से, 3²² ≡ 1 (mod 23), अतः 3²⁴ = 3²² · 3² ≡ 1 · 9 = 9 (mod 23) (4)।", "list1_hi": ["A. आइलर का टोटिएंट फलन φ(100)", "B. 72 के धनात्मक भाजकों की संख्या τ(72)", "C. 28 के धनात्मक भाजकों का योग σ(28)", "D. 3²⁴ को 23 से विभाजित करने पर शेषफल"]}, {"type": "oneliner", "topic": "Dynamics - Projectiles", "q": "A particle is projected with velocity u at an angle α to the horizontal. What is the radius of curvature of its trajectory at the instant when its velocity makes an angle β with the horizontal?", "options": ["(u² sin² α) / (g cos³ β)", "(u² cos² β) / (g cos³ α)", "(u² cos² α) / (g cos³ β)", "(u² cos α) / (g cos² β)"], "ans": 2, "exp": "Horizontal velocity remains constant: v cos β = u cos α ⇒ v = u cos α / cos β. Normal acceleration a_n = g cos β. Radius of curvature ρ = v² / a_n = (u² cos² α / cos² β) / (g cos β) = (u² cos² α) / (g cos³ β).", "id": 47, "topic_hi": "गतिविज्ञान - प्रक्षेप्य", "q_hi": "एक कण क्षैतिज से α कोण पर u वेग से प्रक्षेपित किया जाता है। उस क्षण इसके प्रक्षेप-पथ की वक्रता त्रिज्या क्या है जब इसका वेग क्षैतिज से β कोण बनाता है?", "exp_hi": "क्षैतिज वेग नियत रहता है: v cos β = u cos α ⇒ v = u cos α / cos β। अभिलंब त्वरण a_n = g cos β। वक्रता त्रिज्या ρ = v² / a_n = (u² cos² α / cos² β) / (g cos β) = (u² cos² α) / (g cos³ β)।"}, {"type": "match", "topic": "Limits & Indeterminate Forms", "q": "Match List-I (Limit Expression as x → 0) with List-II (Exact Value):", "list1": ["A. lim (x → 0) (tan x − sin x) / x³", "B. lim (x → 0) (1 − cos 2x) / x²", "C. lim (x → 0) (aˣ − bˣ) / x", "D. lim (x → 0) (1 + 3x)^(2/x)"], "list2": ["1. e⁶", "2. 1/2", "3. ln(a/b)", "4. 2"], "options": ["A-4, B-2, C-1, D-3", "A-2, B-4, C-3, D-1", "A-2, B-3, C-4, D-1", "A-1, B-4, C-3, D-2"], "ans": 1, "exp": "A: tan x − sin x = tan x(1 − cos x) ~ x · (x²/2) = x³/2 ⇒ limit = 1/2 (2). B: (2 sin² x)/x² → 2 (4). C: ln a − ln b = ln(a/b) (3). D: e^(3×2) = e⁶ (1).", "id": 48, "topic_hi": "सीमाएँ और अनिर्धार्य रूप", "q_hi": "सूची-I (x → 0 पर सीमा व्यंजक) को सूची-II (सटीक मान) के साथ सुमेलित कीजिए:", "exp_hi": "A: tan x − sin x = tan x(1 − cos x) ~ x · (x²/2) = x³/2 ⇒ सीमा = 1/2 (2)। B: (2 sin² x)/x² → 2 (4)। C: ln a − ln b = ln(a/b) (3)। D: e^(3×2) = e⁶ (1)।"}, {"type": "match", "topic": "3D Geometry - Quadric Surfaces", "q": "Match List-I (3D Equation) with List-II (Surface Represented):", "list1": ["A. x²/a² + y²/b² + z²/c² = 1", "B. x²/a² + y²/b² − z²/c² = 1", "C. x²/a² − y²/b² − z²/c² = 1", "D. x²/a² + y²/b² = z²/c²"], "list2": ["1. Elliptic Cone", "2. Hyperboloid of Two Sheets", "3. Ellipsoid", "4. Hyperboloid of One Sheet"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A: All positive signs = 1 ⇒ Ellipsoid (3). B: One minus sign = 1 ⇒ Hyperboloid of one sheet (4). C: Two minus signs = 1 ⇒ Hyperboloid of two sheets (2). D: Homogeneous = 0 ⇒ Elliptic cone (1).", "id": 49, "topic_hi": "त्रिविमीय ज्यामिति - द्विघाती पृष्ठ", "q_hi": "सूची-I (त्रिविमीय समीकरण) को सूची-II (निरूपित पृष्ठ) के साथ सुमेलित कीजिए:", "exp_hi": "A: सभी धनात्मक चिह्न = 1 ⇒ दीर्घवृत्तज (3)। B: एक ऋण चिह्न = 1 ⇒ एक चादर वाला अतिपरवलयज (4)। C: दो ऋण चिह्न = 1 ⇒ दो चादरों वाला अतिपरवलयज (2)। D: समघात = 0 ⇒ दीर्घवृत्तीय शंकु (1)।", "list2_hi": ["1. दीर्घवृत्तीय शंकु (Elliptic Cone)", "2. दो चादरों वाला अतिपरवलयज (Hyperboloid of Two Sheets)", "3. दीर्घवृत्तज (Ellipsoid)", "4. एक चादर वाला अतिपरवलयज (Hyperboloid of One Sheet)"]}, {"type": "oneliner", "topic": "Integral Calculus", "q": "Evaluate the definite integral: ∫ (from 0 to π/2) [ sin³ x / (sin³ x + cos³ x) ] dx.", "options": ["π/4", "π/3", "π/6", "π/2"], "ans": 0, "exp": "By King's property ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx, I = ∫₀^(π/2) cos³ x / (cos³ x + sin³ x) dx. Adding both gives 2I = ∫₀^(π/2) 1 dx = π/2 ⇒ I = π/4.", "id": 50, "topic_hi": "समाकलन गणित", "q_hi": "निश्चित समाकल का मान ज्ञात कीजिए: ∫ (0 से π/2 तक) [ sin³ x / (sin³ x + cos³ x) ] dx।", "exp_hi": "किंग गुणधर्म ∫₀ᵃ f(x) dx = ∫₀ᵃ f(a − x) dx द्वारा, I = ∫₀^(π/2) cos³ x / (cos³ x + sin³ x) dx। दोनों को जोड़ने पर 2I = ∫₀^(π/2) 1 dx = π/2 ⇒ I = π/4।"}, {"type": "oneliner", "topic": "2D Geometry - Circle", "q": "Find the length of the common chord of the two circles x² + y² − 4x − 2y − 31 = 0 and x² + y² + 4x + 4y + 3 = 0.", "options": ["(8√29)/5", "(2√29)/5", "(6√29)/5", "(4√29)/5"], "ans": 3, "exp": "Circle 1: (x − 2)² + (y − 1)² = 36 ⇒ Centre C₁(2, 1), r₁ = 6. Common chord S₁ − S₂ = 0 gives −8x − 6y − 34 = 0 ⇒ 4x + 3y + 17 = 0. Perpendicular distance from C₁(2, 1) to chord: p = |4(2) + 3(1) + 17| / √(4² + 3²) = 28/5. Length of common chord = 2√(r₁² − p²) = 2√(36 − 784/25) = 2√(116/25) = (4√29)/5.", "id": 51, "topic_hi": "द्विविमीय ज्यामिति - वृत्त", "q_hi": "दो वृत्तों x² + y² − 4x − 2y − 31 = 0 और x² + y² + 4x + 4y + 3 = 0 की उभयनिष्ठ जीवा की लंबाई ज्ञात कीजिए।", "exp_hi": "वृत्त 1: (x − 2)² + (y − 1)² = 36 ⇒ केंद्र C₁(2, 1), r₁ = 6। उभयनिष्ठ जीवा S₁ − S₂ = 0 से −8x − 6y − 34 = 0 ⇒ 4x + 3y + 17 = 0। केंद्र C₁(2, 1) से जीवा की लंबवत दूरी: p = |4(2) + 3(1) + 17| / √(4² + 3²) = 28/5। उभयनिष्ठ जीवा की लंबाई = 2√(r₁² − p²) = 2√(36 − 784/25) = 2√(116/25) = (4√29)/5।"}, {"type": "match", "topic": "Group Theory - Orders", "q": "Match List-I (Group) with List-II (Property / Order):", "list1": ["A. Klein-4 group V₄", "B. Alternating group A₄", "C. Symmetric group S₃", "D. Dihedral group D₅"], "list2": ["1. Non-abelian group of order 6", "2. Group of order 12 with no subgroup of order 6", "3. Abelian non-cyclic group of order 4", "4. Group of symmetries of a regular pentagon (order 10)"], "options": ["A-2, B-3, C-1, D-4", "A-3, B-2, C-1, D-4", "A-3, B-1, C-4, D-2", "A-1, B-2, C-3, D-4"], "ans": 1, "exp": "A: V₄ ≅ Z₂ × Z₂ is abelian non-cyclic of order 4 (3). B: A₄ (order 12) is the classic counterexample to the converse of Lagrange's theorem, having no subgroup of order 6 (2). C: S₃ is the smallest non-abelian group, order 6 (1). D: D₅ has 2×5 = 10 elements (4).", "id": 52, "topic_hi": "समूह सिद्धांत - कोटियाँ", "q_hi": "सूची-I (समूह) को सूची-II (गुणधर्म / कोटि) के साथ सुमेलित कीजिए:", "exp_hi": "A: V₄ ≅ Z₂ × Z₂ कोटि 4 का आबेली अचक्रीय समूह है (3)। B: A₄ (कोटि 12) लाग्रांज प्रमेय के विलोम का प्रसिद्ध प्रतिउदाहरण है, जिसमें कोटि 6 का कोई उपसमूह नहीं होता (2)। C: S₃ सबसे छोटा अनआबेली समूह है, कोटि 6 (1)। D: D₅ में 2×5 = 10 अवयव होते हैं (4)।", "list1_hi": ["A. क्लाइन-4 समूह V₄", "B. एकांतर समूह A₄", "C. सममित समूह S₃", "D. द्वितल समूह D₅"], "list2_hi": ["1. कोटि 6 का अनआबेली समूह", "2. कोटि 12 का समूह जिसमें कोटि 6 का कोई उपसमूह नहीं है", "3. कोटि 4 का आबेली अचक्रीय समूह", "4. सम पंचभुज की सममितियों का समूह (कोटि 10)"]}, {"type": "oneliner", "topic": "Curvature & Asymptotes", "q": "What is the radius of curvature of the curve y² = 4ax at the point (a, 2a)?", "options": ["2a", "2√2 a", "4√2 a", "4a"], "ans": 2, "exp": "Differentiating y² = 4ax: 2y y' = 4a ⇒ y' = 2a/y. At (a, 2a), y' = 1. Again, y'' = −2a y'/y² = −2a(1)/(4a²) = −1/(2a). Radius of curvature ρ = [1 + (y')²]^(3/2) / |y''| = (1 + 1)^(3/2) / (1/(2a)) = 2√2 × 2a = 4√2 a.", "id": 53, "topic_hi": "वक्रता और अनंतस्पर्शी", "q_hi": "बिंदु (a, 2a) पर वक्र y² = 4ax की वक्रता त्रिज्या (radius of curvature) क्या है?", "exp_hi": "y² = 4ax का अवकलन करने पर: 2y y' = 4a ⇒ y' = 2a/y। (a, 2a) पर, y' = 1। पुनः, y'' = −2a y'/y² = −2a(1)/(4a²) = −1/(2a)। वक्रता त्रिज्या ρ = [1 + (y')²]^(3/2) / |y''| = (1 + 1)^(3/2) / (1/(2a)) = 2√2 × 2a = 4√2 a।"}, {"type": "match", "topic": "Vector Calculus - Theorems", "q": "Match List-I (Theorem) with List-II (Mathematical Statement):", "list1": ["A. Gauss Divergence Theorem", "B. Stokes' Theorem", "C. Green's Theorem in Plane", "D. Directional Derivative of φ along û"], "list2": ["1. ∮_C (P dx + Q dy) = ∬_R (∂Q/∂x − ∂P/∂y) dA", "2. (∇φ) · û", "3. ∬_S F · n̂ dS = ∭_V (∇ · F) dV", "4. ∮_C F · dr = ∬_S (∇ × F) · n̂ dS"], "options": ["A-3, B-4, C-1, D-2", "A-3, B-1, C-4, D-2", "A-4, B-3, C-1, D-2", "A-2, B-4, C-1, D-3"], "ans": 0, "exp": "A-3 (Surface to Volume via div), B-4 (Line to Surface via curl), C-1 (2D line integral to double integral), D-2 (grad φ dot unit vector).", "id": 54, "topic_hi": "सदिश कलन - प्रमेय", "q_hi": "सूची-I (प्रमेय) को सूची-II (गणितीय कथन) के साथ सुमेलित कीजिए:", "exp_hi": "A-3 (अपसरण के माध्यम से पृष्ठ से आयतन समाकल), B-4 (कर्ल के माध्यम से रेखा से पृष्ठ समाकल), C-1 (द्विविमीय रेखा समाकल से द्विक समाकल), D-2 (grad φ और इकाई सदिश का अदिश गुणनफल)।", "list1_hi": ["A. गाउस अपसरण प्रमेय (Gauss Divergence Theorem)", "B. स्टोक्स प्रमेय (Stokes' Theorem)", "C. समतल में ग्रीन प्रमेय (Green's Theorem)", "D. û के अनुदिश φ का दिक्-अवकलज"]}, {"type": "match", "topic": "Linear Transformations", "q": "Match List-I (Geometric Transformation in R²) with List-II (Standard Matrix):", "list1": ["A. Reflection across the line y = x", "B. Anticlockwise rotation by 90°", "C. Orthogonal projection onto the x-axis", "D. Reflection across the y-axis"], "list2": ["1. [−1  0;  0  1]", "2. [ 0 −1;  1  0]", "3. [ 0  1;  1  0]", "4. [ 1  0;  0  0]"], "options": ["A-3, B-4, C-2, D-1", "A-1, B-2, C-4, D-3", "A-2, B-3, C-4, D-1", "A-3, B-2, C-4, D-1"], "ans": 3, "exp": "A: (x,y) → (y,x) ⇒ [0 1; 1 0] (3). B: (x,y) → (−y,x) ⇒ [0 −1; 1 0] (2). C: (x,y) → (x,0) ⇒ [1 0; 0 0] (4). D: (x,y) → (−x,y) ⇒ [−1 0; 0 1] (1).", "id": 55, "topic_hi": "रैखिक रूपांतरण", "q_hi": "सूची-I (R² में ज्यामितीय रूपांतरण) को सूची-II (मानक आव्यूह) के साथ सुमेलित कीजिए:", "exp_hi": "A: (x,y) → (y,x) ⇒ [0 1; 1 0] (3)। B: (x,y) → (−y,x) ⇒ [0 −1; 1 0] (2)। C: (x,y) → (x,0) ⇒ [1 0; 0 0] (4)। D: (x,y) → (−x,y) ⇒ [−1 0; 0 1] (1)।", "list1_hi": ["A. रेखा y = x के सापेक्ष परावर्तन", "B. वामावर्त दिशा में 90° का घूर्णन", "C. x-अक्ष पर लंबकोणीय प्रक्षेप", "D. y-अक्ष के सापेक्ष परावर्तन"]}, {"type": "match", "topic": "Statistics - Distributions", "q": "Match List-I (Probability Distribution) with List-II (Variance):", "list1": ["A. Binomial B(n, p)", "B. Poisson P(λ)", "C. Geometric G(p) on {1, 2, 3, ...}", "D. Continuous Uniform U(a, b)"], "list2": ["1. (b − a)² / 12", "2. (1 − p) / p²", "3. n p (1 − p)", "4. λ"], "options": ["A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1"], "ans": 2, "exp": "A: npq = np(1−p) (3). B: λ (4). C: q/p² = (1−p)/p² (2). D: (b−a)²/12 (1).", "id": 56, "topic_hi": "सांख्यिकी - बंटन", "q_hi": "सूची-I (प्रायिकता बंटन) को सूची-II (प्रसरण) के साथ सुमेलित कीजिए:", "exp_hi": "A: npq = np(1−p) (3)। B: λ (4)। C: q/p² = (1−p)/p² (2)। D: (b−a)²/12 (1)।", "list1_hi": ["A. द्विपद बंटन B(n, p)", "B. प्वासों बंटन P(λ)", "C. ज्यामितीय बंटन G(p), {1, 2, 3, ...} पर", "D. सतत एकसमान बंटन U(a, b)"]}, {"type": "stmt4", "topic": "Statics & Dynamics", "q": "Evaluate the following four statements from Classical Mechanics (Statics & Dynamics):", "statements": ["1. If three coplanar forces keep a rigid body in equilibrium, they must either be concurrent or all three must be parallel.", "2. In a common catenary, the horizontal component of tension T₀ = w c is constant at every point of the chain.", "3. For a projectile on an inclined plane of inclination β, maximum range up the plane is u² / [g(1 − sin β)].", "4. In a central orbit under an inverse-square attractive force F = μ/r², the path is always an ellipse."], "options": ["2 and 4 are correct", "All 1, 2, 3 and 4 are correct", "1 and 2 are correct", "1, 2 and 3 are correct"], "ans": 2, "exp": "Statement 1 is TRUE (fundamental theorem of three coplanar forces). Statement 2 is TRUE (T cos ψ = T₀ = wc). Statement 3 is FALSE (maximum range UP the inclined plane has PLUS in denominator: u² / [g(1 + sin β)]; minus is for DOWN the plane!). Statement 4 is FALSE (the conic can be an ellipse, parabola, or hyperbola depending on total energy E < 0, E = 0, or E > 0).", "id": 57, "topic_hi": "स्थितिविज्ञान और गतिविज्ञान", "q_hi": "चिरसम्मत यांत्रिकी (स्थितिविज्ञान एवं गतिविज्ञान) के निम्नलिखित चार कथनों का मूल्यांकन कीजिए:", "exp_hi": "कथन 1 सत्य है (तीन समतलीय बलों की मूलभूत प्रमेय)। कथन 2 सत्य है (T cos ψ = T₀ = wc)। कथन 3 असत्य है (आनत तल पर ऊपर की ओर अधिकतम परास के हर में धन चिह्न होता है: u² / [g(1 + sin β)]; ऋण चिह्न नीचे की ओर के लिए होता है!)। कथन 4 असत्य है (कुल ऊर्जा E < 0, E = 0, या E > 0 के आधार पर शांकव दीर्घवृत्त, परवलय या अतिपरवलय हो सकता है)।", "statements_hi": ["1. यदि तीन समतलीय बल किसी दृढ़ पिंड को संतुलन में रखते हैं, तो वे या तो संगामी होने चाहिए या तीनों समांतर होने चाहिए।", "2. एक सामान्य कैटनरी में, तनाव का क्षैतिज घटक T₀ = w c जंजीर के प्रत्येक बिंदु पर अचर रहता है।", "3. आनति β वाले आनत तल पर प्रक्षेप्य के लिए, तल पर ऊपर की ओर अधिकतम परास u² / [g(1 − sin β)] होती है।", "4. व्युत्क्रम-वर्ग आकर्षण बल F = μ/r² के अधीन केंद्रीय कक्षा में, पथ सदैव एक दीर्घवृत्त होता है।"], "options_hi": ["2 और 4 सही हैं", "सभी 1, 2, 3 और 4 सही हैं", "1 और 2 सही हैं", "1, 2 और 3 सही हैं"]}, {"type": "stmt5", "topic": "Partial Differential Equations & Calculus of Variations", "q": "Consider the following five statements in Advanced Calculus and Differential Equations:", "statements": ["1. Lagrange's linear PDE Pp + Qq = R has auxiliary equations dx/P = dy/Q = dz/R.", "2. If f(x, y) has continuous mixed partial derivatives f_xy and f_yx in a neighborhood of (a, b), then f_xy(a, b) = f_yx(a, b) (Schwarz's Theorem).", "3. At a stationary point (a, b) of f(x, y), if rt − s² > 0 and r < 0 (where r = f_xx, s = f_xy, t = f_yy), then f has a local maximum at (a, b).", "4. The envelope of the family of straight lines y = mx + a/m (m parameter) is the parabola y² = 4ax.", "5. An asymptote to a curve is a tangent to the curve at infinity, and a cubic curve can have at most 2 asymptotes."], "options": ["All 1, 2, 3, 4 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 3 and 4 are correct", "1, 2, 3 and 4 are correct"], "ans": 3, "exp": "Statements 1, 2, 3, and 4 are completely TRUE. Statement 5 is FALSE (an algebraic curve of degree n can have at most n asymptotes, so a cubic curve of degree 3 can have at most 3 asymptotes, not 2).", "id": 58, "topic_hi": "आंशिक अवकल समीकरण और विचरण कलन", "q_hi": "उच्चतर कलन और अवकल समीकरणों के निम्नलिखित पाँच कथनों पर विचार कीजिए:", "exp_hi": "कथन 1, 2, 3 और 4 पूर्णतः सत्य हैं। कथन 5 असत्य है (घात n के किसी बीजीय वक्र की अधिकतम n अनंतस्पर्शियाँ हो सकती हैं, अतः घात 3 के त्रिघात वक्र की अधिकतम 3 अनंतस्पर्शियाँ हो सकती हैं, न कि 2)।", "statements_hi": ["1. लाग्रांज के रैखिक आंशिक अवकल समीकरण Pp + Qq = R के सहायक समीकरण dx/P = dy/Q = dz/R होते हैं।", "2. यदि f(x, y) के मिश्रित आंशिक अवकलज f_xy और f_yx बिंदु (a, b) के प्रतिवेश में संतत हैं, तो f_xy(a, b) = f_yx(a, b) (श्वार्ज़ की प्रमेय)।", "3. f(x, y) के किसी स्तब्ध बिंदु (a, b) पर, यदि rt − s² > 0 तथा r < 0 (जहाँ r = f_xx, s = f_xy, t = f_yy), तो (a, b) पर f का स्थानीय उच्चिष्ठ होता है।", "4. सरल रेखाओं के कुल y = mx + a/m (m प्राचल) का अन्वालोप (envelope) परवलय y² = 4ax है।", "5. किसी वक्र की अनंतस्पर्शी अनंत पर वक्र की स्पर्शरेखा होती है, और एक त्रिघात वक्र की अधिकतम 2 अनंतस्पर्शियाँ हो सकती हैं।"], "options_hi": ["सभी 1, 2, 3, 4 और 5 सही हैं", "2, 3, 4 और 5 सही हैं", "1, 3 और 4 सही हैं", "1, 2, 3 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Beta & Gamma Functions", "q": "What is the value of ∫ (from 0 to ∞) x⁴ e^(−x²) dx?", "options": ["3√π / 8", "3√π / 4", "√π / 8", "5√π / 8"], "ans": 0, "exp": "Put x² = t ⇒ 2x dx = dt ⇒ dx = dt/(2√t). Integral becomes (1/2) ∫₀^∞ t^(3/2) e^(−t) dt = (1/2) Γ(5/2) = (1/2) · (3/2) · (1/2) · Γ(1/2) = 3√π / 8.", "id": 59, "topic_hi": "बीटा और गामा फलन", "q_hi": "∫ (0 से ∞ तक) x⁴ e^(−x²) dx का मान क्या है?", "exp_hi": "x² = t रखने पर ⇒ 2x dx = dt ⇒ dx = dt/(2√t)। समाकल (1/2) ∫₀^∞ t^(3/2) e^(−t) dt = (1/2) Γ(5/2) = (1/2) · (3/2) · (1/2) · Γ(1/2) = 3√π / 8 हो जाता है।"}, {"type": "match", "topic": "Partial Derivatives & Homogeneous Functions", "q": "Match List-I (Function u(x, y)) with List-II (Value of x ∂u/∂x + y ∂u/∂y):", "list1": ["A. u = (x⁴ + y⁴) / (x + y)", "B. u = tan⁻¹(y / x)", "C. u = sin⁻¹[(x² + y²) / (x + y)]", "D. u = ln[(x³ + y³) / (x² + y²)]"], "list2": ["1. 1", "2. tan u", "3. 3u", "4. 0"], "options": ["A-3, B-2, C-4, D-1", "A-1, B-4, C-2, D-3", "A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1"], "ans": 3, "exp": "A: Homogeneous of degree 4−1=3 ⇒ 3u (3). B: Homogeneous of degree 0 ⇒ 0 (4). C: sin u has degree 2−1=1 ⇒ 1·tan u = tan u (2). D: eᵘ has degree 3−2=1 ⇒ 1·(eᵘ/eᵘ) = 1 (1).", "id": 60, "topic_hi": "आंशिक अवकलज और समघात फलन", "q_hi": "सूची-I (फलन u(x, y)) को सूची-II (x ∂u/∂x + y ∂u/∂y के मान) के साथ सुमेलित कीजिए:", "exp_hi": "A: घात 4−1=3 का समघात फलन ⇒ 3u (3)। B: घात 0 का समघात फलन ⇒ 0 (4)। C: sin u की घात 2−1=1 है ⇒ 1·tan u = tan u (2)। D: eᵘ की घात 3−2=1 है ⇒ 1·(eᵘ/eᵘ) = 1 (1)।"}, {"type": "oneliner", "topic": "Partial Differentiation", "q": "If u = sin⁻¹ [ (x³ + y³) / (x + y) ], then what is the value of x²(∂²u/∂x²) + 2xy(∂²u/∂x∂y) + y²(∂²u/∂y²)?", "options": ["tan u (1 − tan² u)", "2 tan u sec² u", "2 tan u (1 + 2 tan² u)", "tan u (2 sec² u − 1)"], "ans": 2, "exp": "Here sin u = (x³ + y³)/(x + y) is homogeneous of degree n = 3 − 1 = 2. By Euler's theorem, x u_x + y u_y = n tan u = 2 tan u. Differentiating again gives x² u_xx + 2xy u_xy + y² u_yy = g(u)[g'(u) − 1] where g(u) = 2 tan u. Thus = 2 tan u (2 sec² u − 1) = 2 tan u (1 + 2 tan² u).", "id": 61, "topic_hi": "आंशिक अवकलन", "q_hi": "यदि u = sin⁻¹ [ (x³ + y³) / (x + y) ], तो x²(∂²u/∂x²) + 2xy(∂²u/∂x∂y) + y²(∂²u/∂y²) का मान क्या है?", "exp_hi": "यहाँ sin u = (x³ + y³)/(x + y) घात n = 3 − 1 = 2 का समघात फलन है। आइलर प्रमेय से, x u_x + y u_y = n tan u = 2 tan u। पुनः अवकलन करने पर x² u_xx + 2xy u_xy + y² u_yy = g(u)[g'(u) − 1] जहाँ g(u) = 2 tan u। अतः = 2 tan u (2 sec² u − 1) = 2 tan u (1 + 2 tan² u)।"}, {"type": "oneliner", "topic": "Commercial Maths", "q": "A contractor undertakes to complete a 12 km canal in 350 days with 45 men. After 200 days, he finds that only 4.5 km of the canal is completed. How many extra men must he employ so that the work is finished on time?", "options": ["45 men", "60 men", "55 men", "50 men"], "ans": 2, "exp": "Using (M₁D₁)/W₁ = (M₂D₂)/W₂: (45 × 200)/4.5 = (M₂ × 150)/7.5 ⇒ 2000 = 20 M₂ ⇒ M₂ = 100 men. Since 45 men are already working, extra men required = 100 - 45 = 55 men.", "id": 62, "topic_hi": "वाणिज्यिक गणित", "q_hi": "एक ठेकेदार 45 व्यक्तियों के साथ 350 दिनों में 12 किमी लंबी नहर बनाने का ठेका लेता है। 200 दिनों के बाद, वह पाता है कि नहर का केवल 4.5 किमी भाग ही पूरा हुआ है। कार्य समय पर पूरा करने के लिए उसे कितने अतिरिक्त व्यक्ति काम पर लगाने होंगे?", "exp_hi": "(M₁D₁)/W₁ = (M₂D₂)/W₂ का उपयोग करने पर: (45 × 200)/4.5 = (M₂ × 150)/7.5 ⇒ 2000 = 20 M₂ ⇒ M₂ = 100 व्यक्ति। चूँकि 45 व्यक्ति पहले से काम कर रहे हैं, आवश्यक अतिरिक्त व्यक्ति = 100 - 45 = 55 व्यक्ति।", "options_hi": ["45 व्यक्ति", "60 व्यक्ति", "55 व्यक्ति", "50 व्यक्ति"]}, {"type": "stmt5", "topic": "Set Theory, Relations & Functions", "q": "Let f : X → Y be a mapping between two non-empty sets X and Y:", "statements": ["1. f is injective (one-one) if and only if f(A ∩ B) = f(A) ∩ f(B) for all subsets A, B ⊆ X.", "2. f(A ∪ B) = f(A) ∪ f(B) holds for EVERY function f, regardless of whether f is one-one or onto.", "3. If g ∘ f is injective, then g must be injective.", "4. If g ∘ f is surjective, then g must be surjective.", "5. The cardinality of the power set of a countably infinite set N is uncountable (2^ℵ₀)."], "options": ["1, 2, 4 and 5 are correct", "1, 2, 3 and 4 are correct", "2, 4 and 5 are correct", "1, 3 and 5 are correct"], "ans": 0, "exp": "Statement 1 is TRUE. Statement 2 is TRUE. Statement 3 is FALSE (if g ∘ f is injective, the INNER function f must be injective, not g!). Statement 4 is TRUE (if g ∘ f is surjective, the OUTER function g must be surjective). Statement 5 is TRUE (Cantor's theorem).", "id": 63, "topic_hi": "समुच्चय सिद्धांत, संबंध और फलन", "q_hi": "मान लीजिए f : X → Y दो अरिक्त समुच्चयों X और Y के बीच एक प्रतिचित्रण है:", "exp_hi": "कथन 1 सत्य है। कथन 2 सत्य है। कथन 3 असत्य है (यदि g ∘ f एकैकी है, तो आंतरिक फलन f को एकैकी होना चाहिए, न कि g को!)। कथन 4 सत्य है (यदि g ∘ f आच्छादक है, तो बाह्य फलन g को आच्छादक होना चाहिए)। कथन 5 सत्य है (कैंटर की प्रमेय)।", "statements_hi": ["1. f एकैकी (injective) है यदि और केवल यदि सभी उपसमुच्चयों A, B ⊆ X के लिए f(A ∩ B) = f(A) ∩ f(B)।", "2. f(A ∪ B) = f(A) ∪ f(B) प्रत्येक फलन f के लिए सत्य है, चाहे f एकैकी या आच्छादक हो या न हो।", "3. यदि g ∘ f एकैकी है, तो g को अवश्य एकैकी होना चाहिए।", "4. यदि g ∘ f आच्छादक (surjective) है, तो g को अवश्य आच्छादक होना चाहिए।", "5. एक गणनीय अनंत समुच्चय N के घात समुच्चय की गणनसंख्या (cardinality) अगणनीय (2^ℵ₀) होती है।"], "options_hi": ["1, 2, 4 और 5 सही हैं", "1, 2, 3 और 4 सही हैं", "2, 4 और 5 सही हैं", "1, 3 और 5 सही हैं"]}, {"type": "stmt5", "topic": "Commercial Maths & Mensuration", "q": "Consider the following five quantitative assertions:", "statements": ["1. If the radius of a right circular cylinder is increased by 20% and its height is decreased by 20%, its volume increases by 15.2%.", "2. A shopkeeper marks goods 40% above CP and gives a 25% discount; his net profit percentage is 5%.", "3. Simple interest on a sum for 2 years at 10% p.a. is ₹ 400; compound interest on the same sum at the same rate for 2 years is ₹ 420.", "4. If the diagonals of a rhombus are 16 cm and 30 cm, its perimeter is 68 cm.", "5. A sphere and a cube have equal surface areas; the ratio of the volume of the sphere to that of the cube is √6 : √π."], "options": ["1, 3 and 4 are correct", "All 1, 2, 3, 4 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 2, 3 and 4 are correct"], "ans": 1, "exp": "1: (1.2)²(0.8) = 1.44 × 0.8 = 1.152 ⇒ +15.2% (TRUE). 2: 1.40 × 0.75 = 1.05 ⇒ +5% profit (TRUE). 3: SI = 400 ⇒ 1 yr SI = 200 ⇒ CI = 200 + 200 + 10% of 200 = 420 (TRUE). 4: Half-diagonals 8, 15 ⇒ side = √(64+225) = 17 ⇒ perimeter = 4×17 = 68 cm (TRUE). 5: 4πr² = 6a² ⇒ r/a = √(6/4π); V_s/V_c = (4/3)π(r/a)³ = (4π/3)(6/4π)√(6/4π) = 2·√6/(2√π) = √6/√π (TRUE).", "id": 64, "topic_hi": "वाणिज्यिक गणित और क्षेत्रमिति", "q_hi": "निम्नलिखित पाँच मात्रात्मक कथनों पर विचार कीजिए:", "exp_hi": "1: (1.2)²(0.8) = 1.44 × 0.8 = 1.152 ⇒ +15.2% (सत्य)। 2: 1.40 × 0.75 = 1.05 ⇒ +5% लाभ (सत्य)। 3: SI = 400 ⇒ 1 वर्ष का SI = 200 ⇒ CI = 200 + 200 + 200 का 10% = 420 (सत्य)। 4: अर्ध-विकर्ण 8, 15 ⇒ भुजा = √(64+225) = 17 ⇒ परिमाप = 4×17 = 68 सेमी (सत्य)। 5: 4πr² = 6a² ⇒ r/a = √(6/4π); V_s/V_c = (4/3)π(r/a)³ = (4π/3)(6/4π)√(6/4π) = 2·√6/(2√π) = √6/√π (सत्य)।", "statements_hi": ["1. यदि एक लंब वृत्तीय बेलन की त्रिज्या 20% बढ़ा दी जाए और इसकी ऊँचाई 20% घटा दी जाए, तो इसका आयतन 15.2% बढ़ जाता है।", "2. एक दुकानदार वस्तुओं पर क्रय मूल्य से 40% अधिक मूल्य अंकित करता है और 25% की छूट देता है; उसका शुद्ध लाभ प्रतिशत 5% है।", "3. एक राशि पर 10% वार्षिक दर से 2 वर्षों का साधारण ब्याज ₹ 400 है; समान राशि पर समान दर से 2 वर्षों का चक्रवृद्धि ब्याज ₹ 420 है।", "4. यदि एक समचतुर्भुज के विकर्ण 16 सेमी और 30 सेमी हैं, तो इसका परिमाप 68 सेमी है।", "5. एक गोले और एक घन के पृष्ठीय क्षेत्रफल समान हैं; गोले के आयतन और घन के आयतन का अनुपात √6 : √π है।"], "options_hi": ["1, 3 और 4 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं", "2, 3, 4 और 5 सही हैं", "1, 2, 3 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Combinatorics", "q": "In how many ways can 15 identical balls be distributed among 4 distinct boxes such that no box is empty and no box receives more than 6 balls?", "options": ["140", "148", "164", "156"], "ans": 0, "exp": "Give 1 ball to each box first; we need x₁ + x₂ + x₃ + x₄ = 11 with 0 ≤ xᵢ ≤ 5. Coefficient of x¹¹ in (1 − x⁶)⁴(1 − x)⁻⁴ = (1 − 4x⁶ + 6x¹² − ...)(1 − x)⁻⁴. Required coefficient = C(11+4−1, 3) − 4·C(5+4−1, 3) = C(14, 3) − 4·C(8, 3) = 364 − 4(56) = 364 − 224 = 140.", "id": 65, "topic_hi": "संचयिकी (Combinatorics)", "q_hi": "15 समान गेंदों को 4 भिन्न बक्सों में कितने प्रकार से वितरित किया जा सकता है ताकि कोई भी बक्सा खाली न रहे और किसी भी बक्से में 6 से अधिक गेंदें न हों?", "exp_hi": "पहले प्रत्येक बक्से को 1 गेंद दें; हमें x₁ + x₂ + x₃ + x₄ = 11 के हल चाहिए जहाँ 0 ≤ xᵢ ≤ 5। (1 − x⁶)⁴(1 − x)⁻⁴ = (1 − 4x⁶ + 6x¹² − ...)(1 − x)⁻⁴ में x¹¹ का गुणांक। अभीष्ट गुणांक = C(11+4−1, 3) − 4·C(5+4−1, 3) = C(14, 3) − 4·C(8, 3) = 364 − 4(56) = 364 − 224 = 140।"}, {"type": "stmt4", "topic": "Statistics & Probability", "q": "In probability theory and mathematical statistics, check the validity of these four statements:", "statements": ["1. If two events A and B are mutually exclusive with P(A) > 0 and P(B) > 0, they cannot be independent.", "2. For a Poisson distribution with parameter λ, the mean, variance, and third central moment μ₃ are all equal to λ.", "3. Karl Pearson's correlation coefficient r is independent of change of origin, but depends on change of scale.", "4. In a moderately skewed distribution, Empirical Mode = 3 Median − 2 Mean."], "options": ["2 and 3 are correct", "1 and 4 are correct", "1, 2 and 4 are correct", "1, 2, 3 and 4 are correct"], "ans": 2, "exp": "Statement 1 is TRUE: mutually exclusive ⇒ P(A∩B) = 0 ≠ P(A)P(B) > 0. Statement 2 is TRUE (for Poisson(λ), κ₁ = κ₂ = κ₃ = λ, hence μ₁' = μ₂ = μ₃ = λ). Statement 3 is FALSE (r is independent of BOTH change of origin and positive change of scale; only sign flips if scales have opposite signs). Statement 4 is TRUE.", "id": 66, "topic_hi": "सांख्यिकी और प्रायिकता", "q_hi": "प्रायिकता सिद्धांत और गणितीय सांख्यिकी में, इन चार कथनों की वैधता की जाँच कीजिए:", "exp_hi": "कथन 1 सत्य है: परस्पर अपवर्जी ⇒ P(A∩B) = 0 ≠ P(A)P(B) > 0। कथन 2 सत्य है (Poisson(λ) के लिए κ₁ = κ₂ = κ₃ = λ, अतः μ₁' = μ₂ = μ₃ = λ)। कथन 3 असत्य है (r मूल बिंदु और धनात्मक पैमाने के परिवर्तन दोनों से स्वतंत्र होता है; केवल विपरीत चिह्न के पैमानों पर चिह्न बदलता है)। कथन 4 सत्य है।", "statements_hi": ["1. यदि दो घटनाएँ A और B परस्पर अपवर्जी हैं जहाँ P(A) > 0 और P(B) > 0, तो वे स्वतंत्र नहीं हो सकतीं।", "2. प्राचल λ वाले प्वासों बंटन के लिए माध्य, प्रसरण और तृतीय केंद्रीय आघूर्ण μ₃ सभी λ के बराबर होते हैं।", "3. कार्ल पियर्सन का सहसंबंध गुणांक r मूल बिंदु के परिवर्तन से स्वतंत्र है, परंतु पैमाने के परिवर्तन पर निर्भर करता है।", "4. एक मध्यम विषम बंटन (moderately skewed distribution) में, आनुभविक बहुलक = 3 माध्यिका − 2 माध्य।"], "options_hi": ["2 और 3 सही हैं", "1 और 4 सही हैं", "1, 2 और 4 सही हैं", "1, 2, 3 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Ring & Field Theory", "q": "How many maximal ideals does the commutative ring Z₃₆ have?", "options": ["4", "2", "6", "3"], "ans": 1, "exp": "In Zₙ, maximal ideals correspond bijectively to the distinct prime divisors of n. Since 36 = 2² × 3², the distinct prime divisors are 2 and 3. Thus Z₃₆ has exactly 2 maximal ideals, generated by ⟨2⟩ and ⟨3⟩.", "id": 67, "topic_hi": "वलय और क्षेत्र सिद्धांत", "q_hi": "क्रमविनिमेय वलय (commutative ring) Z₃₆ में कितनी उच्चिष्ठ गुणजावलियाँ (maximal ideals) हैं?", "exp_hi": "Zₙ में उच्चिष्ठ गुणजावलियाँ n के भिन्न अभाज्य भाजकों के एकैकी संगत होती हैं। चूँकि 36 = 2² × 3², भिन्न अभाज्य भाजक 2 और 3 हैं। अतः Z₃₆ में ठीक 2 उच्चिष्ठ गुणजावलियाँ हैं, जो ⟨2⟩ और ⟨3⟩ द्वारा जनित हैं।"}, {"type": "stmt5", "topic": "Calculus - Mean Value Theorems", "q": "Consider the following five statements on Rolle's and Lagrange's Mean Value Theorems:", "statements": ["1. Rolle's theorem applies to f(x) = |x − 1| on [0, 2] because f(0) = f(2) = 1.", "2. If f is continuous on [a, b], differentiable on (a, b), and f'(x) = 0 for all x ∈ (a, b), then f is constant on [a, b].", "3. By Cauchy's Mean Value Theorem, for f, g continuous on [a, b] and differentiable on (a, b) with g'(x) ≠ 0, there exists c ∈ (a, b) such that [f(b)−f(a)]/[g(b)−g(a)] = f'(c)/g'(c).", "4. Darboux's theorem states that every derivative function f'(x) on [a, b] satisfies the Intermediate Value Property.", "5. If f''(x) > 0 on (a, b), then the graph of f lies strictly above every tangent line on (a, b)."], "options": ["2, 3 and 5 are correct", "All 1, 2, 3, 4 and 5 are correct", "1, 2 and 3 are correct", "2, 3, 4 and 5 are correct"], "ans": 3, "exp": "Statement 1 is FALSE (|x − 1| is not differentiable at x = 1 ∈ (0, 2)). Statements 2, 3, 4, and 5 are all classical theorems in Differential Calculus and are TRUE.", "id": 68, "topic_hi": "कलन - माध्यमान प्रमेय", "q_hi": "रोले और लाग्रांज के माध्यमान प्रमेयों पर निम्नलिखित पाँच कथनों पर विचार कीजिए:", "exp_hi": "कथन 1 असत्य है (|x − 1| बिंदु x = 1 ∈ (0, 2) पर अवकलनीय नहीं है)। कथन 2, 3, 4 और 5 सभी अवकलन गणित के चिरसम्मत प्रमेय हैं और सत्य हैं।", "statements_hi": ["1. [0, 2] पर f(x) = |x − 1| के लिए रोले की प्रमेय लागू होती है क्योंकि f(0) = f(2) = 1।", "2. यदि f, [a, b] पर संतत है, (a, b) पर अवकलनीय है, और सभी x ∈ (a, b) के लिए f'(x) = 0, तो f, [a, b] पर अचर है।", "3. कॉशी की माध्यमान प्रमेय द्वारा, [a, b] पर संतत और (a, b) पर अवकलनीय फलनों f, g के लिए जहाँ g'(x) ≠ 0, एक बिंदु c ∈ (a, b) ऐसा विद्यमान होता है कि [f(b)−f(a)]/[g(b)−g(a)] = f'(c)/g'(c)।", "4. डार्बू की प्रमेय बताती है कि [a, b] पर प्रत्येक अवकलज फलन f'(x) मध्यवर्ती मान गुणधर्म (Intermediate Value Property) को संतुष्ट करता है।", "5. यदि (a, b) पर f''(x) > 0, तो f का आलेख (a, b) पर प्रत्येक स्पर्शरेखा के पूर्णतः ऊपर स्थित होता है।"], "options_hi": ["2, 3 और 5 सही हैं", "सभी 1, 2, 3, 4 और 5 सही हैं", "1, 2 और 3 सही हैं", "2, 3, 4 और 5 सही हैं"]}, {"type": "oneliner", "topic": "Statics - Forces & Equilibrium", "q": "Two equal uniform ladders AB and AC, each of weight W and length 2a, are freely hinged at A and rest on a smooth horizontal floor, connected by a light inextensible string at their midpoints so that ∠BAC = 2α. What is the tension in the string?", "options": ["W cot α", "(W/2) tan α", "2W tan α", "W tan α"], "ans": 3, "exp": "By symmetry, normal reaction at each foot B and C is R = W. Taking moments about hinge A for ladder AB: R(2a sin α) = W(a sin α) + T(a cos α). Substituting R = W: 2Wa sin α = Wa sin α + Ta cos α ⇒ T = W tan α.", "id": 69, "topic_hi": "स्थितिविज्ञान - बल और संतुलन", "q_hi": "दो समान एकसमान सीढ़ियाँ AB और AC, जिनमें से प्रत्येक का भार W और लंबाई 2a है, A पर स्वतंत्र रूप से कब्जेदार (hinged) हैं और एक चिकने क्षैतिज फर्श पर टिकी हुई हैं, तथा उनके मध्यबिंदुओं पर एक हल्की अवितान्य डोरी से इस प्रकार जुड़ी हैं कि ∠BAC = 2α है। डोरी में तनाव क्या है?", "exp_hi": "सममिति से, प्रत्येक पाद B और C पर अभिलंब प्रतिक्रिया R = W है। सीढ़ी AB के लिए कब्जे A के परितः आघूर्ण लेने पर: R(2a sin α) = W(a sin α) + T(a cos α)। R = W रखने पर: 2Wa sin α = Wa sin α + Ta cos α ⇒ T = W tan α।"}, {"type": "match", "topic": "Differential Equations - Integrating Factors", "q": "Match List-I (Differential Equation) with List-II (Integrating Factor):", "list1": ["A. dy/dx + y tan x = sec x", "B. y dx − x dy = y² dy", "C. (1 + x²) dy/dx + 2xy = cos x", "D. dy/dx − (2/x) y = x³"], "list2": ["1. 1 / y²", "2. sec x", "3. 1 + x²", "4. 1 / x²"], "options": ["A-1, B-2, C-3, D-4", "A-2, B-4, C-3, D-1", "A-2, B-1, C-3, D-4", "A-3, B-1, C-2, D-4"], "ans": 2, "exp": "A: e^(∫ tan x dx) = sec x (2). B: y dx − x dy = y² dy has IF = 1/y² (1). C: Dividing by (1+x²) gives P(x) = 2x/(1+x²) ⇒ IF = 1+x² (3). D: e^(∫ −2/x dx) = 1/x² (4).", "id": 70, "topic_hi": "अवकल समीकरण - समाकलन गुणांक", "q_hi": "सूची-I (अवकल समीकरण) को सूची-II (समाकलन गुणांक) के साथ सुमेलित कीजिए:", "exp_hi": "A: e^(∫ tan x dx) = sec x (2)। B: y dx − x dy = y² dy का समाकलन गुणांक = 1/y² (1)। C: (1+x²) से भाग देने पर P(x) = 2x/(1+x²) ⇒ IF = 1+x² (3)। D: e^(∫ −2/x dx) = 1/x² (4)।"}, {"type": "stmt4", "topic": "3D Geometry", "q": "Consider planes, lines, and spheres in three-dimensional Euclidean space:", "statements": ["1. Two planes a₁x + b₁y + c₁z + d₁ = 0 and a₂x + b₂y + c₂z + d₂ = 0 are perpendicular iff a₁a₂ + b₁b₂ + c₁c₂ = 0.", "2. A plane touches a sphere if and only if the perpendicular distance from the centre of the sphere to the plane equals the radius of the sphere.", "3. Every homogeneous equation of second degree in x, y, z represents a cone with vertex at the origin.", "4. The section of a sphere by any plane is always a circle, and its radius is maximum when the plane passes through the centre."], "options": ["1 and 2 are correct", "All 1, 2, 3 and 4 are correct", "1, 2 and 4 are correct", "2, 3 and 4 are correct"], "ans": 1, "exp": "All four statements are foundational theorems in 3D Analytical Geometry and are 100% TRUE.", "id": 71, "topic_hi": "त्रिविमीय ज्यामिति", "q_hi": "त्रिविमीय यूक्लिडीय समष्टि में समतलों, रेखाओं और गोलों पर विचार कीजिए:", "exp_hi": "सभी चारों कथन त्रिविमीय विश्लेषणात्मक ज्यामिति के आधारभूत प्रमेय हैं और 100% सत्य हैं।", "statements_hi": ["1. दो समतल a₁x + b₁y + c₁z + d₁ = 0 और a₂x + b₂y + c₂z + d₂ = 0 लंबवत होते हैं यदि और केवल यदि a₁a₂ + b₁b₂ + c₁c₂ = 0।", "2. एक समतल किसी गोले को स्पर्श करता है यदि और केवल यदि गोले के केंद्र से समतल की लंबवत दूरी गोले की त्रिज्या के बराबर हो।", "3. x, y, z में द्वितीय घात का प्रत्येक समघात समीकरण मूल बिंदु पर शीर्ष वाले एक शंकु को निरूपित करता है।", "4. किसी समतल द्वारा गोले का परिच्छेद सदैव एक वृत्त होता है, और इसकी त्रिज्या अधिकतम तब होती है जब समतल केंद्र से होकर गुजरता है।"], "options_hi": ["1 और 2 सही हैं", "सभी 1, 2, 3 और 4 सही हैं", "1, 2 और 4 सही हैं", "2, 3 और 4 सही हैं"]}, {"type": "match", "topic": "Differential Calculus - Successive Differentiation", "q": "Match List-I (Function y) with List-II (n-th Derivative yₙ):", "list1": ["A. y = e^(ax) sin(bx + c)", "B. y = ln(ax + b)", "C. y = (ax + b)ᵐ (m ∈ N, n ≤ m)", "D. y = cos(ax + b)"], "list2": ["1. aⁿ cos(ax + b + nπ/2)", "2. [m! / (m − n)!] aⁿ (ax + b)^(m−n)", "3. (a² + b²)^(n/2) e^(ax) sin(bx + c + n tan⁻¹(b/a))", "4. (−1)ⁿ⁻¹ (n − 1)! aⁿ / (ax + b)ⁿ"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3", "A-3, B-2, C-4, D-1"], "ans": 1, "exp": "A-3, B-4, C-2, D-1 are the four standard nth-derivative formulas.", "id": 72, "topic_hi": "अवकलन गणित - उत्तरोत्तर अवकलन", "q_hi": "सूची-I (फलन y) को सूची-II (n-वाँ अवकलज yₙ) के साथ सुमेलित कीजिए:", "exp_hi": "A-3, B-4, C-2, D-1 चार मानक n-वें अवकलज सूत्र हैं।"}, {"type": "stmt5", "topic": "Integral Calculus - Improper & Definite", "q": "Evaluate the following five statements on Definite and Improper Integrals:", "statements": ["1. ∫ (from 0 to ∞) (sin x / x) dx = π/2.", "2. B(m, n) = Γ(m)Γ(n) / Γ(m + n) holds for all m > 0, n > 0.", "3. Γ(1/2) = √π and Γ(−1/2) = −2√π.", "4. ∫ (from −a to a) f(x) dx = 0 whenever f(x) is an even function.", "5. By Wallis' formula, ∫ (from 0 to π/2) sin⁶ x dx = 5π / 32."], "options": ["2, 3, 4 and 5 are correct", "1, 2, 3 and 5 are correct", "1, 2 and 5 are correct", "1, 3 and 5 are correct"], "ans": 1, "exp": "Statement 1 is TRUE (Dirichlet integral). Statement 2 is TRUE. Statement 3 is TRUE: Γ(1/2) = (−1/2)Γ(−1/2) ⇒ Γ(−1/2) = −2√π. Statement 4 is FALSE (the integral is 0 for an ODD function, not an even function). Statement 5 is TRUE: (5/6)·(3/4)·(1/2)·(π/2) = 5π/32.", "id": 73, "topic_hi": "समाकलन गणित - अनंत और निश्चित समाकल", "q_hi": "निश्चित और अनंत समाकलों पर निम्नलिखित पाँच कथनों का मूल्यांकन कीजिए:", "exp_hi": "कथन 1 सत्य है (डिरिचलेट समाकल)। कथन 2 सत्य है। कथन 3 सत्य है: Γ(1/2) = (−1/2)Γ(−1/2) ⇒ Γ(−1/2) = −2√π। कथन 4 असत्य है (यह समाकल विषम फलन के लिए 0 होता है, न कि सम फलन के लिए)। कथन 5 सत्य है: (5/6)·(3/4)·(1/2)·(π/2) = 5π/32।", "statements_hi": ["1. ∫ (0 से ∞ तक) (sin x / x) dx = π/2.", "2. सभी m > 0, n > 0 के लिए B(m, n) = Γ(m)Γ(n) / Γ(m + n) सत्य है।", "3. Γ(1/2) = √π तथा Γ(−1/2) = −2√π.", "4. जब भी f(x) एक सम फलन (even function) होता है, तब ∫ (−a से a तक) f(x) dx = 0।", "5. वालिस के सूत्र (Wallis' formula) द्वारा, ∫ (0 से π/2 तक) sin⁶ x dx = 5π / 32."], "options_hi": ["2, 3, 4 और 5 सही हैं", "1, 2, 3 और 5 सही हैं", "1, 2 और 5 सही हैं", "1, 3 और 5 सही हैं"]}, {"type": "stmt5", "topic": "Vector Algebra & 3D Geometry", "q": "Examine the following five statements on Vectors and 3D Lines/Planes:", "statements": ["1. [a + b, b + c, c + a] = 2 [a b c].", "2. [a × b, b × c, c × a] = [a b c]².", "3. If l, m, n are direction cosines of a line in space, then l² + m² + n² = 1.", "4. A line (x − x₁)/l = (y − y₁)/m = (z − z₁)/n lies completely in the plane ax + by + cz + d = 0 iff al + bm + cn = 0.", "5. Volume of a tetrahedron with coterminous edges a, b, c is (1/6) |[a b c]|."], "options": ["All 1, 2, 3, 4 and 5 are correct", "1, 3 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 2, 3 and 5 are correct"], "ans": 3, "exp": "Statements 1, 2, 3, and 5 are standard identities and are TRUE. Statement 4 is FALSE (al + bm + cn = 0 only guarantees the line is PARALLEL to the plane; for it to LIE in the plane, the point (x₁, y₁, z₁) must ALSO satisfy ax₁ + by₁ + cz₁ + d = 0!).", "id": 74, "topic_hi": "सदिश बीजगणित और त्रिविमीय ज्यामिति", "q_hi": "सदिशों और त्रिविमीय रेखाओं/समतलों पर निम्नलिखित पाँच कथनों की जाँच कीजिए:", "exp_hi": "कथन 1, 2, 3 और 5 मानक सर्वसमिकाएँ हैं और सत्य हैं। कथन 4 असत्य है (al + bm + cn = 0 केवल यह सुनिश्चित करता है कि रेखा समतल के समांतर है; समतल में स्थित होने के लिए बिंदु (x₁, y₁, z₁) को भी ax₁ + by₁ + cz₁ + d = 0 को संतुष्ट करना आवश्यक है!)।", "statements_hi": ["1. [a + b, b + c, c + a] = 2 [a b c].", "2. [a × b, b × c, c × a] = [a b c]².", "3. यदि l, m, n अंतरिक्ष में किसी रेखा की दिक्-कोज्याएँ हैं, तो l² + m² + n² = 1।", "4. रेखा (x − x₁)/l = (y − y₁)/m = (z − z₁)/n पूर्णतः समतल ax + by + cz + d = 0 में स्थित होती है यदि और केवल यदि al + bm + cn = 0।", "5. संलग्न कोरों a, b, c वाले चतुष्फलक का आयतन (1/6) |[a b c]| होता है।"], "options_hi": ["सभी 1, 2, 3, 4 और 5 सही हैं", "1, 3 और 5 सही हैं", "2, 3, 4 और 5 सही हैं", "1, 2, 3 और 5 सही हैं"]}, {"type": "oneliner", "topic": "2D Geometry - Conics", "q": "The locus of the point of intersection of two perpendicular tangents to the hyperbola x²/25 − y²/16 = 1 is:", "options": ["x² − y² = 9", "x² + y² = 9", "x² + y² = 41", "x² + y² = 16"], "ans": 1, "exp": "The locus of the point of intersection of perpendicular tangents to a central conic is its Director Circle. For the hyperbola x²/a² − y²/b² = 1, the director circle is x² + y² = a² − b². Here a² = 25 and b² = 16, so x² + y² = 25 − 16 = 9.", "id": 75, "topic_hi": "द्विविमीय ज्यामिति - शांकव", "q_hi": "अतिपरवलय x²/25 − y²/16 = 1 की दो परस्पर लंबवत स्पर्शरेखाओं के प्रतिच्छेदन बिंदु का बिंदुपथ है:", "exp_hi": "किसी केंद्रीय शांकव की लंबवत स्पर्शरेखाओं के प्रतिच्छेदन बिंदु का बिंदुपथ उसका नियामक वृत्त (Director Circle) होता है। अतिपरवलय x²/a² − y²/b² = 1 के लिए नियामक वृत्त x² + y² = a² − b² है। यहाँ a² = 25 और b² = 16, अतः x² + y² = 25 − 16 = 9।"}, {"type": "match", "topic": "Coordinate Geometry - Tangents & Normals", "q": "Match List-I (Curve & Condition) with List-II (Equation of Tangent):", "list1": ["A. Circle x² + y² = a² with slope m", "B. Parabola y² = 4ax with slope m", "C. Ellipse x²/a² + y²/b² = 1 with slope m", "D. Hyperbola x²/a² − y²/b² = 1 with slope m"], "list2": ["1. y = mx ± √(a²m² − b²)", "2. y = mx ± √(a²m² + b²)", "3. y = mx + a/m", "4. y = mx ± a√(1 + m²)"], "options": ["A-3, B-4, C-2, D-1", "A-4, B-3, C-2, D-1", "A-1, B-3, C-2, D-4", "A-4, B-2, C-3, D-1"], "ans": 1, "exp": "A-4, B-3, C-2, D-1 are the four canonical slope-form tangent equations.", "id": 76, "topic_hi": "निर्देशांक ज्यामिति - स्पर्शरेखा और अभिलंब", "q_hi": "सूची-I (वक्र एवं प्रतिबंध) को सूची-II (स्पर्शरेखा का समीकरण) के साथ सुमेलित कीजिए:", "exp_hi": "A-4, B-3, C-2, D-1 प्रवणता रूप में स्पर्शरेखाओं के चार मानक समीकरण हैं।", "list1_hi": ["A. प्रवणता m वाला वृत्त x² + y² = a²", "B. प्रवणता m वाला परवलय y² = 4ax", "C. प्रवणता m वाला दीर्घवृत्त x²/a² + y²/b² = 1", "D. प्रवणता m वाला अतिपरवलय x²/a² − y²/b² = 1"]}, {"type": "stmt5", "topic": "Ring Theory & Number Theory", "q": "Assess the validity of the following five statements in Ring Theory and Number Theory:", "statements": ["1. Every finite integral domain is a field.", "2. In a commutative ring with unity, every prime ideal is a maximal ideal.", "3. The ring of Gaussian integers Z[i] is a Euclidean Domain and hence a Principal Ideal Domain.", "4. By Wilson's Theorem, (p − 1)! ≡ −1 (mod p) if and only if p is a prime number.", "5. Euler's totient function φ(n) is completely multiplicative, i.e., φ(mn) = φ(m)φ(n) for all m, n ∈ N."], "options": ["1, 3, 4 and 5 are correct", "1, 2, 3 and 4 are correct", "3 and 4 are correct", "1, 3 and 4 are correct"], "ans": 3, "exp": "Statement 1 is TRUE (Wedderburn's finite theorem). Statement 2 is FALSE (e.g., ⟨0⟩ in Z is prime but not maximal; converse is true: every maximal ideal is prime). Statement 3 is TRUE. Statement 4 is TRUE. Statement 5 is FALSE (φ is multiplicative only when gcd(m, n) = 1, NOT for all m, n).", "id": 77, "topic_hi": "वलय सिद्धांत और संख्या सिद्धांत", "q_hi": "वलय सिद्धांत और संख्या सिद्धांत के निम्नलिखित पाँच कथनों की वैधता का आकलन कीजिए:", "exp_hi": "कथन 1 सत्य है (वेडरबर्न की परिमित प्रमेय)। कथन 2 असत्य है (उदाहरण के लिए, Z में ⟨0⟩ अभाज्य है परंतु उच्चिष्ठ नहीं; विलोम सत्य है: प्रत्येक उच्चिष्ठ गुणजावली अभाज्य होती है)। कथन 3 सत्य है। कथन 4 सत्य है। कथन 5 असत्य है (φ केवल तभी गुणनात्मक है जब gcd(m, n) = 1 हो, सभी m, n के लिए नहीं)।", "statements_hi": ["1. प्रत्येक परिमित पूर्णांकीय प्रांत (finite integral domain) एक क्षेत्र (field) होता है।", "2. तत्समक सहित क्रमविनिमेय वलय में, प्रत्येक अभाज्य गुणजावली (prime ideal) एक उच्चिष्ठ गुणजावली होती है।", "3. गाउसीय पूर्णांकों का वलय Z[i] एक यूक्लिडीय प्रांत है और अतः एक मुख्य गुणजावली प्रांत (PID) है।", "4. विल्सन की प्रमेय द्वारा, (p − 1)! ≡ −1 (mod p) यदि और केवल यदि p एक अभाज्य संख्या है।", "5. आइलर का टोटिएंट फलन φ(n) पूर्णतः गुणनात्मक (completely multiplicative) है, अर्थात् सभी m, n ∈ N के लिए φ(mn) = φ(m)φ(n)।"], "options_hi": ["1, 3, 4 और 5 सही हैं", "1, 2, 3 और 4 सही हैं", "3 और 4 सही हैं", "1, 3 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Set Theory & Relations", "q": "Let A be a finite set with n(A) = 5. How many binary relations on A are reflexive and symmetric, but NOT transitive?", "options": ["952", "1008", "972", "1024"], "ans": 2, "exp": "Total reflexive and symmetric relations on a set of size 5 = 2^(5×4/2) = 2¹⁰ = 1024. The number of equivalence relations (reflexive, symmetric, AND transitive) on a set of size 5 is the 5th Bell number B₅ = 52 (since B₀=1, B₁=1, B₂=2, B₃=5, B₄=15, B₅=52). Hence, required relations = 1024 − 52 = 972.", "id": 78, "topic_hi": "समुच्चय सिद्धांत और संबंध", "q_hi": "मान लीजिए A एक परिमित समुच्चय है जिसमें n(A) = 5 है। A पर कितने द्विआधारी संबंध स्वतुल्य (reflexive) और सममित (symmetric) हैं, परंतु संक्रामक (transitive) नहीं हैं?", "exp_hi": "आकार 5 के समुच्चय पर कुल स्वतुल्य और सममित संबंध = 2^(5×4/2) = 2¹⁰ = 1024। आकार 5 के समुच्चय पर तुल्यता संबंधों (स्वतुल्य, सममित और संक्रामक) की संख्या 5वीं बेल संख्या B₅ = 52 है (चूँकि B₀=1, B₁=1, B₂=2, B₃=5, B₄=15, B₅=52)। अतः, अभीष्ट संबंध = 1024 − 52 = 972।"}, {"type": "match", "topic": "Commercial Maths - Ratio, Mixture & Partnership", "q": "Match List-I (Problem Scenario) with List-II (Exact Answer):", "list1": ["A. Milk & water in 40 L is 3:1; water added to make ratio 3:2", "B. A, B, C invest in ratio 2:3:5 for time 4:3:2; B's share in ₹ 54,000 profit", "C. Two trains 120m & 180m run opposite at 54 km/h & 36 km/h; crossing time", "D. A does work in 12 days, B in 18 days; together they finish in"], "list2": ["1. 12 seconds", "2. 7.2 days", "3. 10 litres", "4. ₹ 18,000"], "options": ["A-4, B-3, C-1, D-2", "A-3, B-4, C-1, D-2", "A-2, B-4, C-1, D-3", "A-3, B-1, C-4, D-2"], "ans": 1, "exp": "A: Milk=30L, Water=10L; for 3:2, water=20L ⇒ +10L (3). B: Profit ratio = 8:9:10 (sum 27); B = (9/27)×54000 = ₹ 18,000 (4). C: Dist = 300m, rel speed = 90 km/h = 25 m/s ⇒ 300/25 = 12s (1). D: (12×18)/(12+18) = 216/30 = 7.2 days (2).", "id": 79, "topic_hi": "वाणिज्यिक गणित - अनुपात, मिश्रण और साझेदारी", "q_hi": "सूची-I (समस्या परिदृश्य) को सूची-II (सटीक उत्तर) के साथ सुमेलित कीजिए:", "exp_hi": "A: दूध=30L, पानी=10L; 3:2 के लिए पानी=20L ⇒ +10L (3)। B: लाभ अनुपात = 8:9:10 (योग 27); B = (9/27)×54000 = ₹ 18,000 (4)। C: दूरी = 300 मी, सापेक्ष चाल = 90 किमी/घंटा = 25 मी/से ⇒ 300/25 = 12 सेकंड (1)। D: (12×18)/(12+18) = 216/30 = 7.2 दिन (2)।", "list1_hi": ["A. 40 लीटर मिश्रण में दूध और पानी 3:1 है; अनुपात 3:2 करने के लिए मिलाया गया पानी", "B. A, B, C 2:3:5 के अनुपात में 4:3:2 समय के लिए निवेश करते हैं; ₹ 54,000 लाभ में B का हिस्सा", "C. 120 मी और 180 मी की दो रेलगाड़ियाँ विपरीत दिशाओं में 54 किमी/घंटा और 36 किमी/घंटा से चलती हैं; पार करने का समय", "D. A एक कार्य 12 दिनों में और B 18 दिनों में करता है; दोनों मिलकर पूरा करेंगे"], "list2_hi": ["1. 12 सेकंड", "2. 7.2 दिन", "3. 10 लीटर", "4. ₹ 18,000"]}, {"type": "stmt5", "topic": "Combinatorics & Binomial Theorem", "q": "Consider the following five combinatorial and binomial identities for positive integers n:", "statements": ["1. C(n, 0)² + C(n, 1)² + C(n, 2)² + ... + C(n, n)² = C(2n, n).", "2. The number of derangements Dₙ of n distinct objects is n! [1 − 1/1! + 1/2! − 1/3! + ... + (−1)ⁿ/n!], and D₄ = 9.", "3. The total number of terms in the expansion of (x + y + z)ⁿ is (n + 1)(n + 2) / 2.", "4. C(n, r) + C(n, r − 1) = C(n + 1, r − 1).", "5. The sum of coefficients of all even powers of x in (1 + x)ⁿ is 2ⁿ⁻¹ (for n ≥ 1)."], "options": ["1, 3 and 5 are correct", "1, 2 and 5 are correct", "2, 3, 4 and 5 are correct", "1, 2, 3 and 5 are correct"], "ans": 3, "exp": "Statement 1 is TRUE (Vandermonde's identity). Statement 2 is TRUE: D₄ = 24(1 − 1 + 1/2 − 1/6 + 1/24) = 12 − 4 + 1 = 9. Statement 3 is TRUE: C(n + 3 − 1, 2) = (n+1)(n+2)/2. Statement 4 is FALSE (Pascal's rule gives C(n + 1, r), NOT C(n + 1, r − 1)). Statement 5 is TRUE.", "id": 80, "topic_hi": "संचयिकी और द्विपद प्रमेय", "q_hi": "धनात्मक पूर्णांकों n के लिए निम्नलिखित पाँच संचय और द्विपद सर्वसमिकाओं पर विचार कीजिए:", "exp_hi": "कथन 1 सत्य है (वैंडरमोंडे की सर्वसमिका)। कथन 2 सत्य है: D₄ = 24(1 − 1 + 1/2 − 1/6 + 1/24) = 12 − 4 + 1 = 9। कथन 3 सत्य है: C(n + 3 − 1, 2) = (n+1)(n+2)/2। कथन 4 असत्य है (पास्कल नियम से C(n + 1, r) प्राप्त होता है, न कि C(n + 1, r − 1))। कथन 5 सत्य है।", "statements_hi": ["1. C(n, 0)² + C(n, 1)² + C(n, 2)² + ... + C(n, n)² = C(2n, n).", "2. n भिन्न वस्तुओं के अव्यवस्थापन (derangements) Dₙ की संख्या n! [1 − 1/1! + 1/2! − 1/3! + ... + (−1)ⁿ/n!] है, और D₄ = 9।", "3. (x + y + z)ⁿ के प्रसार में पदों की कुल संख्या (n + 1)(n + 2) / 2 है।", "4. C(n, r) + C(n, r − 1) = C(n + 1, r − 1).", "5. (1 + x)ⁿ में x की सभी सम घातों के गुणांकों का योग 2ⁿ⁻¹ (n ≥ 1 के लिए) होता है।"], "options_hi": ["1, 3 और 5 सही हैं", "1, 2 और 5 सही हैं", "2, 3, 4 और 5 सही हैं", "1, 2, 3 और 5 सही हैं"]}, {"type": "stmt4", "topic": "Group Theory", "q": "Examine the truth of the following four statements in Abstract Algebra:", "statements": ["1. Every group of order p² (where p is prime) is abelian.", "2. Every abelian group of order 36 is cyclic.", "3. The quaternion group Q₈ is non-abelian, yet every subgroup of Q₈ is normal.", "4. A subgroup H of a group G is normal if and only if every left coset of H is equal to some right coset of H."], "options": ["1, 2 and 4 are correct", "2 and 3 are correct", "1, 3 and 4 are correct", "1 and 3 are correct"], "ans": 2, "exp": "Statement 1 is TRUE (every group of order p² is abelian). Statement 2 is FALSE (Z₆ × Z₆ is abelian of order 36 but not cyclic). Statement 3 is TRUE (Q₈ is non-abelian with all subgroups normal). Statement 4 is TRUE (if gH = Hk, then g ∈ Hk ⇒ Hk = Hg, so every left coset equals its corresponding right coset).", "id": 81, "topic_hi": "समूह सिद्धांत", "q_hi": "अमूर्त बीजगणित (Abstract Algebra) के निम्नलिखित चार कथनों की सत्यता की जाँच कीजिए:", "exp_hi": "कथन 1 सत्य है (कोटि p² का प्रत्येक समूह आबेली होता है)। कथन 2 असत्य है (Z₆ × Z₆ कोटि 36 का आबेली समूह है परंतु चक्रीय नहीं है)। कथन 3 सत्य है (Q₈ अनआबेली है जिसके सभी उपसमूह प्रसामान्य हैं)। कथन 4 सत्य है (यदि gH = Hk, तो g ∈ Hk ⇒ Hk = Hg, अतः प्रत्येक वाम सहसमुच्चय अपने संगत दक्षिण सहसमुच्चय के बराबर होता है)।", "statements_hi": ["1. कोटि p² (जहाँ p अभाज्य है) का प्रत्येक समूह आबेली (abelian) होता है।", "2. कोटि 36 का प्रत्येक आबेली समूह चक्रीय (cyclic) होता है।", "3. चतुष्टयी समूह (quaternion group) Q₈ अनआबेली है, फिर भी Q₈ का प्रत्येक उपसमूह प्रसामान्य (normal) है।", "4. समूह G का एक उपसमूह H प्रसामान्य होता है यदि और केवल यदि H का प्रत्येक वाम सहसमुच्चय H के किसी दक्षिण सहसमुच्चय के बराबर हो।"], "options_hi": ["1, 2 और 4 सही हैं", "2 और 3 सही हैं", "1, 3 और 4 सही हैं", "1 और 3 सही हैं"]}, {"type": "stmt4", "topic": "Vector Calculus", "q": "Let F be a twice continuously differentiable vector field and φ be a twice continuously differentiable scalar field in R³. Assess the following:", "statements": ["1. curl(grad φ) = ∇²φ for every twice differentiable scalar field φ.", "2. div(curl F) = |F| for every differentiable vector field F.", "3. curl(curl F) = grad(div F) + ∇²F.", "4. If curl F = 0 in a simply connected domain in R³, then F = ∇φ for some scalar potential φ."], "options": ["2 and 4 are correct", "Only 4 is correct", "1, 3 and 4 are correct", "1 and 2 are correct"], "ans": 1, "exp": "Statement 1 is FALSE (curl(grad φ) = 0 identically). Statement 2 is FALSE (div(curl F) = 0 identically). Statement 3 is FALSE (minus sign: grad(div F) − ∇²F). Statement 4 is TRUE (Poincaré's Lemma). Hence ONLY 4 is correct.", "id": 82, "topic_hi": "सदिश कलन", "q_hi": "मान लीजिए F, R³ में दो बार संतत रूप से अवकलनीय सदिश क्षेत्र है और φ दो बार संतत रूप से अवकलनीय अदिश क्षेत्र है। निम्नलिखित का मूल्यांकन कीजिए:", "exp_hi": "कथन 1 असत्य है (curl(grad φ) = 0 सर्वसम रूप से)। कथन 2 असत्य है (div(curl F) = 0 सर्वसम रूप से)। कथन 3 असत्य है (ऋण चिह्न होता है: grad(div F) − ∇²F)। कथन 4 सत्य है (पॉइंकेयर लेम्मा)। अतः केवल 4 सही है।", "statements_hi": ["1. प्रत्येक दो बार अवकलनीय अदिश क्षेत्र φ के लिए curl(grad φ) = ∇²φ।", "2. प्रत्येक अवकलनीय सदिश क्षेत्र F के लिए div(curl F) = |F|।", "3. curl(curl F) = grad(div F) + ∇²F.", "4. यदि R³ के एक सरलतः संबद्ध प्रांत में curl F = 0 है, तो किसी अदिश विभव φ के लिए F = ∇φ।"], "options_hi": ["2 और 4 सही हैं", "केवल 4 सही है", "1, 3 और 4 सही हैं", "1 और 2 सही हैं"]}, {"type": "match", "topic": "Theory of Equations - Symmetric Functions", "q": "If α, β, γ are roots of x³ − px² + qx − r = 0, match List-I with List-II:", "list1": ["A. α² + β² + γ²", "B. 1/α + 1/β + 1/γ", "C. α³ + β³ + γ³", "D. (α + β)(β + γ)(γ + α)"], "list2": ["1. p q − r", "2. q / r", "3. p² − 2q", "4. p³ − 3pq + 3r"], "options": ["A-2, B-3, C-4, D-1", "A-3, B-1, C-4, D-2", "A-3, B-2, C-4, D-1", "A-4, B-2, C-3, D-1"], "ans": 2, "exp": "A: (Σα)² − 2Σαβ = p² − 2q (3). B: (αβ+βγ+γα)/(αβγ) = q/r (2). C: p(p²−3q) + 3r = p³ − 3pq + 3r (4). D: (p−γ)(p−α)(p−β) = P(p) = p³ − p³ + pq − r = pq − r (1).", "id": 83, "topic_hi": "समीकरण सिद्धांत - सममित फलन", "q_hi": "यदि α, β, γ समीकरण x³ − px² + qx − r = 0 के मूल हैं, तो सूची-I को सूची-II के साथ सुमेलित कीजिए:", "exp_hi": "A: (Σα)² − 2Σαβ = p² − 2q (3)। B: (αβ+βγ+γα)/(αβγ) = q/r (2)। C: p(p²−3q) + 3r = p³ − 3pq + 3r (4)। D: (p−γ)(p−α)(p−β) = P(p) = p³ − p³ + pq − r = pq − r (1)।"}, {"type": "match", "topic": "Dynamics - Moment of Inertia", "q": "Match List-I (Uniform Rigid Body of mass M) with List-II (Moment of Inertia about standard axis):", "list1": ["A. Solid Sphere of radius R about a diameter", "B. Hollow Spherical Shell of radius R about a tangent", "C. Circular Disc of radius R about a diameter", "D. Thin Rod of length L about a perpendicular bisector"], "list2": ["1. M L² / 12", "2. M R² / 4", "3. (2/5) M R²", "4. (5/3) M R²"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-4, C-2, D-1", "A-3, B-2, C-4, D-1", "A-1, B-4, C-2, D-3"], "ans": 1, "exp": "A: (2/5)MR² (3). B: (2/3)MR² + MR² = (5/3)MR² (4). C: (1/2)MR² / 2 = MR²/4 (2). D: ML²/12 (1).", "id": 84, "topic_hi": "गतिविज्ञान - जड़त्व आघूर्ण", "q_hi": "सूची-I (द्रव्यमान M का एकसमान दृढ़ पिंड) को सूची-II (मानक अक्ष के परितः जड़त्व आघूर्ण) के साथ सुमेलित कीजिए:", "exp_hi": "A: (2/5)MR² (3)। B: (2/3)MR² + MR² = (5/3)MR² (4)। C: (1/2)MR² / 2 = MR²/4 (2)। D: ML²/12 (1)।", "list1_hi": ["A. व्यास के परितः त्रिज्या R का ठोस गोला", "B. स्पर्शरेखा के परितः त्रिज्या R का खोखला गोलीय कोश", "C. व्यास के परितः त्रिज्या R की वृत्ताकार डिस्क", "D. लंब समद्विभाजक के परितः लंबाई L की पतली छड़"]}, {"type": "match", "topic": "Dynamics - Central Orbits & Constrained Motion", "q": "Match List-I (Dynamical System) with List-II (Characteristic Formula):", "list1": ["A. Differential equation of central orbit in polar form", "B. Time period of a simple pendulum of length l", "C. Escape velocity from Earth's surface of radius R", "D. Radial and transverse accelerations in polar coordinates"], "list2": ["1. r̈ − r θ̇²  and  (1/r) d/dt(r² θ̇)", "2. √(2gR)", "3. d²u/dθ² + u = P / (h² u²)", "4. 2π √(l / g)"], "options": ["A-4, B-3, C-2, D-1", "A-3, B-2, C-4, D-1", "A-3, B-4, C-2, D-1", "A-1, B-4, C-2, D-3"], "ans": 2, "exp": "A-3 (Binet's equation), B-4, C-2, D-1.", "id": 85, "topic_hi": "गतिविज्ञान - केंद्रीय कक्षाएँ और प्रतिबंधित गति", "q_hi": "सूची-I (गतिकीय निकाय) को सूची-II (अभिलक्षणिक सूत्र) के साथ सुमेलित कीजिए:", "exp_hi": "A-3 (बिनेट का समीकरण), B-4, C-2, D-1।", "list1_hi": ["A. ध्रुवीय रूप में केंद्रीय कक्षा का अवकल समीकरण", "B. लंबाई l के सरल लोलक का आवर्तकाल", "C. त्रिज्या R की पृथ्वी की सतह से पलायन वेग", "D. ध्रुवीय निर्देशांकों में अरीय और अनुप्रस्थ त्वरण"]}, {"type": "oneliner", "topic": "Properties of Triangles", "q": "In a triangle ABC, if a = 13, b = 14, and c = 15, what is the distance between the circumcentre and the incentre of the triangle?", "options": ["√(65)/8", "√(260)/8", "√(65)/4", "√(130)/8"], "ans": 0, "exp": "Semi-perimeter s = (13+14+15)/2 = 21. Area Δ = √[21 × 8 × 7 × 6] = 84. Circumradius R = abc/(4Δ) = (13×14×15)/(4×84) = 65/8. Inradius r = Δ/s = 84/21 = 4. By Euler's formula, distance OI = √(R² − 2Rr) = √[(65/8)² − 2(65/8)(4)] = √[4225/64 − 65] = √[(4225 − 4160)/64] = √(65)/8.", "id": 86, "topic_hi": "त्रिभुजों के गुणधर्म", "q_hi": "एक त्रिभुज ABC में, यदि a = 13, b = 14, और c = 15 है, तो त्रिभुज के परिकेंद्र (circumcentre) और अंतःकेंद्र (incentre) के बीच की दूरी क्या है?", "exp_hi": "अर्ध-परिमाप s = (13+14+15)/2 = 21। क्षेत्रफल Δ = √[21 × 8 × 7 × 6] = 84। परित्रिज्या R = abc/(4Δ) = (13×14×15)/(4×84) = 65/8। अंतःत्रिज्या r = Δ/s = 84/21 = 4। आइलर के सूत्र से, दूरी OI = √(R² − 2Rr) = √[(65/8)² − 2(65/8)(4)] = √[4225/64 − 65] = √[(4225 − 4160)/64] = √(65)/8।"}, {"type": "stmt4", "topic": "Linear Algebra - Matrices", "q": "Let A and B be two n × n real matrices (n ≥ 2). Evaluate the following statements:", "statements": ["1. If AB = O, then either A = O or B = O.", "2. If A is skew-symmetric of odd order, then det(A) = 0.", "3. Every orthogonal matrix has eigenvalues equal to +1 or −1 only.", "4. If A is idempotent (A² = A) and A ≠ I, then A must be singular."], "options": ["1, 2 and 4 are correct", "Only 2 is correct", "2, 3 and 4 are correct", "2 and 4 are correct"], "ans": 3, "exp": "Statement 1 is FALSE (matrix ring Mₙ(R) has zero divisors). Statement 2 is TRUE: det(Aᵀ) = det(−A) ⇒ det(A) = (−1)ⁿ det(A) = −det(A) for odd n ⇒ det(A) = 0. Statement 3 is FALSE (a rotation matrix is orthogonal and can have complex eigenvalues e^(±iθ) of modulus 1). Statement 4 is TRUE: eigenvalues of idempotent matrix are 0 or 1; if all eigenvalues were 1, since A is diagonalizable, A = I. As A ≠ I, at least one eigenvalue is 0 ⇒ det(A) = 0.", "id": 87, "topic_hi": "रैखिक बीजगणित - आव्यूह", "q_hi": "मान लीजिए A और B दो n × n वास्तविक आव्यूह (n ≥ 2) हैं। निम्नलिखित कथनों का मूल्यांकन कीजिए:", "exp_hi": "कथन 1 असत्य है (आव्यूह वलय Mₙ(R) में शून्य भाजक होते हैं)। कथन 2 सत्य है: det(Aᵀ) = det(−A) ⇒ det(A) = (−1)ⁿ det(A) = −det(A) (विषम n के लिए) ⇒ det(A) = 0। कथन 3 असत्य है (घूर्णन आव्यूह लांबिक होता है और इसके मापांक 1 के सम्मिश्र अभिलक्षणिक मान e^(±iθ) हो सकते हैं)। कथन 4 सत्य है: वर्गसम आव्यूह के अभिलक्षणिक मान 0 या 1 होते हैं; यदि सभी अभिलक्षणिक मान 1 होते, तो चूँकि A विकर्णीय है, A = I। चूँकि A ≠ I, कम से कम एक अभिलक्षणिक मान 0 है ⇒ det(A) = 0।", "statements_hi": ["1. यदि AB = O, तो या तो A = O या B = O।", "2. यदि A विषम कोटि का विषम-सममित आव्यूह है, तो det(A) = 0।", "3. प्रत्येक लांबिक आव्यूह (orthogonal matrix) के अभिलक्षणिक मान केवल +1 या −1 के बराबर होते हैं।", "4. यदि A वर्गसम (idempotent, A² = A) है और A ≠ I, तो A को अवश्य अव्युत्क्रमणीय (singular) होना चाहिए।"], "options_hi": ["1, 2 और 4 सही हैं", "केवल 2 सही है", "2, 3 और 4 सही हैं", "2 और 4 सही हैं"]}, {"type": "oneliner", "topic": "Statistics", "q": "If the regression coefficient of Y on X is −0.8 and the angle θ between the two lines of regression satisfies tan θ = 21/25, what is the value of the regression coefficient of X on Y (given both variables have negative correlation)?", "options": ["−0.45", "−0.20", "−0.32", "−0.50"], "ans": 1, "exp": "Let b_yx = −0.8 and b_xy = −k (k > 0). Then r² = 0.8k. Using tan θ = (1 − r²)/(|b_yx| + |b_xy|) = (1 − 0.8k)/(0.8 + k). Setting (1 − 0.8k)/(0.8 + k) = 21/25 gives 25 − 20k = 16.8 + 21k ⇒ 41k = 8.2 ⇒ k = 0.20. Thus b_xy = −0.20.", "id": 88, "topic_hi": "सांख्यिकी", "q_hi": "यदि X पर Y का समाश्रयण गुणांक −0.8 है और दोनों समाश्रयण रेखाओं के बीच का कोण θ समीकरण tan θ = 21/25 को संतुष्ट करता है, तो Y पर X के समाश्रयण गुणांक का मान क्या है (दिया है कि दोनों चरों में ऋणात्मक सहसंबंध है)?", "exp_hi": "मान लीजिए b_yx = −0.8 और b_xy = −k (k > 0)। तब r² = 0.8k। tan θ = (1 − r²)/(|b_yx| + |b_xy|) = (1 − 0.8k)/(0.8 + k) का उपयोग करने पर। (1 − 0.8k)/(0.8 + k) = 21/25 रखने पर 25 − 20k = 16.8 + 21k ⇒ 41k = 8.2 ⇒ k = 0.20। अतः b_xy = −0.20।"}, {"type": "oneliner", "topic": "Vector Analysis", "q": "If a, b, c are three non-coplanar unit vectors such that a × (b × c) = (b + c)/√2, then what is the angle between a and b?", "options": ["3π/4", "π/4", "π/2", "2π/3"], "ans": 0, "exp": "Using vector triple product: a × (b × c) = (a·c)b − (a·b)c = (1/√2)b + (1/√2)c. Since b and c are non-collinear, comparing coefficients gives a·b = −1/√2. As |a| = |b| = 1, cos θ = −1/√2 ⇒ θ = 3π/4.", "id": 89, "topic_hi": "सदिश विश्लेषण", "q_hi": "यदि a, b, c तीन असमतलीय इकाई सदिश इस प्रकार हैं कि a × (b × c) = (b + c)/√2, तो a और b के बीच का कोण क्या है?", "exp_hi": "सदिश त्रिक गुणनफल का उपयोग करने पर: a × (b × c) = (a·c)b − (a·b)c = (1/√2)b + (1/√2)c। चूँकि b और c असंरेखीय हैं, गुणांकों की तुलना करने पर a·b = −1/√2 प्राप्त होता है। चूँकि |a| = |b| = 1, cos θ = −1/√2 ⇒ θ = 3π/4।"}, {"type": "oneliner", "topic": "Trigonometry", "q": "Find the exact value of tan 9° − tan 27° − tan 63° + tan 81°.", "options": ["2", "4√5", "4", "2√5"], "ans": 2, "exp": "Group as (tan 81° + tan 9°) − (tan 63° + tan 27°) = (cot 9° + tan 9°) − (cot 27° + tan 27°) = 2/sin 18° − 2/sin 54°. Since sin 18° = (√5 − 1)/4 and sin 54° = cos 36° = (√5 + 1)/4, expression = 8/(√5 − 1) − 8/(√5 + 1) = 8(2)/(5 − 1) = 16/4 = 4.", "id": 90, "topic_hi": "त्रिकोणमिति", "q_hi": "tan 9° − tan 27° − tan 63° + tan 81° का सटीक मान ज्ञात कीजिए।", "exp_hi": "समूह बनाने पर (tan 81° + tan 9°) − (tan 63° + tan 27°) = (cot 9° + tan 9°) − (cot 27° + tan 27°) = 2/sin 18° − 2/sin 54°। चूँकि sin 18° = (√5 − 1)/4 और sin 54° = cos 36° = (√5 + 1)/4, व्यंजक = 8/(√5 − 1) − 8/(√5 + 1) = 8(2)/(5 − 1) = 16/4 = 4।"}];
+
+let langMode = "both"; // 'both', 'en', 'hi'
+let currentSolutionFilter = "all";
+let candidateName = "Candidate";
+let candidateRoll = "";
+let currentIdx = 0;
+let userAnswers = new Array(TGT_QUESTIONS.length).fill(null);
+let visited = new Array(TGT_QUESTIONS.length).fill(false);
+let markedReview = new Array(TGT_QUESTIONS.length).fill(false);
+let totalSeconds = 90 * 60;
+let timerInterval = null;
+let testSubmitted = false;
+
+function setLanguageMode(mode) {
+  langMode = mode;
+  document.getElementById("btn-lang-both").classList.toggle("active", mode === "both");
+  document.getElementById("btn-lang-en").classList.toggle("active", mode === "en");
+  document.getElementById("btn-lang-hi").classList.toggle("active", mode === "hi");
+  const startSel = document.getElementById("tgt-input-lang");
+  if (startSel) startSel.value = mode;
+
+  if (!document.getElementById("tgt-screen-test").classList.contains("tgt-hidden")) {
+    renderQuestion(currentIdx);
+  }
+  if (testSubmitted) {
+    renderSolutions(currentSolutionFilter);
+  }
+}
+
+function formatText(en, hi, isBlock = false) {
+  if (!hi || hi === en) return en;
+  if (langMode === "en") return en;
+  if (langMode === "hi") return hi;
+  return isBlock
+    ? `${en}<span class="tgt-hi-sub">${hi}</span>`
+    : `${en} <span style="color:#475569; font-weight:500;">/ ${hi}</span>`;
+}
+
+function startTgtTest() {
+  const nameInput = document.getElementById("tgt-input-name").value.trim();
+  if (!nameInput) {
+    alert("Please enter your Candidate Full Name / कृपया अपना पूरा नाम दर्ज करें।");
+    document.getElementById("tgt-input-name").focus();
+    return;
+  }
+  candidateName = nameInput;
+  candidateRoll = document.getElementById("tgt-input-roll").value.trim();
+
+  document.getElementById("tgt-hud-name").textContent = candidateRoll
+    ? `${candidateName} (${candidateRoll})`
+    : `${candidateName}`;
+
+  document.getElementById("tgt-screen-start").classList.add("tgt-hidden");
+  document.getElementById("tgt-screen-test").classList.remove("tgt-hidden");
+  document.getElementById("tgt-active-hud").style.display = "flex";
+
+  buildPalette();
+  renderQuestion(0);
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    totalSeconds--;
+    updateTimerDisplay();
+    if (totalSeconds <= 0) {
+      clearInterval(timerInterval);
+      alert("Time is up! Your test is being submitted automatically. / समय समाप्त! आपकी परीक्षा स्वतः जमा की जा रही है।");
+      submitTest();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(Math.max(0, totalSeconds) / 60);
+  const secs = Math.max(0, totalSeconds) % 60;
+  const el = document.getElementById("tgt-timer");
+  el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  if (totalSeconds <= 600) {
+    el.classList.remove("safe");
+  }
+}
+
+function getTypeLabel(type) {
+  const map = {
+    oneliner: ["One-Liner", "एक-पंक्ति प्रश्न"],
+    stmt4: ["4-Statement Based", "4-कथन आधारित"],
+    stmt5: ["5-Statement Based", "5-कथन आधारित"],
+    match: ["Match the Following", "सुमेलित कीजिए"]
+  };
+  if (!map[type]) return type;
+  if (langMode === "en") return map[type][0];
+  if (langMode === "hi") return map[type][1];
+  return `${map[type][0]} / ${map[type][1]}`;
+}
+
+function getTopicLabel(q) {
+  if (langMode === "en") return q.topic;
+  if (langMode === "hi") return q.topic_hi || q.topic;
+  return q.topic_hi && q.topic_hi !== q.topic ? `${q.topic} (${q.topic_hi})` : q.topic;
+}
+
+function renderQuestion(idx) {
+  currentIdx = idx;
+  visited[idx] = true;
+  const q = TGT_QUESTIONS[idx];
+
+  document.getElementById("tgt-q-number").textContent =
+    langMode === "hi"
+      ? `प्रश्न ${idx + 1} / ${TGT_QUESTIONS.length}`
+      : langMode === "en"
+        ? `Question ${idx + 1} of ${TGT_QUESTIONS.length}`
+        : `Question ${idx + 1} of ${TGT_QUESTIONS.length} (प्रश्न ${idx + 1})`;
+
+  document.getElementById("tgt-q-topic").textContent = getTopicLabel(q);
+  document.getElementById("tgt-q-type").textContent = getTypeLabel(q.type);
+  document.getElementById("tgt-q-text").innerHTML = formatText(q.q, q.q_hi, true);
+
+  const extraDiv = document.getElementById("tgt-q-extra");
+  extraDiv.innerHTML = "";
+
+  if ((q.type === "stmt4" || q.type === "stmt5") && q.statements) {
+    const box = document.createElement("div");
+    box.className = "tgt-statements-box";
+    q.statements.forEach((st, i) => {
+      const item = document.createElement("div");
+      item.className = "tgt-stmt-item";
+      const stHi = q.statements_hi ? q.statements_hi[i] : "";
+      if (langMode === "en" || !stHi) {
+        item.textContent = st;
+      } else if (langMode === "hi") {
+        item.textContent = stHi;
+      } else {
+        item.innerHTML = `${st}<span class="tgt-stmt-hi">${stHi}</span>`;
+      }
+      box.appendChild(item);
+    });
+    extraDiv.appendChild(box);
+  } else if (q.type === "match" && q.list1 && q.list2) {
+    const table = document.createElement("table");
+    table.className = "tgt-match-table";
+    const th1 = langMode === "hi" ? "सूची-I" : langMode === "en" ? "List-I" : "List-I (सूची-I)";
+    const th2 = langMode === "hi" ? "सूची-II" : langMode === "en" ? "List-II" : "List-II (सूची-II)";
+    table.innerHTML = `
+      <thead>
+        <tr>
+          <th>${th1}</th>
+          <th>${th2}</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${q.list1.map((l1, i) => {
+          const l1Hi = q.list1_hi ? q.list1_hi[i] : "";
+          const l2 = q.list2[i] || "";
+          const l2Hi = q.list2_hi ? q.list2_hi[i] : "";
+          const c1 = langMode === "en" || !l1Hi ? l1 : (langMode === "hi" ? l1Hi : `${l1}<span class="tgt-cell-hi">${l1Hi}</span>`);
+          const c2 = langMode === "en" || !l2Hi ? l2 : (langMode === "hi" ? l2Hi : `${l2}<span class="tgt-cell-hi">${l2Hi}</span>`);
+          return `<tr><td>${c1}</td><td>${c2}</td></tr>`;
+        }).join("")}
+      </tbody>
+    `;
+    extraDiv.appendChild(table);
+  }
+
+  const optDiv = document.getElementById("tgt-q-options");
+  optDiv.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  q.options.forEach((optText, optIdx) => {
+    const optHi = q.options_hi ? q.options_hi[optIdx] : "";
+    const optHtml = formatText(optText, optHi, false);
+    const optEl = document.createElement("div");
+    optEl.className = "tgt-option" + (userAnswers[idx] === optIdx ? " selected" : "");
+    optEl.onclick = () => selectOption(optIdx);
+    optEl.innerHTML = `
+      <div class="tgt-opt-letter">${letters[optIdx]}</div>
+      <div class="tgt-opt-text">${optHtml}</div>
+    `;
+    optDiv.appendChild(optEl);
+  });
+
+  updatePalette();
+}
+
+function selectOption(optIdx) {
+  userAnswers[currentIdx] = optIdx;
+  renderQuestion(currentIdx);
+}
+
+function clearResponse() {
+  userAnswers[currentIdx] = null;
+  renderQuestion(currentIdx);
+}
+
+function toggleReview() {
+  markedReview[currentIdx] = !markedReview[currentIdx];
+  updatePalette();
+}
+
+function navQuestion(delta) {
+  const next = currentIdx + delta;
+  if (next >= 0 && next < TGT_QUESTIONS.length) {
+    renderQuestion(next);
+  }
+}
+
+function buildPalette() {
+  const pal = document.getElementById("tgt-palette");
+  pal.innerHTML = "";
+  for (let i = 0; i < TGT_QUESTIONS.length; i++) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tgt-pal-btn";
+    btn.id = `tgt-pal-${i}`;
+    btn.textContent = i + 1;
+    btn.onclick = () => renderQuestion(i);
+    pal.appendChild(btn);
+  }
+}
+
+function updatePalette() {
+  let solvedCount = 0;
+  for (let i = 0; i < TGT_QUESTIONS.length; i++) {
+    const btn = document.getElementById(`tgt-pal-${i}`);
+    if (!btn) continue;
+    btn.className = "tgt-pal-btn";
+    const isAns = userAnswers[i] !== null;
+    const isRev = markedReview[i];
+    if (isAns) solvedCount++;
+
+    if (isAns && isRev) {
+      btn.classList.add("answered-review");
+    } else if (isRev) {
+      btn.classList.add("review");
+    } else if (isAns) {
+      btn.classList.add("answered");
+    } else if (visited[i]) {
+      btn.classList.add("visited");
+    }
+
+    if (i === currentIdx) {
+      btn.classList.add("current");
+    }
+  }
+  document.getElementById("tgt-answered-count").textContent = `${solvedCount}/${TGT_QUESTIONS.length} Solved`;
+}
+
+function confirmSubmitTest() {
+  const attempted = userAnswers.filter(a => a !== null).length;
+  const unattempted = TGT_QUESTIONS.length - attempted;
+  if (confirm(`Are you sure you want to submit the test? / क्या आप वाकई परीक्षा जमा करना चाहते हैं?
+
+Attempted (हल किए गए): ${attempted}
+Unattempted (बिना हल किए): ${unattempted}`)) {
+    submitTest();
+  }
+}
+
+function calculateExpectedPercentile(score) {
+  if (score <= 0) return 0.00;
+  if (score >= 267) return 100.00;
+  if (score <= 108) {
+    return (score / 108.0) * 50.0;
+  } else {
+    return 50.0 + ((score - 108.0) / (267.0 - 108.0)) * 50.0;
+  }
+}
+
+function submitTest() {
+  if (testSubmitted) return;
+  testSubmitted = true;
+  clearInterval(timerInterval);
+
+  const elapsedSeconds = (90 * 60) - Math.max(0, totalSeconds);
+  const elMins = Math.floor(elapsedSeconds / 60);
+  const elSecs = elapsedSeconds % 60;
+
+  let correct = 0;
+  let wrong = 0;
+  let unattempted = 0;
+
+  TGT_QUESTIONS.forEach((q, idx) => {
+    if (userAnswers[idx] === null) {
+      unattempted++;
+    } else if (userAnswers[idx] === q.ans) {
+      correct++;
+    } else {
+      wrong++;
+    }
+  });
+
+  const posMarks = correct * 3;
+  const negMarks = wrong * 1;
+  const totalScore = posMarks - negMarks;
+  const attempted = correct + wrong;
+  const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(2) : "0.00";
+  const percentileVal = calculateExpectedPercentile(totalScore);
+  const percentileStr = percentileVal.toFixed(2);
+
+  document.getElementById("tgt-screen-test").classList.add("tgt-hidden");
+  document.getElementById("tgt-active-hud").style.display = "none";
+  document.getElementById("tgt-screen-result").classList.remove("tgt-hidden");
+
+  document.getElementById("tgt-res-title").textContent = `Official Scorecard: ${candidateName}`;
+  document.getElementById("tgt-res-meta").textContent = `${candidateRoll ? "Roll No: " + candidateRoll + " | " : ""}Time Taken: ${elMins}m ${elSecs}s | Max Marks: 270`;
+
+  document.getElementById("tgt-res-score").textContent = `${totalScore} / 270`;
+  document.getElementById("tgt-res-percentile").textContent = `${percentileStr} %ile`;
+  document.getElementById("tgt-res-correct").textContent = correct;
+  document.getElementById("tgt-res-pos-marks").textContent = `+${posMarks} Marks`;
+  document.getElementById("tgt-res-wrong").textContent = wrong;
+  document.getElementById("tgt-res-neg-marks").textContent = `−${negMarks} Marks`;
+  document.getElementById("tgt-res-unattempted").textContent = unattempted;
+  document.getElementById("tgt-res-accuracy").textContent = `Accuracy: ${accuracy}%`;
+  document.getElementById("tgt-pct-bar").style.width = `${Math.min(100, Math.max(0, percentileVal))}%`;
+
+  renderSolutions("all");
+}
+
+function renderSolutions(filterType) {
+  currentSolutionFilter = filterType;
+  const container = document.getElementById("tgt-solutions-list");
+  container.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+
+  TGT_QUESTIONS.forEach((q, idx) => {
+    const uAns = userAnswers[idx];
+    let status = "unattempted";
+    if (uAns !== null) {
+      status = (uAns === q.ans) ? "correct" : "wrong";
+    }
+
+    if (filterType !== "all" && filterType !== status) return;
+
+    const card = document.createElement("div");
+    card.className = `tgt-sol-card ${status}`;
+
+    let statusBadge = `<span style="background:#e2e8f0; color:#334155; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700;">Unattempted / अनुत्तरित (0)</span>`;
+    if (status === "correct") {
+      statusBadge = `<span style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700;">Correct / सही (+3)</span>`;
+    } else if (status === "wrong") {
+      statusBadge = `<span style="background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700;">Incorrect / गलत (−1)</span>`;
+    }
+
+    let extraHtml = "";
+    if ((q.type === "stmt4" || q.type === "stmt5") && q.statements) {
+      extraHtml = `<div class="tgt-statements-box" style="margin-top:10px;">` +
+        q.statements.map((s, i) => {
+          const sHi = q.statements_hi ? q.statements_hi[i] : "";
+          const content = langMode === "en" || !sHi ? s : (langMode === "hi" ? sHi : `${s}<span class="tgt-stmt-hi">${sHi}</span>`);
+          return `<div class="tgt-stmt-item">${content}</div>`;
+        }).join("") +
+        `</div>`;
+    } else if (q.type === "match" && q.list1 && q.list2) {
+      extraHtml = `
+        <table class="tgt-match-table" style="margin-top:10px;">
+          <thead><tr><th>List-I (सूची-I)</th><th>List-II (सूची-II)</th></tr></thead>
+          <tbody>
+            ${q.list1.map((l1, i) => {
+              const l1Hi = q.list1_hi ? q.list1_hi[i] : "";
+              const l2 = q.list2[i] || "";
+              const l2Hi = q.list2_hi ? q.list2_hi[i] : "";
+              const c1 = langMode === "en" || !l1Hi ? l1 : (langMode === "hi" ? l1Hi : `${l1}<span class="tgt-cell-hi">${l1Hi}</span>`);
+              const c2 = langMode === "en" || !l2Hi ? l2 : (langMode === "hi" ? l2Hi : `${l2}<span class="tgt-cell-hi">${l2Hi}</span>`);
+              return `<tr><td>${c1}</td><td>${c2}</td></tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    const optsHtml = q.options.map((optText, optIdx) => {
+      const optHi = q.options_hi ? q.options_hi[optIdx] : "";
+      const optDisplay = formatText(optText, optHi, false);
+      let cls = "tgt-sol-opt";
+      let tag = "";
+      if (optIdx === q.ans) {
+        cls += " is-correct";
+        tag = " ✓ [Correct / सही उत्तर]";
+      } else if (optIdx === uAns && uAns !== q.ans) {
+        cls += " is-wrong";
+        tag = " ✗ [Your Selection / आपका चयन]";
+      }
+      return `<div class="${cls}"><strong>(${letters[optIdx]})</strong> ${optDisplay}${tag}</div>`;
+    }).join("");
+
+    const expHtml = langMode === "en"
+      ? `<strong>Detailed Explanation:</strong> ${q.exp}`
+      : langMode === "hi"
+        ? `<strong>विस्तृत व्याख्या:</strong> ${q.exp_hi}`
+        : `<strong>Detailed Explanation:</strong> ${q.exp}<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;"><strong>विस्तृत व्याख्या:</strong> ${q.exp_hi}</div>`;
+
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <div>
+          <strong style="color:#1e3a8a; font-size:15px;">Q.${idx + 1}</strong>
+          <span class="tgt-topic-badge" style="margin-left:6px;">${getTopicLabel(q)}</span>
+          <span class="tgt-type-badge" style="margin-left:4px;">${getTypeLabel(q.type)}</span>
+        </div>
+        ${statusBadge}
+      </div>
+      <div style="font-weight:600; font-size:15px; line-height:1.55; margin-bottom:10px;">${formatText(q.q, q.q_hi, true)}</div>
+      ${extraHtml}
+      <div style="margin-top:10px;">${optsHtml}</div>
+      <div class="tgt-exp-box">${expHtml}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function filterSolutions(type, btnEl) {
+  document.querySelectorAll(".tgt-filter-btn").forEach(b => b.classList.remove("active"));
+  btnEl.classList.add("active");
+  renderSolutions(type);
+}
+</script>
+
+</body>
+</html>
